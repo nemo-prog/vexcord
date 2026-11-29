@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="VexCord — Windows-приложение и браузерное расширение для Discord Rich Presence: музыка, видео, сайты и окна программ в одном статусе.">
+  <title>VexCord — Discord Rich Presence для Windows</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="grid" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#top">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>VEXCORD</span>
+    </a>
+    <nav class="nav">
+      <a href="#features">Возможности</a>
+      <a href="#themes">Темы</a>
+      <a href="#install">Установка</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <span class="version" id="version">v1.3.14</span>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="kicker">WINDOWS · CHROMIUM · DISCORD RPC</p>
+        <h1>Всё, что ты слушаешь<br>и смотришь — в статусе.</h1>
+        <p class="lead">
+          VexCord собирает воспроизведение из браузера и desktop-плееров,
+          активные сайты и окна программ и отправляет это в Discord Rich Presence.
+          Несколько активностей одновременно, свои правила и темы.
+        </p>
+        <div class="actions">
+          <button class="btn btn-primary" data-copy="app\target\release\vexcord.exe">Скопировать путь к exe</button>
+          <a class="btn" href="../extension/manifest.json">Манифест расширения</a>
+        </div>
+        <p class="hint" id="copy-status">Локальный сервер: 127.0.0.1:49152</p>
+      </div>
+
+      <div class="hero-visual">
+        <div class="window">
+          <div class="window-title"><span></span><span></span><span></span> VexCord</div>
+          <div class="window-body">
+            <div class="wordmark">VEXCORD</div>
+            <div class="side">
+              <span class="side-item active">САЙТЫ</span>
+              <span class="side-item">ПРОГРАММЫ</span>
+              <span class="side-item">КАСТОМНАЯ АКТИВНОСТЬ</span>
+              <span class="side-item">ТЕМЫ</span>
+              <span class="side-item">НАСТРОЙКИ</span>
+            </div>
+            <div class="now">
+              <div class="cover" aria-hidden="true"></div>
+              <div class="now-text">
+                <strong>TEST COVER</strong>
+                <span>VexCord</span>
+                <span class="source">Spotify Web · [open.spotify.com]</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section">
+      <h2>Возможности</h2>
+      <div class="cards">
+        <article class="card"><h3>Пауза без исчезновения</h3><p>Статус остаётся в Discord, таймер замирает, состояние получает пометку «пауза». В интерфейсе — бейдж <code>[||] НА ПАУЗЕ</code>.</p></article>
+        <article class="card"><h3>Статические сайты</h3><p>Заголовок вкладки, домен и фавиконка уходят как активность даже без медиа: «На сайте FunPay — Просмотр лотов».</p></article>
+        <article class="card"><h3>Окна программ</h3><p>Через WinAPI VexCord видит переднее окно и процесс из списка правил — даже если Windows SMTC молчит.</p></article>
+        <article class="card"><h3>Автозапуск</h3><p>Чекбокс в «Настройки → Поведение», запись в HKCU Run и запуск свёрнутым в трей с флагом <code>--minimized</code>.</p></article>
+        <article class="card"><h3>Свои правила</h3><p>Имя, Details, State, картинка и таймер для каждого сайта или .exe. Всё сохраняется в <code>config.json</code>.</p></article>
+        <article class="card"><h3>Обложки</h3><p>Ссылки из браузера, поиск в iTunes/Deezer и загрузка локальных превью через endpoint discord-nowcast.</p></article>
+        <article class="card"><h3>Несколько активностей</h3><p>Отдельный Discord Application ID на источник — музыка, видео и сайты видны одновременно.</p></article>
+        <article class="card"><h3>Темы</h3><p>Готовые пресеты оформления Spotify и поле своего CSS — применяются прямо из приложения.</p></article>
+      </div>
+    </section>
+
+    <section id="themes" class="section">
+      <h2>Темы</h2>
+      <p class="section-lead">Пресеты, которые можно выбрать в разделе «Темы».</p>
+      <div class="theme-grid" id="theme-grid"></div>
+    </section>
+
+    <section id="install" class="section">
+      <h2>Установка</h2>
+      <ol class="steps">
+        <li>Соберите приложение: <code>cd app &amp;&amp; cargo build --release</code>. Готовый exe — <code>app\target\release\vexcord.exe</code>.</li>
+        <li>Запустите VexCord. Приложение свернётся в трей; окно открывается двойным кликом по иконке.</li>
+        <li>В Discord Developer Portal создайте приложение и скопируйте Application ID в «Настройки».</li>
+        <li>В браузере включите режим разработчика и загрузите распакованное расширение из папки <code>extension/</code>.</li>
+        <li>Обновите вкладки с медиа, чтобы content script запустился заново.</li>
+      </ol>
+    </section>
+
+    <section id="faq" class="section">
+      <h2>FAQ</h2>
+      <details><summary>Нужно ли платить или авторизоваться?</summary><p>Нет. VexCord работает локально, токены и учётные данные не используются.</p></details>
+      <details><summary>Куда уходят данные?</summary><p>О воспроизведении — только на локальный порт 49152. Наружу идут запросы обложек и активность в Discord через локальный IPC.</p></details>
+      <details><summary>Почему активность пропала?</summary><p>Проверьте, включён ли общий выключатель отправки статуса и правила для источника. Пустой кастомный статус теперь не перекрывает трек.</p></details>
+      <details><summary>Как вернуть оригинальную тему Spotify?</summary><p>Раздел «Темы» → «Вернуть оригинал». Перед этим VexCord перезапустит Spotify.</p></details>
+    </section>
+  </main>
+
+  <footer>
+    <span>VEXCORD <span id="footer-version">1.3.14</span></span>
+    <span>Локальный проект · без телеметрии</span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
