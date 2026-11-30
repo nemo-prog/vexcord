@@ -142,7 +142,10 @@
   function translatePage() {
     document.documentElement.lang = lang;
     for (const element of document.body.querySelectorAll("*")) {
-      if (element.closest("[data-i18n-done]")) continue;
+      // Пропускаем только потомков уже переведённого элемента, но не сам
+      // элемент: иначе он никогда не восстановится при возврате на RU.
+      const parent = element.parentElement;
+      if (parent && parent.closest("[data-i18n-done]")) continue;
       if (element._vexHtml === undefined) element._vexHtml = element.innerHTML;
       const key = element._vexHtml.replace(/\s+/g, " ").trim();
       if (lang === "en" && SITE_EN[key]) {
@@ -150,6 +153,7 @@
         element.setAttribute("data-i18n-done", "");
       } else if (lang === "ru" && element.hasAttribute("data-i18n-done")) {
         element.innerHTML = element._vexHtml;
+        element.removeAttribute("data-i18n-done");
       }
     }
     if (document._vexTitle === undefined) document._vexTitle = document.title;
@@ -239,7 +243,7 @@
   }
   renderExtensionHint();
 
-  const version = "1.3.27";
+  const version = "1.3.28";
   for (const id of ["version", "footer-version"]) {
     const node = document.getElementById(id);
     if (node) node.textContent = id === "version" ? `v${version}` : version;
