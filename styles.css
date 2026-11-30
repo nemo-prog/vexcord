@@ -193,6 +193,7 @@ footer {
   font-size: 11px;
 }
 footer span:first-child { color: var(--accent); }
+footer .copyright { color: var(--muted); opacity: 0.75; }
 
 @media (max-width: 860px) {
   .hero { grid-template-columns: 1fr; padding-top: 60px; }

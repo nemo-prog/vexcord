@@ -84,6 +84,9 @@
       `<strong>5. Distribution.</strong> Reselling the app, claiming it as your own work, or distributing modified builds with malicious code is prohibited. Credit is welcome when publishing builds.`,
     [`<strong>6. Изменения.</strong> Условия могут обновляться вместе с новыми версиями. Продолжение использования после обновления означает согласие с новой редакцией.`]:
       `<strong>6. Changes.</strong> Terms may be updated with new versions. Continued use after an update means acceptance of the new terms.`,
+    [`<strong>7. Авторское право.</strong> © 2026 Nemo. Все права защищены. Исходный код, дизайн, иконки и документация VexCord принадлежат автору. Перепродажа, выдача за свою разработку, удаление уведомлений об авторском праве и распространение модифицированных сборок с вредоносным кодом запрещены.`]:
+      `<strong>7. Copyright.</strong> © 2026 Nemo. All rights reserved. The source code, design, icons and documentation of VexCord are owned by the author. Reselling, claiming as your own, removing copyright notices and distributing modified builds with malicious code are prohibited.`,
+    "© 2026 Nemo. Все права защищены.": "© 2026 Nemo. All rights reserved.",
     "Нужно ли платить или авторизоваться?":
       "Do I need to pay or sign in?",
     "Нет. VexCord работает локально, токены и учётные данные Discord не используются.":
@@ -236,7 +239,7 @@
   }
   renderExtensionHint();
 
-  const version = "1.3.25";
+  const version = "1.3.26";
   for (const id of ["version", "footer-version"]) {
     const node = document.getElementById(id);
     if (node) node.textContent = id === "version" ? `v${version}` : version;
