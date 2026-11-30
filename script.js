@@ -1,6 +1,185 @@
 (() => {
   "use strict";
 
+  // ─── RU/EN для сайта ───────────────────────────────────────────────────
+  const SITE_EN = {
+    "Возможности": "Features",
+    "Темы": "Themes",
+    "Установка": "Installation",
+    "Лицензия": "License",
+    "Конфиденциальность": "Privacy",
+    "Работает локально: токены Discord не используются.":
+      "Works locally: Discord tokens are never used.",
+    "Скачать для Windows": "Download for Windows",
+    "Как установить": "How to install",
+    "Скачать расширение": "Download extension",
+    "Скоро в магазинах браузеров": "Coming soon to browser stores",
+    "Ссылка появится после публикации в магазине браузера":
+      "The link will appear after the browser store publication",
+    "Всё, что ты слушаешь<br>и смотришь — в статусе.":
+      "Everything you listen to<br>and watch — in your status.",
+    [`VexCord собирает воспроизведение из браузера и desktop-плееров, активные сайты и окна программ и отправляет это в Discord Rich Presence. Несколько активностей одновременно, свои правила и темы.`]:
+      `VexCord collects playback from your browser and desktop players, active sites and app windows, then sends it to Discord Rich Presence. Multiple activities at once, custom rules and themes.`,
+    "САЙТЫ": "SITES",
+    "ПРОГРАММЫ": "APPS",
+    "КАСТОМНАЯ АКТИВНОСТЬ": "CUSTOM ACTIVITY",
+    "ТЕМЫ": "THEMES",
+    "НАСТРОЙКИ": "SETTINGS",
+    "Пауза без исчезновения": "Pause without disappearing",
+    "Статус остаётся в Discord, таймер замирает, состояние помечается как пауза.":
+      "The status stays in Discord, the timer freezes and the state is marked as paused.",
+    "Статические сайты": "Static sites",
+    "Заголовок вкладки, домен и фавиконка уходят как активность даже без медиа: «На сайте FunPay — Просмотр лотов».":
+      "Tab title, domain and favicon are sent as an activity even without media: “On site FunPay — Viewing lots”.",
+    "Окна программ": "App windows",
+    "Через WinAPI VexCord видит переднее окно и процесс из списка правил — даже если Windows SMTC молчит.":
+      "Via WinAPI, VexCord sees the foreground window and the process from your rules — even when Windows SMTC is silent.",
+    "Автозапуск": "Autostart",
+    "Запуск вместе с Windows свёрнутым в трей. Включается одной галочкой в настройках.":
+      "Starts with Windows minimized to the tray. Enable it with one checkbox in Settings.",
+    "Свои правила": "Custom rules",
+    "Имя, Details, State, картинка и таймер для каждого сайта или .exe. Всё хранится локально.":
+      "Name, Details, State, image and timer for every site or .exe. Everything is stored locally.",
+    "Обложки": "Cover art",
+    "Ссылки из браузера и поиск в iTunes/Deezer: обложка появляется в статусе автоматически.":
+      "Links from the browser and iTunes/Deezer lookup: cover art appears in your status automatically.",
+    "Несколько активностей": "Multiple activities",
+    "Отдельный Discord Application ID на источник — музыка, видео и сайты видны одновременно.":
+      "A separate Discord Application ID per source — music, video and sites are visible at the same time.",
+    "Готовые пресеты оформления Spotify и поле своего CSS — применяются прямо из приложения.":
+      "Ready-made Spotify theme presets and a custom CSS field — applied right from the app.",
+    "Пресеты, которые можно выбрать в разделе «Темы».":
+      "Presets you can pick in the “Themes” section.",
+    "Тёмный": "Dark",
+    "Красный": "Red",
+    "Стекло": "Glass",
+    "Зелёный": "Green",
+    "Кислотный лайм": "Acid lime",
+    "Неоновый закат": "Neon sunset",
+    "Ледяной циан": "Ice cyan",
+    "Аметист": "Amethyst",
+    "Скачайте архив для Windows со страницы релизов и распакуйте его в любую папку.":
+      "Download the Windows archive from the releases page and extract it into any folder.",
+    [`Запустите <code>vexcord.exe</code>. Приложение свернётся в трей; окно открывается двойным кликом по иконке.`]:
+      `Run <code>vexcord.exe</code>. The app minimizes to the tray; double-click the icon to open the window.`,
+    "При желании создайте приложение в Discord Developer Portal и укажите его Application ID в настройках VexCord.":
+      "Optionally create an app in the Discord Developer Portal and enter its Application ID in VexCord settings.",
+    "Установите расширение VexCord для Chromium-браузера из магазина расширений и обновите вкладки с медиа.":
+      "Install the VexCord extension for a Chromium browser from the extension store and reload tabs with media.",
+    [`Архив с приложением не содержит расширения — оно распространяется отдельно через магазины браузеров. <a href="https://github.com/nemo-prog/vexcord/releases" target="_blank" rel="noopener" style="color:var(--accent)">Страница релизов на GitHub ↗</a>`]:
+      `The app archive does not include the extension — it is distributed separately through browser stores. <a href="https://github.com/nemo-prog/vexcord/releases" target="_blank" rel="noopener" style="color:var(--accent)">Releases on GitHub ↗</a>`,
+    "Страница релизов на GitHub ↗": "Releases on GitHub ↗",
+    "Лицензионное соглашение": "License agreement",
+    "Используя VexCord, вы принимаете условия ниже.":
+      "By using VexCord, you accept the terms below.",
+    [`<strong>1. Предмет.</strong> VexCord — бесплатное программное обеспечение для Windows и браузерное расширение, которые отображают локальную активность в Discord Rich Presence. Скачивание и использование разрешены для личных и некоммерческих целей.`]:
+      `<strong>1. Subject.</strong> VexCord is free software for Windows and a browser extension that display local activity in Discord Rich Presence. Downloading and use are allowed for personal and non-commercial purposes.`,
+    [`<strong>2. Данные.</strong> Приложение работает локально. Учётные данные и токены Discord не запрашиваются и не хранятся. Сведения о воспроизведении передаются на локальный сервер приложения; обложки могут загружаться из внешних источников, а активность отправляется в Discord через локальный IPC.`]:
+      `<strong>2. Data.</strong> The app works locally. Discord credentials and tokens are never requested or stored. Playback details go to the app's local server; covers may be loaded from external sources, and activity is sent to Discord via local IPC.`,
+    [`<strong>3. Сторонние сервисы.</strong> Работа с Discord, Spotify и браузерами осуществляется через их официальные или локальные интерфейсы. Вы несёте ответственность за соблюдение правил этих сервисов. Название VexCord не связано с компаниями Discord Inc. или Spotify AB.`]:
+      `<strong>3. Third-party services.</strong> Discord, Spotify and browsers are used through their official or local interfaces. You are responsible for following their rules. The name VexCord is not affiliated with Discord Inc. or Spotify AB.`,
+    [`<strong>4. Ограничения.</strong> Программа предоставляется «как есть». Автор не гарантирует бесперебойную работу и не несёт ответственности за утерю данных, сбои в работе других приложений или изменения в сторонних сервисах, влияющие на статусы.`]:
+      `<strong>4. Limitations.</strong> The software is provided “as is”. The author does not guarantee uninterrupted operation and is not liable for data loss, other app failures or changes in third-party services that affect statuses.`,
+    [`<strong>5. Распространение.</strong> Запрещено перепродавать программу, выдавать её за свою разработку, а также распространять модифицированные сборки с вредоносным кодом. Упоминание авторства при публикации сборок приветствуется.`]:
+      `<strong>5. Distribution.</strong> Reselling the app, claiming it as your own work, or distributing modified builds with malicious code is prohibited. Credit is welcome when publishing builds.`,
+    [`<strong>6. Изменения.</strong> Условия могут обновляться вместе с новыми версиями. Продолжение использования после обновления означает согласие с новой редакцией.`]:
+      `<strong>6. Changes.</strong> Terms may be updated with new versions. Continued use after an update means acceptance of the new terms.`,
+    "Нужно ли платить или авторизоваться?":
+      "Do I need to pay or sign in?",
+    "Нет. VexCord работает локально, токены и учётные данные Discord не используются.":
+      "No. VexCord works locally; Discord tokens and credentials are not used.",
+    "Куда уходят данные?": "Where does the data go?",
+    "Сведения о воспроизведении отправляются только на локальный сервер приложения. Наружу идут запросы обложек и активность в Discord через локальный IPC.":
+      "Playback details are sent only to the app's local server. Cover requests and Discord activity via local IPC are the only outbound traffic.",
+    "Почему активность пропала?": "Why did the activity disappear?",
+    "Проверьте, включён ли общий выключатель отправки статуса и правила для источника. Пустой кастомный статус не перекрывает трек.":
+      "Check the master status switch and the rules for the source. An empty custom status does not override the track.",
+    "Как вернуть оригинальную тему Spotify?":
+      "How do I restore the original Spotify theme?",
+    "Раздел «Темы» → «Вернуть оригинал». Перед этим VexCord перезапустит Spotify.":
+      "“Themes” section → “Restore original”. VexCord will restart Spotify first.",
+    [`<a href="privacy.html">Конфиденциальность</a> · <a href="#license">Лицензия</a> · без телеметрии`]:
+      `<a href="privacy.html">Privacy</a> · <a href="#license">License</a> · no telemetry`,
+    "Политика конфиденциальности": "Privacy policy",
+    "VexCord работает локально и не собирает персональные данные.":
+      "VexCord runs locally and does not collect personal data.",
+    [`<strong>Данные браузера.</strong> Расширение считывает заголовок вкладки, домен, фавиконку и метаданные воспроизведения и отправляет их только на локальный сервер <code>127.0.0.1:49152</code>.`]:
+      `<strong>Browser data.</strong> The extension reads the tab title, domain, favicon and playback metadata and sends them only to the local server <code>127.0.0.1:49152</code>.`,
+    [`<strong>Discord.</strong> Статус отправляется через локальный IPC Discord с выбранным Application ID. Токены, пароли и учётные данные Discord не запрашиваются и не хранятся.`]:
+      `<strong>Discord.</strong> Status is sent via local Discord IPC with the chosen Application ID. Discord tokens, passwords and credentials are never requested or stored.`,
+    [`<strong>Обложки.</strong> Для показа обложек приложение может обращаться к публичным источникам iTunes, Deezer и к сервису загрузки обложек. Никакие данные пользователя при этом не передаются.`]:
+      `<strong>Covers.</strong> To display cover art, the app may contact public iTunes and Deezer sources and a cover upload service. No user data is transmitted.`,
+    [`<strong>Хранилище.</strong> Настройки, правила и локальная история активности хранятся в файлах рядом с исполняемым файлом на вашем компьютере.`]:
+      `<strong>Storage.</strong> Settings, rules and local activity history are stored in files next to the executable on your computer.`,
+    [`<strong>Аналитика.</strong> В приложении и расширении нет телеметрии и сторонних трекеров.`]:
+      `<strong>Analytics.</strong> There is no telemetry or third-party trackers in the app or extension.`,
+    [`<strong>Контакт.</strong> Вопросы по конфиденциальности: <a href="https://github.com/nemo-prog/vexcord" style="color:var(--accent)">репозиторий проекта</a>.`]:
+      `<strong>Contact.</strong> Privacy questions: <a href="https://github.com/nemo-prog/vexcord" style="color:var(--accent)">project repository</a>.`,
+    [`<a href="/#license">Лицензионное соглашение</a> · без телеметрии`]:
+      `<a href="/#license">License agreement</a> · no telemetry`,
+  };
+
+  const ATTR_EN = {
+    "VexCord — Discord Rich Presence для Windows":
+      "VexCord — Discord Rich Presence for Windows",
+    "VexCord — конфиденциальность": "VexCord — privacy",
+    "VexCord — Windows-приложение и браузерное расширение для Discord Rich Presence: музыка, видео, сайты и окна программ в одном статусе.":
+      "VexCord — Windows app and browser extension for Discord Rich Presence: music, video, sites and app windows in one status.",
+    "Всё, что ты слушаешь и смотришь — в статусе Discord. Музыка, видео, сайты и окна программ одновременно.":
+      "Everything you listen to and watch — in your Discord status. Music, video, sites and app windows at once.",
+  };
+
+  let lang = "ru";
+  try {
+    lang = localStorage.getItem("vexcord-lang") === "en" ? "en" : "ru";
+  } catch (_error) {
+    lang = "ru";
+  }
+
+  function translatePage() {
+    document.documentElement.lang = lang;
+    for (const element of document.body.querySelectorAll("*")) {
+      if (element.closest("[data-i18n-done]")) continue;
+      if (element._vexHtml === undefined) element._vexHtml = element.innerHTML;
+      const key = element._vexHtml.replace(/\s+/g, " ").trim();
+      if (lang === "en" && SITE_EN[key]) {
+        element.innerHTML = SITE_EN[key];
+        element.setAttribute("data-i18n-done", "");
+      } else if (lang === "ru" && element.hasAttribute("data-i18n-done")) {
+        element.innerHTML = element._vexHtml;
+      }
+    }
+    if (document._vexTitle === undefined) document._vexTitle = document.title;
+    document.title =
+      lang === "en" ? ATTR_EN[document._vexTitle] || document._vexTitle : document._vexTitle;
+    for (const element of document.querySelectorAll("meta[name='description'],meta[property='og:title'],meta[property='og:description']")) {
+      if (element._vexContent === undefined) element._vexContent = element.getAttribute("content") || "";
+      element.setAttribute(
+        "content",
+        lang === "en" ? ATTR_EN[element._vexContent] || element._vexContent : element._vexContent
+      );
+    }
+    const button = document.getElementById("lang-toggle");
+    if (button) button.textContent = lang === "en" ? "RU" : "EN";
+  }
+
+  translatePage();
+  const langButton = document.getElementById("lang-toggle");
+  if (langButton) {
+    langButton.addEventListener("click", () => {
+      lang = lang === "en" ? "ru" : "en";
+      try {
+        localStorage.setItem("vexcord-lang", lang);
+      } catch (_error) {
+        /* приватный режим — просто не сохраняем */
+      }
+      translatePage();
+      renderThemes();
+      renderExtensionHint();
+    });
+  }
+
+  // ─── Темы ──────────────────────────────────────────────────────────────
   const THEMES = [
     { name: "Тёмный", from: "#e2e8f0", to: "#64748b" },
     { name: "Красный", from: "#ff2a4b", to: "#1c080d" },
@@ -12,8 +191,10 @@
     { name: "Аметист", from: "#c084fc", to: "#1e0b36" },
   ];
 
-  const grid = document.getElementById("theme-grid");
-  if (grid) {
+  function renderThemes() {
+    const grid = document.getElementById("theme-grid");
+    if (!grid) return;
+    grid.innerHTML = "";
     for (const theme of THEMES) {
       const tile = document.createElement("div");
       tile.className = "theme";
@@ -22,27 +203,40 @@
       preview.style.background = `linear-gradient(135deg, ${theme.from}, ${theme.to})`;
       const name = document.createElement("div");
       name.className = "theme-name";
-      name.textContent = theme.name;
+      name.textContent = lang === "en" ? SITE_EN[theme.name] || theme.name : theme.name;
       tile.append(preview, name);
       grid.append(tile);
     }
   }
 
+  renderThemes();
+
   // После публикации расширения вставьте сюда адрес страницы в магазине браузера.
   const EXTENSION_URL = "";
   const extensionButton = document.getElementById("extension-download");
   const extensionHint = document.getElementById("extension-hint");
+
+  function renderExtensionHint() {
+    if (!extensionHint) return;
+    extensionHint.textContent = lang === "en"
+      ? "Coming soon to browser stores"
+      : "Скоро в магазинах браузеров";
+  }
+
   if (extensionButton) {
     extensionButton.addEventListener("click", () => {
       if (EXTENSION_URL) {
         window.open(EXTENSION_URL, "_blank", "noopener");
       } else if (extensionHint) {
-        extensionHint.textContent = "Ссылка появится после публикации в магазине браузера";
+        extensionHint.textContent = lang === "en"
+          ? "The link will appear after the browser store publication"
+          : "Ссылка появится после публикации в магазине браузера";
       }
     });
   }
+  renderExtensionHint();
 
-  const version = "1.3.24";
+  const version = "1.3.25";
   for (const id of ["version", "footer-version"]) {
     const node = document.getElementById(id);
     if (node) node.textContent = id === "version" ? `v${version}` : version;

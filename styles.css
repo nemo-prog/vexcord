@@ -65,6 +65,18 @@ code { color: var(--accent); }
   font-size: 11px;
   color: var(--accent);
 }
+.lang-toggle {
+  border: 1px solid rgba(184, 167, 240, 0.4);
+  background: transparent;
+  color: var(--accent);
+  padding: 5px 9px;
+  font: inherit;
+  font-size: 11px;
+  letter-spacing: 1px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.lang-toggle:hover { background: rgba(184, 167, 240, 0.12); }
 
 main { width: min(1180px, 92vw); margin: 0 auto; }
 
