@@ -28,22 +28,23 @@
     }
   }
 
-  const version = "1.3.14";
+  // После публикации расширения вставьте сюда адрес страницы в магазине браузера.
+  const EXTENSION_URL = "";
+  const extensionButton = document.getElementById("extension-download");
+  const extensionHint = document.getElementById("extension-hint");
+  if (extensionButton) {
+    extensionButton.addEventListener("click", () => {
+      if (EXTENSION_URL) {
+        window.open(EXTENSION_URL, "_blank", "noopener");
+      } else if (extensionHint) {
+        extensionHint.textContent = "Ссылка появится после публикации в магазине браузера";
+      }
+    });
+  }
+
+  const version = "1.3.18";
   for (const id of ["version", "footer-version"]) {
     const node = document.getElementById(id);
     if (node) node.textContent = id === "version" ? `v${version}` : version;
-  }
-
-  const status = document.getElementById("copy-status");
-  for (const button of document.querySelectorAll("[data-copy]")) {
-    button.addEventListener("click", async () => {
-      const value = button.dataset.copy || "";
-      try {
-        await navigator.clipboard.writeText(value);
-        if (status) status.textContent = `Скопировано: ${value}`;
-      } catch (_error) {
-        if (status) status.textContent = value;
-      }
-    });
   }
 })();

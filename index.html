@@ -4,6 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="VexCord — Windows-приложение и браузерное расширение для Discord Rich Presence: музыка, видео, сайты и окна программ в одном статусе.">
+  <meta property="og:title" content="VexCord — Discord Rich Presence для Windows">
+  <meta property="og:description" content="Всё, что ты слушаешь и смотришь — в статусе Discord. Музыка, видео, сайты и окна программ одновременно.">
+  <meta property="og:type" content="website">
   <title>VexCord — Discord Rich Presence для Windows</title>
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -20,8 +23,9 @@
       <a href="#themes">Темы</a>
       <a href="#install">Установка</a>
       <a href="#faq">FAQ</a>
+      <a href="#license">Лицензия</a>
     </nav>
-    <span class="version" id="version">v1.3.14</span>
+    <span class="version" id="version">v1.3.18</span>
   </header>
 
   <main id="top">
@@ -35,10 +39,14 @@
           Несколько активностей одновременно, свои правила и темы.
         </p>
         <div class="actions">
-          <button class="btn btn-primary" data-copy="app\target\release\vexcord.exe">Скопировать путь к exe</button>
-          <a class="btn" href="../extension/manifest.json">Манифест расширения</a>
+          <a class="btn btn-primary" href="/vexcord-1.3.18-win11.zip" download>Скачать для Windows</a>
+          <a class="btn" href="#install">Как установить</a>
         </div>
-        <p class="hint" id="copy-status">Локальный сервер: 127.0.0.1:49152</p>
+        <div class="actions extension-action">
+          <button class="btn" type="button" id="extension-download">Скачать расширение</button>
+          <span class="hint" id="extension-hint">Скоро в магазинах браузеров</span>
+        </div>
+        <p class="hint">Работает локально: токены Discord не используются.</p>
       </div>
 
       <div class="hero-visual">
@@ -69,12 +77,12 @@
     <section id="features" class="section">
       <h2>Возможности</h2>
       <div class="cards">
-        <article class="card"><h3>Пауза без исчезновения</h3><p>Статус остаётся в Discord, таймер замирает, состояние получает пометку «пауза». В интерфейсе — бейдж <code>[||] НА ПАУЗЕ</code>.</p></article>
+        <article class="card"><h3>Пауза без исчезновения</h3><p>Статус остаётся в Discord, таймер замирает, состояние помечается как пауза.</p></article>
         <article class="card"><h3>Статические сайты</h3><p>Заголовок вкладки, домен и фавиконка уходят как активность даже без медиа: «На сайте FunPay — Просмотр лотов».</p></article>
         <article class="card"><h3>Окна программ</h3><p>Через WinAPI VexCord видит переднее окно и процесс из списка правил — даже если Windows SMTC молчит.</p></article>
-        <article class="card"><h3>Автозапуск</h3><p>Чекбокс в «Настройки → Поведение», запись в HKCU Run и запуск свёрнутым в трей с флагом <code>--minimized</code>.</p></article>
-        <article class="card"><h3>Свои правила</h3><p>Имя, Details, State, картинка и таймер для каждого сайта или .exe. Всё сохраняется в <code>config.json</code>.</p></article>
-        <article class="card"><h3>Обложки</h3><p>Ссылки из браузера, поиск в iTunes/Deezer и загрузка локальных превью через endpoint discord-nowcast.</p></article>
+        <article class="card"><h3>Автозапуск</h3><p>Запуск вместе с Windows свёрнутым в трей. Включается одной галочкой в настройках.</p></article>
+        <article class="card"><h3>Свои правила</h3><p>Имя, Details, State, картинка и таймер для каждого сайта или .exe. Всё хранится локально.</p></article>
+        <article class="card"><h3>Обложки</h3><p>Ссылки из браузера и поиск в iTunes/Deezer: обложка появляется в статусе автоматически.</p></article>
         <article class="card"><h3>Несколько активностей</h3><p>Отдельный Discord Application ID на источник — музыка, видео и сайты видны одновременно.</p></article>
         <article class="card"><h3>Темы</h3><p>Готовые пресеты оформления Spotify и поле своего CSS — применяются прямо из приложения.</p></article>
       </div>
@@ -89,26 +97,39 @@
     <section id="install" class="section">
       <h2>Установка</h2>
       <ol class="steps">
-        <li>Соберите приложение: <code>cd app &amp;&amp; cargo build --release</code>. Готовый exe — <code>app\target\release\vexcord.exe</code>.</li>
-        <li>Запустите VexCord. Приложение свернётся в трей; окно открывается двойным кликом по иконке.</li>
-        <li>В Discord Developer Portal создайте приложение и скопируйте Application ID в «Настройки».</li>
-        <li>В браузере включите режим разработчика и загрузите распакованное расширение из папки <code>extension/</code>.</li>
-        <li>Обновите вкладки с медиа, чтобы content script запустился заново.</li>
+        <li>Скачайте архив для Windows со страницы релизов и распакуйте его в любую папку.</li>
+        <li>Запустите <code>vexcord.exe</code>. Приложение свернётся в трей; окно открывается двойным кликом по иконке.</li>
+        <li>При желании создайте приложение в Discord Developer Portal и укажите его Application ID в настройках VexCord.</li>
+        <li>Установите расширение VexCord для Chromium-браузера из магазина расширений и обновите вкладки с медиа.</li>
       </ol>
+      <p class="hint">Архив с приложением не содержит расширения — оно распространяется отдельно через магазины браузеров. <a href="https://github.com/nemo-prog/vexcord/releases" target="_blank" rel="noopener" style="color:var(--accent)">Страница релизов на GitHub ↗</a></p>
+    </section>
+
+    <section id="license" class="section">
+      <h2>Лицензионное соглашение</h2>
+      <p class="section-lead">Используя VexCord, вы принимаете условия ниже.</p>
+      <div class="license">
+        <p><strong>1. Предмет.</strong> VexCord — бесплатное программное обеспечение для Windows и браузерное расширение, которые отображают локальную активность в Discord Rich Presence. Скачивание и использование разрешены для личных и некоммерческих целей.</p>
+        <p><strong>2. Данные.</strong> Приложение работает локально. Учётные данные и токены Discord не запрашиваются и не хранятся. Сведения о воспроизведении передаются на локальный сервер приложения; обложки могут загружаться из внешних источников, а активность отправляется в Discord через локальный IPC.</p>
+        <p><strong>3. Сторонние сервисы.</strong> Работа с Discord, Spotify и браузерами осуществляется через их официальные или локальные интерфейсы. Вы несёте ответственность за соблюдение правил этих сервисов. Название VexCord не связано с компаниями Discord Inc. или Spotify AB.</p>
+        <p><strong>4. Ограничения.</strong> Программа предоставляется «как есть». Автор не гарантирует бесперебойную работу и не несёт ответственности за утерю данных, сбои в работе других приложений или изменения в сторонних сервисах, влияющие на статусы.</p>
+        <p><strong>5. Распространение.</strong> Запрещено перепродавать программу, выдавать её за свою разработку, а также распространять модифицированные сборки с вредоносным кодом. Упоминание авторства при публикации сборок приветствуется.</p>
+        <p><strong>6. Изменения.</strong> Условия могут обновляться вместе с новыми версиями. Продолжение использования после обновления означает согласие с новой редакцией.</p>
+      </div>
     </section>
 
     <section id="faq" class="section">
       <h2>FAQ</h2>
-      <details><summary>Нужно ли платить или авторизоваться?</summary><p>Нет. VexCord работает локально, токены и учётные данные не используются.</p></details>
-      <details><summary>Куда уходят данные?</summary><p>О воспроизведении — только на локальный порт 49152. Наружу идут запросы обложек и активность в Discord через локальный IPC.</p></details>
-      <details><summary>Почему активность пропала?</summary><p>Проверьте, включён ли общий выключатель отправки статуса и правила для источника. Пустой кастомный статус теперь не перекрывает трек.</p></details>
+      <details><summary>Нужно ли платить или авторизоваться?</summary><p>Нет. VexCord работает локально, токены и учётные данные Discord не используются.</p></details>
+      <details><summary>Куда уходят данные?</summary><p>Сведения о воспроизведении отправляются только на локальный сервер приложения. Наружу идут запросы обложек и активность в Discord через локальный IPC.</p></details>
+      <details><summary>Почему активность пропала?</summary><p>Проверьте, включён ли общий выключатель отправки статуса и правила для источника. Пустой кастомный статус не перекрывает трек.</p></details>
       <details><summary>Как вернуть оригинальную тему Spotify?</summary><p>Раздел «Темы» → «Вернуть оригинал». Перед этим VexCord перезапустит Spotify.</p></details>
     </section>
   </main>
 
   <footer>
-    <span>VEXCORD <span id="footer-version">1.3.14</span></span>
-    <span>Локальный проект · без телеметрии</span>
+    <span>VEXCORD <span id="footer-version">1.3.18</span></span>
+    <span><a href="#license">Лицензионное соглашение</a> · без телеметрии</span>
   </footer>
 
   <script src="script.js"></script>

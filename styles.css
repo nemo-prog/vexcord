@@ -100,6 +100,8 @@ h1 {
 .btn-primary { background: var(--accent); color: #0b0b10; border-color: var(--accent); font-weight: 700; }
 .btn-primary:hover { background: #cdbef9; color: #0b0b10; }
 .hint { color: var(--muted); font-size: 11px; margin-top: 14px; min-height: 16px; }
+.extension-action { align-items: center; margin-top: 10px; }
+.extension-action .hint { margin-top: 0; }
 
 .hero-visual { perspective: 1000px; }
 .window {
@@ -162,6 +164,9 @@ h2 { font-size: 26px; letter-spacing: -1px; margin: 0 0 26px; }
 
 .steps { color: var(--muted); font-size: 13px; line-height: 1.9; padding-left: 20px; }
 .steps li { margin-bottom: 8px; }
+
+.license p { color: var(--muted); font-size: 12px; line-height: 1.75; margin: 0 0 14px; }
+.license strong { color: var(--accent); }
 
 details { border-bottom: 1px solid var(--line); padding: 14px 0; }
 summary { cursor: pointer; color: var(--text); font-size: 13px; }
