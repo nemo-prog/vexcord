@@ -1,7 +1,7 @@
 # VexCord — авторское право и лицензия
 
-Copyright (c) 2026 Nemo. Все права защищены.
-Copyright (c) 2026 Nemo. All rights reserved.
+Copyright (c) 2026 Александр Олин (Nemo). Все права защищены.
+Copyright (c) 2026 Alexander Olin (Nemo). All rights reserved.
 
 VexCord — бесплатная программа для Windows и браузерное расширение, которые
 отображают локальную активность в Discord Rich Presence.
