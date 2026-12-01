@@ -8,6 +8,7 @@
     "Установка": "Installation",
     "Лицензия": "License",
     "Конфиденциальность": "Privacy",
+    "Перевод": "Translation",
     "Работает локально: токены Discord не используются.":
       "Works locally: Discord tokens are never used.",
     "Скачать для Windows": "Download for Windows",
@@ -166,25 +167,31 @@
         lang === "en" ? ATTR_EN[element._vexContent] || element._vexContent : element._vexContent
       );
     }
-    const button = document.getElementById("lang-toggle");
-    if (button) button.textContent = lang === "en" ? "RU" : "EN";
+    const ruButton = document.getElementById("lang-ru");
+    const enButton = document.getElementById("lang-en");
+    if (ruButton) ruButton.classList.toggle("active", lang === "ru");
+    if (enButton) enButton.classList.toggle("active", lang === "en");
   }
 
   translatePage();
-  const langButton = document.getElementById("lang-toggle");
-  if (langButton) {
-    langButton.addEventListener("click", () => {
-      lang = lang === "en" ? "ru" : "en";
-      try {
-        localStorage.setItem("vexcord-lang", lang);
-      } catch (_error) {
-        /* приватный режим — просто не сохраняем */
-      }
-      translatePage();
-      renderThemes();
-      renderExtensionHint();
-    });
+
+  function setLanguage(next) {
+    if (lang === next) return;
+    lang = next;
+    try {
+      localStorage.setItem("vexcord-lang", lang);
+    } catch (_error) {
+      /* приватный режим — просто не сохраняем */
+    }
+    translatePage();
+    renderThemes();
+    renderExtensionHint();
   }
+
+  const ruButton = document.getElementById("lang-ru");
+  const enButton = document.getElementById("lang-en");
+  if (ruButton) ruButton.addEventListener("click", () => setLanguage("ru"));
+  if (enButton) enButton.addEventListener("click", () => setLanguage("en"));
 
   // ─── Темы ──────────────────────────────────────────────────────────────
   const THEMES = [
@@ -243,7 +250,7 @@
   }
   renderExtensionHint();
 
-  const version = "1.3.28";
+  const version = "1.3.29";
   for (const id of ["version", "footer-version"]) {
     const node = document.getElementById(id);
     if (node) node.textContent = id === "version" ? `v${version}` : version;

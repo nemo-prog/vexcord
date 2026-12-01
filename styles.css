@@ -77,6 +77,20 @@ code { color: var(--accent); }
   cursor: pointer;
 }
 .lang-toggle:hover { background: rgba(184, 167, 240, 0.12); }
+.lang-switch { display: flex; align-items: center; gap: 4px; }
+.lang-label {
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-right: 2px;
+}
+.lang-toggle { padding: 5px 8px; }
+.lang-toggle.active {
+  background: rgba(184, 167, 240, 0.18);
+  border-color: var(--accent);
+  color: #fff;
+}
 
 main { width: min(1180px, 92vw); margin: 0 auto; }
 
