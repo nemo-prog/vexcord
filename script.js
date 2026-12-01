@@ -153,6 +153,7 @@
     "VexCord — Discord Rich Presence для Windows":
       "VexCord — Discord Rich Presence for Windows",
     "VexCord — конфиденциальность": "VexCord — privacy",
+    "VexCord — история версий": "VexCord — version history",
     "VexCord — Windows-приложение и браузерное расширение для Discord Rich Presence: музыка, видео, сайты и окна программ в одном статусе.":
       "VexCord — Windows app and browser extension for Discord Rich Presence: music, video, sites and app windows in one status.",
     "Всё, что ты слушаешь и смотришь — в статусе Discord. Музыка, видео, сайты и окна программ одновременно.":
@@ -276,7 +277,7 @@
   }
   renderExtensionHint();
 
-  const version = "1.3.31";
+  const version = "1.3.32";
   for (const id of ["version", "footer-version"]) {
     const node = document.getElementById(id);
     if (node) node.textContent = id === "version" ? `v${version}` : version;
