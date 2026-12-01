@@ -1,0 +1,42 @@
+name: Release from site archive
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out site repository
+        uses: actions/checkout@v4
+
+      - name: Download archive from VexCord site
+        shell: bash
+        run: |
+          set -euo pipefail
+          VERSION="${GITHUB_REF_NAME#v}"
+          ARCHIVE="vexcord-${VERSION}-win11.zip"
+          curl -fsSL --retry 3 --retry-delay 2 -o "$ARCHIVE" "https://vexcord.layero.app/$ARCHIVE"
+          test -s "$ARCHIVE"
+
+      - name: Publish GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: VexCord ${{ github.ref_name }}
+          body: |
+            VexCord ${{ github.ref_name }}
+
+            Архив: `vexcord-${{ github.ref_name }}-win11.zip` — приложение для Windows 10/11 с README, инструкцией и текстом лицензии.
+
+            История версий: https://vexcord.layero.app/changelog.html
+            Лицензия: https://vexcord.layero.app/#license
+            Конфиденциальность: https://vexcord.layero.app/privacy.html
+
+            Браузерное расширение распространяется отдельно через магазины браузеров. В архиве нет исходников, конфигов и личных данных.
+          files: vexcord-*-win11.zip
+          generate_release_notes: false

@@ -121,6 +121,32 @@
       `<strong>Contact.</strong> Privacy questions: <a href="https://github.com/nemo-prog/vexcord" style="color:var(--accent)">project repository</a>.`,
     [`<a href="/#license">Лицензионное соглашение</a> · без телеметрии`]:
       `<a href="/#license">License agreement</a> · no telemetry`,
+    "Версии": "Versions",
+    "История версий": "Version history",
+    "Что изменилось в последних выпусках VexCord.": "What changed in recent VexCord releases.",
+    [`<strong>1.3.29.</strong> Переключатель языка на сайте и в popup расширения: явные кнопки RU/EN с подсветкой активного и припиской «Перевод».`]:
+      `<strong>1.3.29.</strong> Language switch on the site and in the extension popup: explicit RU/EN buttons with the active one highlighted and a “Translation” caption.`,
+    [`<strong>1.3.28.</strong> Исправлено возвращение русского текста при переключении EN → RU на сайте.`]:
+      `<strong>1.3.28.</strong> Fixed restoring Russian text when switching EN → RU on the site.`,
+    [`<strong>1.3.27.</strong> Авторское право: © 2026 Александр Олин (Nemo). Все права защищены. Ник Nemo сохранён в брендинге.`]:
+      `<strong>1.3.27.</strong> Copyright: © 2026 Alexander Olin (Nemo). All rights reserved. The Nemo nickname is kept in the branding.`,
+    [`<strong>1.3.26.</strong> Добавлен текст лицензии в архив, репозиторий и на сайт.`]:
+      `<strong>1.3.26.</strong> Added the license text to the archive, repository and site.`,
+    [`<strong>1.3.25.</strong> Полный RU/EN перевод приложения, веб-панели и сайта.`]:
+      `<strong>1.3.25.</strong> Full RU/EN translation of the app, web panel and site.`,
+    [`<strong>1.3.24.</strong> Мастер первого запуска, проверка обновлений, профили Discord, экспорт/импорт правил, локальная история с CSV, логи, горячие клавиши, умная пауза, glob-правила и веб-панель.`]:
+      `<strong>1.3.24.</strong> First-run wizard, update checker, Discord profiles, rule export/import, local history with CSV, logs, hotkeys, smart pause, glob rules and a web panel.`,
+    [`<strong>1.3.22.</strong> Компактные карточки правил, пиксельные тумблеры, уменьшенное зерно обложки.`]:
+      `<strong>1.3.22.</strong> Compact rule cards, pixel toggles and a finer cover grain.`,
+    [`<strong>1.3.20.</strong> Несколько Discord-активностей одновременно, статические сайты и отслеживание окон через WinAPI.`]:
+      `<strong>1.3.20.</strong> Multiple Discord activities at once, static sites and WinAPI window tracking.`,
+    [`<a href="https://github.com/nemo-prog/vexcord/releases" target="_blank" rel="noopener" style="color:var(--accent)">страница релизов на GitHub ↗</a>`]:
+      `<a href="https://github.com/nemo-prog/vexcord/releases" target="_blank" rel="noopener" style="color:var(--accent)">releases on GitHub ↗</a>`,
+    [`Полные описания выпусков: <a href="https://github.com/nemo-prog/vexcord/releases" target="_blank" rel="noopener" style="color:var(--accent)">страница релизов на GitHub ↗</a>`]:
+      `Full release notes: <a href="https://github.com/nemo-prog/vexcord/releases" target="_blank" rel="noopener" style="color:var(--accent)">releases on GitHub ↗</a>`,
+    [`<a href="privacy.html">Конфиденциальность</a> · <a href="/#license">Лицензия</a> · без телеметрии`]:
+      `<a href="privacy.html">Privacy</a> · <a href="/#license">License</a> · no telemetry`,
+    "VexCord — история версий": "VexCord — version history",
   };
 
   const ATTR_EN = {
@@ -250,7 +276,7 @@
   }
   renderExtensionHint();
 
-  const version = "1.3.29";
+  const version = "1.3.30";
   for (const id of ["version", "footer-version"]) {
     const node = document.getElementById(id);
     if (node) node.textContent = id === "version" ? `v${version}` : version;
