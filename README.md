@@ -32,3 +32,10 @@
 VexCord работает локально: токены и учётные данные не используются.
 
 Локальная версия сайта: `file:///C:/soundcast/site/index.html`.
+
+## Поддержка
+
+Вопросы по установке, активации VexCord Pro и работе приложения — в Discord:
+[написать автору](https://discord.com/users/1138767780225761321).
+
+Сайт проекта: https://vexcord.layero.app · лицензия и оферта: https://vexcord.layero.app/offer.html
