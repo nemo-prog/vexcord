@@ -15,6 +15,7 @@
     "Как установить": "How to install",
     "Скачать расширение": "Download extension",
     "Скоро в магазинах браузеров": "Coming soon to browser stores",
+    "Доступно в Opera Add-ons": "Available on Opera Add-ons",
     "Ссылка появится после публикации в магазине браузера":
       "The link will appear after the browser store publication",
     "Всё, что ты слушаешь<br>и смотришь — в статусе.":
@@ -252,16 +253,16 @@
 
   renderThemes();
 
-  // После публикации расширения вставьте сюда адрес страницы в магазине браузера.
-  const EXTENSION_URL = "";
+  // Ссылка на расширение в Opera Add-ons.
+  const EXTENSION_URL = "https://addons.opera.com/en/extensions/details/vexcord/";
   const extensionButton = document.getElementById("extension-download");
   const extensionHint = document.getElementById("extension-hint");
 
   function renderExtensionHint() {
     if (!extensionHint) return;
     extensionHint.textContent = lang === "en"
-      ? "Coming soon to browser stores"
-      : "Скоро в магазинах браузеров";
+      ? "Available on Opera Add-ons"
+      : "Доступно в Opera Add-ons";
   }
 
   if (extensionButton) {
@@ -277,7 +278,7 @@
   }
   renderExtensionHint();
 
-  const version = "1.3.32";
+  const version = "1.3.33";
   for (const id of ["version", "footer-version"]) {
     const node = document.getElementById(id);
     if (node) node.textContent = id === "version" ? `v${version}` : version;
