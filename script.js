@@ -156,6 +156,28 @@
     [`<a href="privacy.html">Конфиденциальность</a> · <a href="/#license">Лицензия</a> · без телеметрии`]:
       `<a href="privacy.html">Privacy</a> · <a href="/#license">License</a> · no telemetry`,
     "VexCord — история версий": "VexCord — version history",
+    "Публичная оферта": "Public offer",
+    "Договор купли-продажи лицензии VexCord Pro": "License purchase agreement for VexCord Pro",
+    [`<strong>1. Термины.</strong> «Продавец» — Александр Олин, контакт: olinsasa087@gmail.com, сайт https://vexcord.layero.app. «Покупатель» — лицо, совершившее оплату лицензии. «Товар» — неисключительная лицензия на использование программы VexCord Pro версии 1.3 и старше.`]:
+      `<strong>1. Terms.</strong> “Seller” means Alexander Olin, contact olinsasa087@gmail.com, site https://vexcord.layero.app. “Buyer” means the person who paid for the license. “Product” means a non-exclusive license to use VexCord Pro version 1.3 or newer.`,
+    [`<strong>2. Предмет.</strong> Продавец передаёт Покупателю ключ активации VEX-PRO, дающий право навсегда использовать функции VexCord Pro в приложении VexCord. Ключ проверяется офлайн, без подключения к серверу Продавца.`]:
+      `<strong>2. Subject.</strong> The Seller provides the Buyer with a VEX-PRO activation key granting the right to use VexCord Pro features forever. The key is verified offline, without contacting the Seller's server.`,
+    [`<strong>3. Цена и оплата.</strong> Стоимость Товара составляет 150 (сто пятьдесят) рублей за одну лицензию. Оплата производится через платёжную систему Robokassa. Комиссия платёжной системы может взиматься отдельно.`]:
+      `<strong>3. Price and payment.</strong> The price is 150 (one hundred fifty) rubles per license. Payment is processed via Robokassa. The payment system fee may be charged separately.`,
+    [`<strong>4. Передача ключа.</strong> Ключ направляется Покупателю на адрес электронной почты, указанный при оплате, либо иным согласованным способом в течение 3 (трёх) рабочих дней после поступления оплаты.`]:
+      `<strong>4. Delivery.</strong> The key is sent to the Buyer's email specified at payment, or by another agreed method within 3 (three) business days after payment.`,
+    [`<strong>5. Права и ограничения.</strong> Лицензия выдаётся для личного использования. Покупатель не вправе перепродавать, публично распространять ключ или передавать его третьим лицам. Отслеживание сайтов и программ в VexCord остаётся бесплатным и неограниченным независимо от наличия лицензии.`]:
+      `<strong>5. Rights and limitations.</strong> The license is for personal use. The Buyer may not resell, publicly distribute or transfer the key to third parties. Site and app tracking in VexCord remains free and unlimited regardless of the license.`,
+    [`<strong>6. Возврат.</strong> Поскольку Товар является цифровым продуктом и ключ передаётся после оплаты, возврат денежных средств возможен до момента получения ключа. После получения ключа возврат производится в случаях, предусмотренных законодательством РФ. Заявка на возврат направляется на olinsasa087@gmail.com.`]:
+      `<strong>6. Refunds.</strong> Since the Product is digital and the key is delivered after payment, refunds are possible before the key is received. After delivery, refunds are governed by Russian law. Refund requests go to olinsasa087@gmail.com.`,
+    [`<strong>7. Гарантии.</strong> Продавец гарантирует, что на дату передачи ключ проходит проверку в приложении VexCord. Программа предоставляется «как есть»; подробности — в <a href="/#license">лицензионном соглашении</a>.`]:
+      `<strong>7. Warranty.</strong> The Seller warrants that the key passes verification in VexCord on the delivery date. The software is provided “as is”; see the <a href="/#license">license agreement</a>.`,
+    [`<strong>8. Срок.</strong> Лицензия действует неограниченное время. Изменение условий оферты размещается на этой странице и не ухудшает права Покупателей, уже приобретших лицензию.`]:
+      `<strong>8. Term.</strong> The license is perpetual. Changes to the offer are posted here and do not worsen the rights of Buyers who already acquired a license.`,
+    [`<strong>9. Контакты.</strong> Вопросы по оплате и активации: olinsasa087@gmail.com. Реквизиты Продавца предоставляются по запросу.`]:
+      `<strong>9. Contacts.</strong> Payment and activation questions: olinsasa087@gmail.com. Seller details are available on request.`,
+    [`Акцепт оферты — совершение оплаты. Дата публикации: 2 декабря 2026 г.`]:
+      `Acceptance of the offer is the act of payment. Published: December 2, 2026.`,
   };
 
   const ATTR_EN = {
@@ -163,6 +185,7 @@
       "VexCord — Discord Rich Presence for Windows",
     "VexCord — конфиденциальность": "VexCord — privacy",
     "VexCord — история версий": "VexCord — version history",
+    "VexCord — публичная оферта": "VexCord — public offer",
     "VexCord — Windows-приложение и браузерное расширение для Discord Rich Presence: музыка, видео, сайты и окна программ в одном статусе.":
       "VexCord — Windows app and browser extension for Discord Rich Presence: music, video, sites and app windows in one status.",
     "Всё, что ты слушаешь и смотришь — в статусе Discord. Музыка, видео, сайты и окна программ одновременно.":
@@ -286,7 +309,7 @@
   }
   renderExtensionHint();
 
-  const version = "1.3.37";
+  const version = "1.3.38";
   for (const id of ["version", "footer-version"]) {
     const node = document.getElementById(id);
     if (node) node.textContent = id === "version" ? `v${version}` : version;
