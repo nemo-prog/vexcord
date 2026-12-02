@@ -159,6 +159,7 @@
     "VexCord — история версий": "VexCord — version history",
     "Публичная оферта": "Public offer",
     "Купить VexCord Pro — 150 ₽": "Buy VexCord Pro — 150 ₽",
+    "Купить PRO": "Buy PRO",
     "Договор купли-продажи лицензии VexCord Pro": "License purchase agreement for VexCord Pro",
     [`<strong>1. Термины.</strong> «Продавец» — Александр Олин, контакт: olinsasa087@gmail.com, сайт https://vexcord.layero.app. «Покупатель» — лицо, совершившее оплату лицензии. «Товар» — неисключительная лицензия на использование программы VexCord Pro версии 1.3 и старше.`]:
       `<strong>1. Terms.</strong> “Seller” means Alexander Olin, contact olinsasa087@gmail.com, site https://vexcord.layero.app. “Buyer” means the person who paid for the license. “Product” means a non-exclusive license to use VexCord Pro version 1.3 or newer.`,
@@ -311,7 +312,7 @@
   }
   renderExtensionHint();
 
-  const version = "1.3.41";
+  const version = "1.3.42";
   for (const id of ["version", "footer-version"]) {
     const node = document.getElementById(id);
     if (node) node.textContent = id === "version" ? `v${version}` : version;
