@@ -160,6 +160,10 @@
     "Публичная оферта": "Public offer",
     "Купить VexCord Pro — 150 ₽": "Buy VexCord Pro — 150 ₽",
     "Купить PRO": "Buy PRO",
+    "Поддержка в Discord ↗": "Support on Discord ↗",
+    "Поддержка": "Support",
+    [`<strong>9. Контакты.</strong> Вопросы по оплате и активации: olinsasa087@gmail.com, <a href="https://discord.com/users/1138767780225761321" target="_blank" rel="noopener" style="color:var(--accent)">поддержка в Discord ↗</a>. Реквизиты Продавца предоставляются по запросу.`]:
+      `<strong>9. Contacts.</strong> Payment and activation questions: olinsasa087@gmail.com, <a href="https://discord.com/users/1138767780225761321" target="_blank" rel="noopener" style="color:var(--accent)">support on Discord ↗</a>. Seller details are available on request.`,
     "Договор купли-продажи лицензии VexCord Pro": "License purchase agreement for VexCord Pro",
     [`<strong>1. Термины.</strong> «Продавец» — Александр Олин, контакт: olinsasa087@gmail.com, сайт https://vexcord.layero.app. «Покупатель» — лицо, совершившее оплату лицензии. «Товар» — неисключительная лицензия на использование программы VexCord Pro версии 1.3 и старше.`]:
       `<strong>1. Terms.</strong> “Seller” means Alexander Olin, contact olinsasa087@gmail.com, site https://vexcord.layero.app. “Buyer” means the person who paid for the license. “Product” means a non-exclusive license to use VexCord Pro version 1.3 or newer.`,
@@ -312,7 +316,7 @@
   }
   renderExtensionHint();
 
-  const version = "1.3.43";
+  const version = "1.3.44";
   for (const id of ["version", "footer-version"]) {
     const node = document.getElementById(id);
     if (node) node.textContent = id === "version" ? `v${version}` : version;
