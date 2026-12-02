@@ -9,6 +9,14 @@
     "Лицензия": "License",
     "Конфиденциальность": "Privacy",
     "Перевод": "Translation",
+    "Разовая покупка за 150 ₽ — навсегда, без подписки.":
+      "One-time purchase for 150 ₽ — forever, no subscription.",
+    [`<strong>Бесплатно.</strong> Сайты и программы без лимитов, отслеживание медиа, окна, правила и темы по умолчанию, кнопка VexCord в Discord RPC (можно отключить).`]:
+      `<strong>Free.</strong> Unlimited sites and apps, media tracking, windows, rules and default themes, the VexCord button in Discord RPC (can be disabled).`,
+    [`<strong>VexCord Pro.</strong> Свой текст и ссылка кнопки в Discord RPC, дополнительные темы Spotify и свой CSS, неограниченное число кастомных активностей и пресетов, приоритетная поддержка.`]:
+      `<strong>VexCord Pro.</strong> Custom label and URL for the Discord RPC button, additional Spotify themes and custom CSS, unlimited custom activities and presets, priority support.`,
+    [`<strong>Активация.</strong> После оплаты вы получите ключ VEX-PRO. Введите его в «Настройках» приложения — проверка работает офлайн, без сервера и интернета.`]:
+      `<strong>Activation.</strong> After payment you receive a VEX-PRO key. Enter it in the app's Settings — verification works offline, with no server or internet.`,
     "Работает локально: токены Discord не используются.":
       "Works locally: Discord tokens are never used.",
     "Скачать для Windows": "Download for Windows",
@@ -278,7 +286,7 @@
   }
   renderExtensionHint();
 
-  const version = "1.3.35";
+  const version = "1.3.36";
   for (const id of ["version", "footer-version"]) {
     const node = document.getElementById(id);
     if (node) node.textContent = id === "version" ? `v${version}` : version;
