@@ -20,6 +20,7 @@
     "Работает локально: токены Discord не используются.":
       "Works locally: Discord tokens are never used.",
     "Скачать для Windows": "Download for Windows",
+    "Скачать с GitHub ↗": "Download from GitHub ↗",
     "Как установить": "How to install",
     "Скачать расширение": "Download extension",
     "Скоро в магазинах браузеров": "Coming soon to browser stores",
@@ -310,7 +311,7 @@
   }
   renderExtensionHint();
 
-  const version = "1.3.40";
+  const version = "1.3.41";
   for (const id of ["version", "footer-version"]) {
     const node = document.getElementById(id);
     if (node) node.textContent = id === "version" ? `v${version}` : version;
