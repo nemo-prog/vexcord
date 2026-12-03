@@ -20,6 +20,8 @@
     "Работает локально: токены Discord не используются.":
       "Works locally: Discord tokens are never used.",
     "Скачать для Windows": "Download for Windows",
+    "🪟 Скачать для Windows": "🪟 Download for Windows",
+    "📱 Скачать на Android": "📱 Download for Android",
     "Скачать с GitHub ↗": "Download from GitHub ↗",
     "Как установить": "How to install",
     "Скачать расширение": "Download extension",
