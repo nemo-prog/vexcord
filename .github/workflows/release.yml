@@ -21,7 +21,7 @@ jobs:
           set -euo pipefail
           VERSION="${GITHUB_REF_NAME#v}"
           ARCHIVE="vexcord-${VERSION}-win11.zip"
-          curl -fsSL --retry 3 --retry-delay 2 -o "$ARCHIVE" "https://vexcord.layero.app/$ARCHIVE"
+          curl -fsSL --retry 3 --retry-delay 2 -o "$ARCHIVE" "https://nemo-prog.github.io/vexcord/$ARCHIVE"
           test -s "$ARCHIVE"
 
       - name: Publish GitHub release
@@ -33,9 +33,9 @@ jobs:
 
             Архив: `vexcord-${{ github.ref_name }}-win11.zip` — приложение для Windows 10/11 с README, инструкцией и текстом лицензии.
 
-            История версий: https://vexcord.layero.app/changelog.html
-            Лицензия: https://vexcord.layero.app/#license
-            Конфиденциальность: https://vexcord.layero.app/privacy.html
+            История версий: https://nemo-prog.github.io/vexcord/changelog.html
+            Лицензия: https://nemo-prog.github.io/vexcord/#license
+            Конфиденциальность: https://nemo-prog.github.io/vexcord/privacy.html
 
             Браузерное расширение распространяется отдельно через магазины браузеров. В архиве нет исходников, конфигов и личных данных.
           files: vexcord-*-win11.zip

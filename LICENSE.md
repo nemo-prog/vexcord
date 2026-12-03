@@ -52,4 +52,4 @@ VexCord — бесплатная программа для Windows и брауз
    update means acceptance of the new terms.
 
 Контакт / Contact: https://github.com/nemo-prog/vexcord
-Сайт / Site: https://vexcord.layero.app
+Сайт / Site: https://nemo-prog.github.io/vexcord/

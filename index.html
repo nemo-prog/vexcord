@@ -4,13 +4,36 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="VexCord — Windows-приложение и браузерное расширение для Discord Rich Presence: музыка, видео, сайты и окна программ в одном статусе.">
-  <meta property="og:title" content="VexCord — Discord Rich Presence для Windows">
-  <meta property="og:description" content="Всё, что ты слушаешь и смотришь — в статусе Discord. Музыка, видео, сайты и окна программ одновременно.">
-  <meta property="og:type" content="website">
   <title>VexCord — Discord Rich Presence для Windows</title>
-  <link rel="icon" href="favicon.ico" sizes="any">
-  <link rel="icon" type="image/png" href="favicon.png">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="./favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="./favicon.png">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="canonical" href="https://nemo-prog.github.io/vexcord/">
+  <meta property="og:title" content="VexCord — Discord Rich Presence для Windows">
+  <meta property="og:description" content="VexCord — Windows-приложение и браузерное расширение для Discord Rich Presence: музыка, видео, сайты и окна программ в одном статусе.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nemo-prog.github.io/vexcord/">
+  <meta property="og:image" content="https://nemo-prog.github.io/vexcord/favicon.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="VexCord — Discord Rich Presence для Windows">
+  <meta name="twitter:description" content="VexCord — Windows-приложение и браузерное расширение для Discord Rich Presence: музыка, видео, сайты и окна программ в одном статусе.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "VexCord",
+    "operatingSystem": "Windows",
+    "applicationCategory": "UtilitiesApplication",
+    "description": "VexCord — Windows-приложение и браузерное расширение для Discord Rich Presence: музыка, видео, сайты и окна программ в одном статусе.",
+    "url": "https://nemo-prog.github.io/vexcord/",
+    "image": "https://nemo-prog.github.io/vexcord/favicon.png",
+    "offers": {
+      "@type": "Offer",
+      "price": "150.00",
+      "priceCurrency": "RUB"
+    }
+  }
+  </script>
 </head>
 <body>
   <div class="grid" aria-hidden="true"></div>
@@ -27,9 +50,9 @@
       <a href="#faq">FAQ</a>
       <a href="#pro">Pro</a>
       <a href="#license">Лицензия</a>
-      <a href="changelog.html">Версии</a>
+      <a href="./changelog.html">Версии</a>
     </nav>
-    <a class="buy-pro" href="/#pro" data-i18n="buyPro">Купить PRO</a>
+    <a class="buy-pro" href="#pro" data-i18n="buyPro">Купить PRO</a>
     <a class="header-github" href="https://github.com/nemo-prog/vexcord" target="_blank" rel="noopener">GitHub ↗</a>
     <a class="header-github header-support" href="https://discord.com/users/1138767780225761321" target="_blank" rel="noopener" data-i18n="supportShort">Поддержка</a>
     <div class="lang-switch" role="group" aria-label="Language / Язык">
@@ -51,10 +74,13 @@
           Несколько активностей одновременно, свои правила и темы.
         </p>
         <div class="actions">
-          <a class="btn btn-primary" href="/vexcord-1.3.47-win11.zip" download>Скачать для Windows</a>
+          <a class="btn btn-primary" href="./vexcord-1.3.47-win11.zip" download>🪟 Скачать для Windows</a>
+          <a class="btn btn-primary" href="./VexCord-Mobile-1.3.47.apk" download>📱 Скачать на Android</a>
+        </div>
+        <div class="actions" style="margin-top: 10px;">
+          <a class="btn" href="https://github.com/nemo-prog/vexcord" target="_blank" rel="noopener">Скачать с GitHub ↗</a>
           <a class="btn" href="#install">Как установить</a>
-          <a class="btn" href="https://github.com/nemo-prog/vexcord" target="_blank" rel="noopener" data-i18n="downloadGithub">Скачать с GitHub ↗</a>
-    <a class="header-github header-support" href="https://discord.com/users/1138767780225761321" target="_blank" rel="noopener" data-i18n="supportShort">Поддержка</a>
+          <a class="btn" href="https://discord.com/users/1138767780225761321" target="_blank" rel="noopener">Поддержка</a>
         </div>
         <div class="actions extension-action">
           <button class="btn" type="button" id="extension-download">Скачать расширение</button>
@@ -129,8 +155,18 @@
         <p><strong>Активация.</strong> После оплаты вы получите ключ VEX-PRO. Введите его в «Настройках» приложения — проверка работает офлайн, без сервера и интернета.</p>
       </div>
       <div class="actions">
-        <a class="btn btn-primary" href="https://auth.robokassa.ru/Merchant/Index.aspx?MerchantLogin=VexCord&amp;OutSum=150.00&amp;Description=VexCord%20Pro&amp;SignatureValue=47FF4CA1C58922902D33294112225F70" target="_blank" rel="noopener">Купить VexCord Pro — 150 ₽</a>
+        <a class="btn btn-primary" href="https://auth.robokassa.ru/Merchant/Index.aspx?MerchantLogin=VexCord&OutSum=150.00&Description=VexCord%20Pro&SignatureValue=47FF4CA1C58922902D33294112225F70" target="_blank" rel="noopener">Купить VexCord Pro — 150 ₽</a>
         <a class="btn" href="https://discord.com/users/1138767780225761321" target="_blank" rel="noopener" data-i18n="supportDiscord">Поддержка в Discord ↗</a>
+      </div>
+      <div class="payment-row">
+        <span class="payment-label">Оплата через</span>
+        <a class="payment-logo" href="https://www.robokassa.ru" target="_blank" rel="noopener" title="RoboKassa — платёжная система">
+          <svg viewBox="0 0 180 44" xmlns="http://www.w3.org/2000/svg">
+            <rect width="170" height="36" rx="7" fill="#009EF7"/>
+            <text x="8" y="25" font-family="Arial, sans-serif" font-size="18" font-weight="700" fill="#fff">Robo</text>
+            <text x="75" y="25" font-family="Arial, sans-serif" font-size="18" fill="#fff">Kassa</text>
+          </svg>
+        </a>
       </div>
     </section>
 
@@ -159,10 +195,10 @@
 
   <footer>
     <span>VEXCORD <span id="footer-version">1.3.47</span></span>
-    <span><a href="privacy.html">Конфиденциальность</a> · <a href="#license">Лицензия</a> · без телеметрии</span>
+    <span><a href="./privacy.html">Конфиденциальность</a> · <a href="#license">Лицензия</a> · без телеметрии</span>
     <span class="copyright">© 2026 Александр Олин (Nemo). Все права защищены.</span>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="./script.js"></script>
 </body>
 </html>

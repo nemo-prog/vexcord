@@ -1,0 +1,4 @@
+﻿User-agent: *
+Allow: /
+
+Sitemap: https://nemo-prog.github.io/vexcord/sitemap.xml
