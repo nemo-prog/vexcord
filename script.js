@@ -318,9 +318,40 @@
   }
   renderExtensionHint();
 
-  const version = "1.3.64";
+  const version = "1.3.65";
   for (const id of ["version", "footer-version"]) {
     const node = document.getElementById(id);
     if (node) node.textContent = id === "version" ? `v${version}` : version;
   }
+
+  // Кнопки скачивания всегда ведут на самый свежий релиз GitHub.
+  // Если API недоступен — остаются зашитые ссылки выше (fallback).
+  (function resolveLatestDownloads() {
+    const pick = (assets, kind) => {
+      const list = Array.isArray(assets) ? assets : [];
+      return kind === "win"
+        ? list.find((a) => /win11\.zip$/i.test(a.name || ""))
+        : list.find((a) => /\.apk$/i.test(a.name || ""));
+    };
+    fetch("https://api.github.com/repos/nemo-prog/vexcord/releases/latest", {
+      cache: "no-store",
+      headers: { Accept: "application/vnd.github+json" },
+    })
+      .then((res) => (res.ok ? res.json() : Promise.reject(new Error("GitHub API"))))
+      .then((rel) => {
+        const assets = rel.assets || [];
+        for (const link of document.querySelectorAll("a[data-download]")) {
+          const asset = pick(assets, link.dataset.download);
+          if (asset && asset.browser_download_url) link.href = asset.browser_download_url;
+        }
+        const tag = (rel.tag_name || "").replace(/^v/i, "");
+        if (/^\d+\.\d+\.\d+$/.test(tag)) {
+          for (const id of ["version", "footer-version"]) {
+            const node = document.getElementById(id);
+            if (node) node.textContent = id === "version" ? `v${tag}` : tag;
+          }
+        }
+      })
+      .catch(() => { /* оставляем fallback-ссылки */ });
+  })();
 })();
