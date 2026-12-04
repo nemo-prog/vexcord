@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="VexCord — пошаговый гайд по настройке мобильного приложения и десктопа, активации Pro и облачной синхронизации.">
+  <title>VexCord — гайд по настройке</title>
+  <link rel="icon" href="./favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="./favicon.png">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="canonical" href="https://nemo-prog.github.io/vexcord/guide.html">
+  <meta property="og:title" content="VexCord — гайд по настройке">
+  <meta property="og:description" content="Пошаговая настройка VexCord Mobile и десктопа, активация Pro, облачная синхронизация.">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="VexCord — гайд по настройке">
+  <meta name="twitter:description" content="Пошаговая настройка VexCord Mobile и десктопа, активация Pro, облачная синхронизация.">
+</head>
+<body>
+  <div class="grid" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="./"><span class="brand-mark" aria-hidden="true"></span><span>VEXCORD</span></a>
+    <nav class="nav"><a href="./index.html#features">Возможности</a><a href="./index.html#themes">Темы</a><a href="./index.html#install">Установка</a><a href="./index.html#faq">FAQ</a><a href="./guide.html">Гайд</a><a href="./changelog.html">Версии</a></nav>
+    <span class="version" id="version">v1.3.62</span>
+  </header>
+  <main>
+    <section class="section">
+      <h2>Гайд по настройке</h2>
+      <p class="section-lead">Коротко и по шагам: как запустить VexCord на телефоне и ПК.</p>
+
+      <div class="cards">
+        <div class="card">
+          <h3>1. Установка</h3>
+          <p>Скачайте APK VexCord Mobile и установите его на Android 8+. При первом запуске откроется онбординг из 5 шагов — он же появится снова после обновления версии.</p>
+        </div>
+        <div class="card">
+          <h3>2. Доступы</h3>
+          <p>На шаге «Доступы и питание» дайте приложению доступ к уведомлениям и отключите оптимизацию батареи для VexCord — иначе медиа-активность может не определяться в фоне.</p>
+        </div>
+        <div class="card">
+          <h3>3. Подключение к Discord</h3>
+          <p>Рекомендуется Social SDK: без токена и без ПК, но Discord должен быть установлен и залогинен на телефоне. Gateway работает без ПК, требует user token и несёт риск нарушения ToS Discord. Bot-токен не подойдёт.</p>
+        </div>
+        <div class="card">
+          <h3>4. Правила активности</h3>
+          <p>В разделах «Сайты» и «Приложения» уже есть базовые правила. ненужные можно выключить или удалить, свои — добавить по имени пакета или хосту.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Pro и активация</h2>
+      <p class="section-lead">Ключ привязывается к Discord ID один раз и не может использоваться на другом аккаунте.</p>
+      <ol class="steps">
+        <li>Откройте вкладку <strong>Pro</strong> в приложении (на ПК — Настройки → Pro).</li>
+        <li>Введите ключ вида <code>VEX-PRO-XXXX-XXXX-XXXX</code> и свой Discord ID (15–20 цифр).</li>
+        <li>Нажмите «Активировать». Сервер подтвердит ключ и привяжет его к вашему Discord ID.</li>
+        <li>После активации становятся доступны пресеты, правила, история/статистика, темы, Rich Presence+ и облачная синхронизация.</li>
+      </ol>
+      <p class="section-lead">Если ключ уже привязан к другому аккаунту — используйте другой ключ из вашего набора.</p>
+    </section>
+
+    <section class="section">
+      <h2>Мульти-аккаунт и облачная синхронизация</h2>
+      <div class="cards">
+        <div class="card">
+          <h3>Несколько аккаунтов</h3>
+          <p>В мобильном: Настройки → «Аккаунты Discord». Добавьте user-токены с названиями и переключайтесь между ними — активный используется для Gateway. Старый токен переносится автоматически. На ПК «Профили Discord» — это Application ID, а не user-аккаунты.</p>
+        </div>
+        <div class="card">
+          <h3>Cloud sync (Pro)</h3>
+          <p>Включите синхронизацию в Настройках на ПК и в мобильном. Кнопки «Отправить» / «Получить» переносят настройки, правила и пресеты. На ПК облако дополнительно подтягивается при запуске. Токены, ключи и Discord ID не передаются.</p>
+        </div>
+        <div class="card">
+          <h3>Обновления</h3>
+          <p>При выходе новой версии приложение само покажет диалог и начнёт скачивание APK. Разрешите установку из неизвестных источников, нажмите «Установить». Онбординг повторится для новой версии.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><span>VEXCORD <span id="footer-version">1.3.62</span></span><span><a href="./privacy.html">Конфиденциальность</a> · <a href="./index.html#license">Лицензия</a> · без телеметрии</span><span class="copyright">© 2026 Александр Олин (Nemo). Все права защищены.</span></footer>
+  <script src="./script.js"></script>
+</body>
+</html>
