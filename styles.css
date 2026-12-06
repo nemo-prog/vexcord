@@ -407,6 +407,91 @@ details a {
 }
 
 /* ─── Анимации ────────────────────────────────────────────────────────── */
+/* Пиксельная «загрузка» при первом открытии за сессию. */
+.boot {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  background: var(--bg);
+  transition: opacity 0.35s ease;
+}
+.boot.done { opacity: 0; pointer-events: none; }
+.boot-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 14px);
+  grid-template-rows: repeat(3, 14px);
+  gap: 4px;
+}
+.boot-grid i { background: var(--accent); opacity: 0; animation: bootCell 0.4s steps(1) forwards; }
+.boot-grid i:nth-child(1) { animation-delay: 0.05s; }
+.boot-grid i:nth-child(2) { animation-delay: 0.1s; }
+.boot-grid i:nth-child(3) { animation-delay: 0.15s; }
+.boot-grid i:nth-child(4) { animation-delay: 0.2s; }
+.boot-grid i:nth-child(5) { animation-delay: 0.25s; }
+.boot-grid i:nth-child(6) { animation-delay: 0.3s; }
+.boot-grid i:nth-child(7) { animation-delay: 0.35s; }
+.boot-grid i:nth-child(8) { animation-delay: 0.4s; }
+.boot-grid i:nth-child(9) { animation-delay: 0.45s; }
+.boot-text {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 12px;
+  letter-spacing: 5px;
+  color: var(--accent);
+}
+@keyframes bootCell {
+  to { opacity: 1; }
+}
+
+/* Подсветка карточки за курсором. */
+.card { position: relative; }
+.card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  background: radial-gradient(
+    220px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(184, 167, 240, 0.1),
+    transparent 60%
+  );
+}
+.card:hover::after { opacity: 1; }
+
+/* Пиксельное подчёркивание заголовков секций. */
+.section h2 { position: relative; }
+.section h2::after {
+  content: "";
+  display: block;
+  width: 0;
+  height: 3px;
+  margin-top: 10px;
+  background: var(--accent);
+  transition: width 0.5s ease 0.15s;
+}
+.section h2.in::after { width: 42px; }
+
+/* Глитч логотипа при наведении. */
+.brand:hover span:last-child {
+  animation: brandGlitch 0.3s steps(2) 1;
+}
+@keyframes brandGlitch {
+  25% { transform: translate(-1px, 1px); }
+  50% { transform: translate(1px, -1px); }
+  75% { transform: translate(-1px, 0); }
+}
+
+/* Точки заголовка окна мигают по очереди. */
+.window-title span { animation: blink 2.4s steps(1) infinite; }
+.window-title span:nth-child(2) { animation-delay: 0.3s; }
+.window-title span:nth-child(3) { animation-delay: 0.6s; }
+
 @keyframes fadeUp {
   from { opacity: 0; transform: translateY(16px); }
   to { opacity: 1; transform: none; }

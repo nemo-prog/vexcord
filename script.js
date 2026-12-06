@@ -278,6 +278,7 @@
     "<strong>1.3.94.</strong> Мобильное приложение: заголовки секций и статусы в верхнем регистре тоже переводятся (регистронезависимый словарь).": "<strong>1.3.94.</strong> Mobile app: uppercase section headers and statuses are translated too (case-insensitive dictionary).",
     "<strong>1.3.95.</strong> Мобильное приложение: навигация снова сбоку на телефоне (возврат нижней панели от 1.3.85), остальные улучшения дизайна сохранены.": "<strong>1.3.95.</strong> Mobile app: navigation is back on the side on phones (the 1.3.85 bottom bar is reverted); other design improvements are kept.",
     "<strong>1.3.96.</strong> Сайт: анимации (появление секций при прокрутке, парение окна, живой пиксельный фон, полоса прогресса, ховеры кнопок и карточек), контраст подписей исправлен и ссылки в тексте подчёркнуты — Lighthouse Accessibility 100.": "<strong>1.3.96.</strong> Site: animations (scroll reveals, floating window, living pixel background, progress bar, button and card hovers), fixed label contrast and underlined in-text links — Lighthouse Accessibility 100.",
+    "<strong>1.3.97.</strong> Анимации везде: сайт — пиксельная загрузка, подсветка карточек за курсором, подчёркивание заголовков, глитч логотипа, мигающие точки окна; расширение — появление вкладок и карточек, пульс индикатора, отклик кнопок и ползунка, тост; ПК — плавные наведение/выбор, пульс индикатора эфира, появление и затухание уведомлений; телефон — пульс точек статуса, плавная подсветка навигации, нажатие кнопок, прогресс загрузки, смена экранов.": "<strong>1.3.97.</strong> Animations everywhere: site — pixel boot, cursor spotlight on cards, heading underline, logo glitch, blinking window dots; extension — tab and card entrance, status pulse, button and slider feedback, toast; desktop — smooth hover/selection, live-dot pulse, notice fade in/out; phone — status dot pulse, animated nav highlight, button press, download progress, screen fade.",
   };
 
   const ATTR_EN = {
@@ -409,7 +410,7 @@
   }
   renderExtensionHint();
 
-  const version = "1.3.96";
+  const version = "1.3.97";
   for (const id of ["version", "footer-version"]) {
     const node = document.getElementById(id);
     if (node) node.textContent = id === "version" ? `v${version}` : version;
@@ -454,6 +455,35 @@
       ? window.matchMedia("(prefers-reduced-motion: reduce)").matches
       : false;
     if (reduced) return;
+
+    // Пиксельная «загрузка» один раз за сессию.
+    let booted = "1";
+    try { booted = sessionStorage.getItem("vex-booted") || ""; } catch (_error) { booted = "1"; }
+    if (!booted) {
+      try { sessionStorage.setItem("vex-booted", "1"); } catch (_error) { /* ignore */ }
+      const boot = document.createElement("div");
+      boot.className = "boot";
+      boot.setAttribute("aria-hidden", "true");
+      const grid = document.createElement("div");
+      grid.className = "boot-grid";
+      for (let i = 0; i < 9; i += 1) grid.append(document.createElement("i"));
+      const text = document.createElement("div");
+      text.className = "boot-text";
+      text.textContent = "VEXCORD";
+      boot.append(grid, text);
+      document.body.append(boot);
+      window.setTimeout(() => boot.classList.add("done"), 750);
+      window.setTimeout(() => boot.remove(), 1150);
+    }
+
+    // Подсветка карточки следует за курсором.
+    document.querySelectorAll(".card").forEach((card) => {
+      card.addEventListener("pointermove", (event) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty("--mx", event.clientX - rect.left + "px");
+        card.style.setProperty("--my", event.clientY - rect.top + "px");
+      });
+    });
 
     const bar = document.createElement("div");
     bar.className = "scroll-progress";
