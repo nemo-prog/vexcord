@@ -274,6 +274,7 @@
     "Полные описания выпусков: <a href=\"https://github.com/nemo-prog/vexcord/releases\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--accent)\">страница релизов на GitHub ↗</a> <a class=\"header-github header-support\" href=\"https://discord.com/users/1138767780225761321\" target=\"_blank\" rel=\"noopener\" data-i18n=\"supportShort\">Поддержка</a>": "Full release notes: <a href=\"https://github.com/nemo-prog/vexcord/releases\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--accent)\">GitHub releases page ↗</a> <a class=\"header-github header-support\" href=\"https://discord.com/users/1138767780225761321\" target=\"_blank\" rel=\"noopener\" data-i18n=\"supportShort\">Support</a>",
     "страница релизов на GitHub ↗": "GitHub releases page ↗",
     "<strong>1.3.92.</strong> Переводы: сайт полностью переводится на всех страницах (гайд получил переключатель RU/EN, восстановлены записи changelog, добавлены недостающие строки), приложение — 34 пропущенных перевода и десятки строк вне tr(), расширение — подписи медиа-кнопок.": "<strong>1.3.92.</strong> Translations: the site is fully translated on every page (the guide got its RU/EN switcher, changelog entries repaired, missing strings added), the app got 34 missing translations plus dozens of strings outside tr(), and the extension translated its media button labels.",
+    "<strong>1.3.93.</strong> Мобильное приложение: RU/EN перевод интерфейса (248 строк) и переключатель языка в Настройках; по умолчанию язык берётся из системы.": "<strong>1.3.93.</strong> Mobile app: RU/EN interface translation (248 strings) and a language switch in Settings; the default language follows the system.",
   };
 
   const ATTR_EN = {
@@ -405,7 +406,7 @@
   }
   renderExtensionHint();
 
-  const version = "1.3.92";
+  const version = "1.3.93";
   for (const id of ["version", "footer-version"]) {
     const node = document.getElementById(id);
     if (node) node.textContent = id === "version" ? `v${version}` : version;
