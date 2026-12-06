@@ -280,6 +280,9 @@
     "<strong>1.3.96.</strong> Сайт: анимации (появление секций при прокрутке, парение окна, живой пиксельный фон, полоса прогресса, ховеры кнопок и карточек), контраст подписей исправлен и ссылки в тексте подчёркнуты — Lighthouse Accessibility 100.": "<strong>1.3.96.</strong> Site: animations (scroll reveals, floating window, living pixel background, progress bar, button and card hovers), fixed label contrast and underlined in-text links — Lighthouse Accessibility 100.",
     "<strong>1.3.97.</strong> Анимации везде: сайт — пиксельная загрузка, подсветка карточек за курсором, подчёркивание заголовков, глитч логотипа, мигающие точки окна; расширение — появление вкладок и карточек, пульс индикатора, отклик кнопок и ползунка, тост; ПК — плавные наведение/выбор, пульс индикатора эфира, появление и затухание уведомлений; телефон — пульс точек статуса, плавная подсветка навигации, нажатие кнопок, прогресс загрузки, смена экранов.": "<strong>1.3.97.</strong> Animations everywhere: site — pixel boot, cursor spotlight on cards, heading underline, logo glitch, blinking window dots; extension — tab and card entrance, status pulse, button and slider feedback, toast; desktop — smooth hover/selection, live-dot pulse, notice fade in/out; phone — status dot pulse, animated nav highlight, button press, download progress, screen fade.",
     "<strong>1.3.98.</strong> Мобильное приложение: исправлен таймаут при скачивании обновления — увеличены сетевые таймауты, добавлена докачка с места обрыва и повторы, ошибка сети показывается понятным текстом.": "<strong>1.3.98.</strong> Mobile app: fixed the update download timeout — longer network timeouts, resume from where it stopped, retries, and a clear message for network errors.",
+    "Тур по интерфейсу": "Interface tour",
+    "Коротко о том, что умеет VexCord: листай стрелками, точками или подожди — слайды сменятся сами.": "A quick look at what VexCord can do: browse with arrows, dots, or just wait — slides advance by themselves.",
+    "<strong>1.3.99.</strong> Анимации и тур: на сайте появился интерактивный тур по интерфейсу с макетами экранов и автопрокруткой, пиксельная загрузка, подсветка карточек за курсором и глитч логотипа; расширение, ПК и телефон получили плавные переходы, пульс индикаторов и отклик кнопок.": "<strong>1.3.99.</strong> Animations and a tour: the site now has an interactive interface tour with screen mockups and autoplay, plus a pixel boot, cursor spotlight on cards and a logo glitch; the extension, desktop app and phone got smooth transitions, pulsing indicators and button feedback.",
   };
 
   const ATTR_EN = {
@@ -347,6 +350,8 @@
     translatePage();
     renderThemes();
     renderExtensionHint();
+    // Динамические блоки (тур) перерисовывают свои тексты сами.
+    document.dispatchEvent(new CustomEvent("vexcord-lang"));
   }
 
   const ruButton = document.getElementById("lang-ru");
@@ -411,7 +416,7 @@
   }
   renderExtensionHint();
 
-  const version = "1.3.98";
+  const version = "1.3.99";
   for (const id of ["version", "footer-version"]) {
     const node = document.getElementById(id);
     if (node) node.textContent = id === "version" ? `v${version}` : version;
@@ -502,7 +507,8 @@
     const targets = document.querySelectorAll(
       "main .section > h2, main .section > .section-lead, main .section > .cards, " +
       "main .section > .steps, main .section > .license, main .section > details, " +
-      "main .section > .actions, main .section > .payment-row, .hero-copy > *, .hero-visual"
+      "main .section > .actions, main .section > .payment-row, main .section > .tour, " +
+      ".hero-copy > *, .hero-visual"
     );
     const observer = new IntersectionObserver(
       (entries) => {
@@ -523,5 +529,158 @@
     window.setTimeout(() => {
       document.querySelectorAll(".reveal:not(.in)").forEach((element) => element.classList.add("in"));
     }, 2500);
+  })();
+
+  // ─── Тур по интерфейсу ────────────────────────────────────────────────
+  const TOUR = [
+    {
+      mock: "now",
+      title: ["Сейчас играет", "Now playing"],
+      text: [
+        "Обложка, трек, источник и прогресс в одном окне. Обновляется само.",
+        "Cover, track, source and progress in one window. Updates itself.",
+      ],
+    },
+    {
+      mock: "vol",
+      title: ["Громкость вкладки", "Tab volume"],
+      text: [
+        "До 600 %, эквалайзер, буст голоса и басов. Настройки запоминаются для каждого сайта.",
+        "Up to 600%, equalizer, voice and bass boost. Settings are remembered per site.",
+      ],
+    },
+    {
+      mock: "sleep",
+      title: ["Слип-таймер", "Sleep timer"],
+      text: [
+        "15, 30, 60 или 120 минут. По окончании музыка останавливается сама, отсчёт виден на иконке.",
+        "15, 30, 60 or 120 minutes. Music stops by itself, the countdown shows on the icon.",
+      ],
+    },
+    {
+      mock: "clean",
+      title: ["Очистка", "Cleanup"],
+      text: [
+        "Реклама, Shorts, спонсорские вставки и трекинг в ссылках — отключается по категориям.",
+        "Ads, Shorts, sponsored segments and tracking in links — toggle by category.",
+      ],
+    },
+    {
+      mock: "src",
+      title: ["Сайты и программы", "Sites and apps"],
+      text: [
+        "Отдельное правило для каждого источника: Details, State, картинка, таймер и приоритет.",
+        "A separate rule per source: Details, State, image, timer and priority.",
+      ],
+    },
+    {
+      mock: "phone",
+      title: ["Телефон", "Phone"],
+      text: [
+        "VexCord Mobile: Social SDK или Gateway, история, темы и облачная синхронизация.",
+        "VexCord Mobile: Social SDK or Gateway, history, themes and cloud sync.",
+      ],
+    },
+  ];
+
+  (function initTour() {
+    const root = document.getElementById("tour");
+    if (!root) return;
+    const screen = document.getElementById("tour-screen");
+    const titleEl = document.getElementById("tour-title");
+    const textEl = document.getElementById("tour-text");
+    const indexEl = document.getElementById("tour-index");
+    const totalEl = document.getElementById("tour-total");
+    const dotsEl = document.getElementById("tour-dots");
+    const prev = document.getElementById("tour-prev");
+    const next = document.getElementById("tour-next");
+    const progress = document.getElementById("tour-progress");
+    const SLIDE_MS = 6500;
+    const reduced = window.matchMedia
+      ? window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      : false;
+    let current = 0;
+    let direction = 1;
+    let auto = !reduced;
+    let timer = null;
+    let startedAt = 0;
+    let remaining = SLIDE_MS;
+
+    totalEl.textContent = String(TOUR.length).padStart(2, "0");
+    TOUR.forEach((_, index) => {
+      const dot = document.createElement("button");
+      dot.type = "button";
+      dot.className = "tour-dot";
+      dot.setAttribute("aria-label", String(index + 1));
+      dot.addEventListener("click", () => {
+        auto = false;
+        go(index);
+      });
+      dotsEl.append(dot);
+    });
+
+    function render() {
+      const slide = TOUR[current];
+      const template = document.getElementById("tour-mock-" + slide.mock);
+      screen.innerHTML = "";
+      if (template) screen.append(template.content.cloneNode(true));
+      titleEl.textContent = slide.title[lang === "en" ? 1 : 0];
+      textEl.textContent = slide.text[lang === "en" ? 1 : 0];
+      indexEl.textContent = String(current + 1).padStart(2, "0");
+      [...dotsEl.children].forEach((dot, index) =>
+        dot.classList.toggle("active", index === current)
+      );
+      prev.setAttribute("aria-label", lang === "en" ? "Previous" : "Назад");
+      next.setAttribute("aria-label", lang === "en" ? "Next" : "Вперёд");
+      const cls = direction > 0 ? "tour-anim-in" : "tour-anim-in-back";
+      for (const element of [screen, titleEl, textEl]) {
+        element.classList.remove("tour-anim-in", "tour-anim-in-back");
+        void element.offsetWidth;
+        element.classList.add(cls);
+      }
+    }
+
+    function go(index) {
+      direction = index >= current ? 1 : -1;
+      current = (index + TOUR.length) % TOUR.length;
+      render();
+      if (auto) arm();
+    }
+
+    function arm() {
+      clearTimeout(timer);
+      remaining = SLIDE_MS;
+      startedAt = Date.now();
+      progress.style.animation = "none";
+      void progress.offsetWidth;
+      progress.style.animation = `tourProgress ${SLIDE_MS}ms linear forwards`;
+      timer = setTimeout(() => go(current + 1), SLIDE_MS);
+    }
+
+    prev.addEventListener("click", () => {
+      auto = false;
+      go(current - 1);
+    });
+    next.addEventListener("click", () => {
+      auto = false;
+      go(current + 1);
+    });
+    root.addEventListener("mouseenter", () => {
+      if (!auto) return;
+      clearTimeout(timer);
+      progress.style.animationPlayState = "paused";
+      remaining -= Date.now() - startedAt;
+    });
+    root.addEventListener("mouseleave", () => {
+      if (!auto) return;
+      startedAt = Date.now();
+      progress.style.animationPlayState = "running";
+      clearTimeout(timer);
+      timer = setTimeout(() => go(current + 1), Math.max(800, remaining));
+    });
+    document.addEventListener("vexcord-lang", render);
+
+    render();
+    if (auto) arm();
   })();
 })();

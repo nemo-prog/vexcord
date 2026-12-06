@@ -492,6 +492,185 @@ details a {
 .window-title span:nth-child(2) { animation-delay: 0.3s; }
 .window-title span:nth-child(3) { animation-delay: 0.6s; }
 
+/* ─── Тур по интерфейсу ──────────────────────────────────────────────── */
+.tour {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 18px;
+  margin-top: 6px;
+}
+
+.tour-stage {
+  position: relative;
+  isolation: isolate;
+  min-height: 300px;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background-color: var(--panel);
+  background-image: var(--pixel-panel);
+  background-size: 64px 64px;
+  clip-path: var(--pixel-clip-notched);
+  box-shadow: inset 0 0 0 999px rgba(20, 22, 29, 0.52);
+  filter: drop-shadow(3px 3px 0 rgba(0, 0, 0, 0.35));
+}
+.tour-stage::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  padding: 1px;
+  background: var(--line-2);
+  clip-path: var(--pixel-clip-notched);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.tour-screen { width: 100%; display: grid; place-items: center; }
+
+.tour-card {
+  border: 1px solid var(--line-2);
+  background: var(--panel-2);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  clip-path: var(--pixel-clip);
+}
+.tour-count {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 14px;
+  letter-spacing: 2px;
+  color: var(--accent);
+}
+.tour-card h3 { margin: 0; font-size: 22px; letter-spacing: -0.5px; }
+.tour-card p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.65; flex: 1; }
+
+.tour-controls { display: flex; align-items: center; gap: 8px; }
+.tour-btn {
+  border: 1px solid var(--line-2);
+  background: var(--panel);
+  color: var(--text);
+  padding: 7px 11px;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  transition: border-color 0.15s, color 0.15s, transform 0.1s;
+}
+.tour-btn:hover { border-color: var(--accent); color: var(--accent); }
+.tour-btn:active { transform: translateY(1px); }
+.tour-dots { display: flex; gap: 6px; flex: 1; justify-content: center; }
+.tour-dot {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: 1px solid var(--line-2);
+  background: var(--panel);
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s;
+}
+.tour-dot:hover { border-color: var(--accent); }
+.tour-dot.active { background: var(--accent); border-color: var(--accent); }
+
+.tour-progress { height: 3px; background: var(--line); overflow: hidden; }
+.tour-progress i { display: block; height: 100%; width: 100%; background: var(--accent); transform-origin: 0 50%; transform: scaleX(0); }
+@keyframes tourProgress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes tourIn {
+  from { opacity: 0; transform: translateX(14px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes tourInBack {
+  from { opacity: 0; transform: translateX(-14px); }
+  to { opacity: 1; transform: none; }
+}
+.tour-anim-in { animation: tourIn 0.32s ease both; }
+.tour-anim-in-back { animation: tourInBack 0.32s ease both; }
+
+/* Макеты экранов внутри тура. */
+.mock {
+  width: min(300px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  background: var(--bg);
+  border: 1px solid var(--line-2);
+  box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.4);
+}
+.mock-phone { width: min(190px, 100%); border-width: 2px; }
+.mock-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: var(--accent);
+}
+.mock-sq { width: 5px; height: 5px; background: var(--accent); }
+.mock-art {
+  height: 88px;
+  border: 1px solid var(--line);
+  background:
+    linear-gradient(90deg, transparent 48%, rgba(0, 0, 0, 0.3) 48% 52%, transparent 52%),
+    linear-gradient(transparent 48%, rgba(0, 0, 0, 0.3) 48% 52%, transparent 52%),
+    conic-gradient(from 45deg, #d94f70, #f0c419, #4ade80, #38bdf8, #c084fc, #d94f70);
+  image-rendering: pixelated;
+}
+.mock-title { font-size: 13px; color: var(--text); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mock-sub { font-size: 11px; color: var(--muted); }
+.mock-progress { height: 7px; display: flex; background: #1b1a21; border: 1px solid var(--line); }
+.mock-progress i { display: block; height: 100%; background: var(--accent); }
+.mock-time { font-family: Consolas, monospace; font-size: 10px; color: var(--faint, var(--muted)); }
+.mock-scale { display: flex; justify-content: space-between; font-family: Consolas, monospace; font-size: 10px; color: var(--muted); }
+.mock-value { color: var(--text); font-weight: 700; }
+.mock-slider { position: relative; height: 8px; background: #1b1a21; border: 1px solid var(--line); margin: 4px 0; }
+.mock-slider i { position: absolute; left: 0; top: 0; bottom: 0; background: var(--accent); }
+.mock-knob { position: absolute; top: -5px; left: calc(50% - 4px); width: 8px; height: 16px; background: var(--accent); border: 1px solid #d9cffd; box-shadow: 1px 1px 0 #7e6fc4; }
+.mock-chips { display: flex; gap: 5px; flex-wrap: wrap; }
+.mock-chips span {
+  flex: 1;
+  text-align: center;
+  border: 1px solid var(--line-2);
+  background: var(--panel);
+  padding: 4px 5px;
+  font-family: Consolas, monospace;
+  font-size: 9.5px;
+  color: var(--muted);
+}
+.mock-chips span.on { background: var(--accent); color: var(--bg); border-color: #d9cffd; }
+.mock-time-big { font-family: Consolas, monospace; font-size: 34px; color: var(--text); letter-spacing: 2px; text-align: center; }
+.mock-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  background: var(--line);
+  border: 1px solid var(--line-2);
+  font-family: Consolas, monospace;
+  font-size: 10.5px;
+  color: var(--text);
+}
+.mock-row .mock-tag { margin-left: auto; color: var(--muted); font-size: 9px; }
+.mock-row .mock-toggle { margin-left: auto; }
+.mock-dot { width: 6px; height: 6px; background: var(--line-2); flex: 0 0 auto; }
+.mock-dot.on { background: #4ade80; }
+.mock-toggle { width: 26px; height: 12px; border: 1px solid var(--line-2); background: var(--bg); position: relative; flex: 0 0 auto; }
+.mock-toggle::after { content: ""; position: absolute; left: 1px; top: 1px; width: 8px; height: 8px; background: var(--muted); }
+.mock-toggle.on { background: var(--accent); border-color: #d9cffd; }
+.mock-toggle.on::after { left: 15px; background: var(--bg); }
+
 @keyframes fadeUp {
   from { opacity: 0; transform: translateY(16px); }
   to { opacity: 1; transform: none; }
@@ -613,6 +792,8 @@ details[open] summary { color: var(--accent); }
 
 @media (max-width: 860px) {
   .window { animation: none; }
+  .tour { grid-template-columns: 1fr; }
+  .tour-stage { min-height: 260px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
