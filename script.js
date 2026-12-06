@@ -287,6 +287,7 @@
     "<strong>1.3.101.</strong> Мобильное приложение: Social SDK больше не пугает «SDK не установлен» — показывается честный статус «Не подключено», доступность SDK и кнопка перехода на GATEWAY; карточка режима теперь сразу под выбором подключения.": "<strong>1.3.101.</strong> Mobile app: Social SDK no longer says \"SDK not installed\" — it shows an honest \"Not connected\" status, SDK availability and a switch to GATEWAY; the mode card now sits right below the connection selector.",
     "<strong>1.3.102.</strong> Мобильное приложение: режим «Social SDK» в интерфейсе переименован в «APP ID» — приложение просит Application ID, а не Social SDK.": "<strong>1.3.102.</strong> Mobile app: the \"Social SDK\" mode is renamed to \"APP ID\" in the interface — the app asks for an Application ID, not Social SDK.",
     "<strong>1.3.103.</strong> ПК: подсветка при наведении теперь появляется у каждой панели списка, а не только у первой.": "<strong>1.3.103.</strong> Desktop: the hover outline now appears on every panel in a list, not just the first one.",
+    "<strong>1.3.104.</strong> ПК: рамки полей ввода и выделение теперь сразу в цвете сохранённой темы (стиль применялся до загрузки настроек).": "<strong>1.3.104.</strong> Desktop: input field outlines and selection now match the saved theme immediately (the style was applied before settings loaded).",
   };
 
   const ATTR_EN = {
@@ -420,7 +421,7 @@
   }
   renderExtensionHint();
 
-  const version = "1.3.103";
+  const version = "1.3.104";
   for (const id of ["version", "footer-version"]) {
     const node = document.getElementById(id);
     if (node) node.textContent = id === "version" ? `v${version}` : version;
