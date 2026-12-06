@@ -289,6 +289,7 @@
     "<strong>1.3.103.</strong> ПК: подсветка при наведении теперь появляется у каждой панели списка, а не только у первой.": "<strong>1.3.103.</strong> Desktop: the hover outline now appears on every panel in a list, not just the first one.",
     "<strong>1.3.104.</strong> ПК: рамки полей ввода и выделение теперь сразу в цвете сохранённой темы (стиль применялся до загрузки настроек).": "<strong>1.3.104.</strong> Desktop: input field outlines and selection now match the saved theme immediately (the style was applied before settings loaded).",
     "<strong>1.3.105.</strong> ПК-приложение, расширение и сайт: интерфейс стал чуть темнее (фон и панели) для более глубокого контраста.": "<strong>1.3.105.</strong> Desktop app, extension and site: the interface is slightly darker (background and panels) for deeper contrast.",
+    "<strong>1.3.106.</strong> ПК-приложение, расширение и сайт: интерфейс стал ещё темнее.": "<strong>1.3.106.</strong> Desktop app, extension and site: the interface is even darker.",
   };
 
   const ATTR_EN = {
@@ -422,7 +423,7 @@
   }
   renderExtensionHint();
 
-  const version = "1.3.105";
+  const version = "1.3.106";
   for (const id of ["version", "footer-version"]) {
     const node = document.getElementById(id);
     if (node) node.textContent = id === "version" ? `v${version}` : version;
