@@ -1,7 +1,7 @@
 :root {
-  --bg: #08080b;
-  --panel: #0f0f14;
-  --panel-2: #14141b;
+  --bg: #060608;
+  --panel: #0c0c10;
+  --panel-2: #111117;
   --line: #26252e;
   --accent: #b8a7f0;
   --accent-2: #7e6fc4;
@@ -39,7 +39,7 @@ h1, h2, h3, .brand, .kicker, .nav, .btn, .version, .lang-toggle, .lang-label,
   background-color: var(--bg);
   background-image: var(--pixel-page);
   background-size: 64px 64px;
-  box-shadow: inset 0 0 0 999px rgba(13, 14, 18, 0.58);
+  box-shadow: inset 0 0 0 999px rgba(10, 11, 14, 0.58);
 }
 
 a { color: inherit; text-decoration: none; }
@@ -52,7 +52,7 @@ code { color: var(--accent); }
   gap: 12px 28px;
   padding: 18px 5vw;
   border-bottom: 1px solid var(--line);
-  background: rgba(8, 8, 11, 0.85);
+  background: rgba(6, 6, 8, 0.85);
   backdrop-filter: blur(12px);
   position: sticky;
   top: 0;
@@ -281,19 +281,19 @@ footer .copyright { color: var(--muted); }
 
 /* ─── Pixel skin: бесшовная мозаика + ступенчатые рамки ─── */
 :root {
-  --bg: #0d0e12;
-  --panel: #14161d;
-  --panel-2: #171922;
+  --bg: #0a0b0e;
+  --panel: #101218;
+  --panel-2: #13151c;
   --line: #2a2d38;
   --line-2: #323644;
-  --pixel-page: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'64'%20height%3D'64'%20shape-rendering%3D'crispEdges'%3E%3Crect%20width%3D'64'%20height%3D'64'%20fill%3D'%230d0e12'%2F%3E%3Cpath%20fill%3D'%230b0c10'%20d%3D'M24%200h4v4h-4zM56%200h4v4h-4zM4%204h4v4h-4zM24%204h4v4h-4zM36%204h4v4h-4zM44%204h4v4h-4zM0%208h4v4h-4zM20%208h4v4h-4zM48%208h4v4h-4zM52%208h4v4h-4zM4%2016h4v4h-4zM20%2016h4v4h-4zM28%2016h4v4h-4zM52%2016h4v4h-4zM32%2020h4v4h-4zM60%2020h4v4h-4zM4%2024h4v4h-4zM12%2024h4v4h-4zM44%2024h4v4h-4zM8%2028h4v4h-4zM12%2028h4v4h-4zM28%2028h4v4h-4zM4%2032h4v4h-4zM8%2032h4v4h-4zM28%2032h4v4h-4zM36%2032h4v4h-4zM52%2032h4v4h-4zM16%2036h4v4h-4zM44%2036h4v4h-4zM0%2040h4v4h-4zM12%2040h4v4h-4zM16%2040h4v4h-4zM40%2040h4v4h-4zM4%2044h4v4h-4zM28%2044h4v4h-4zM36%2044h4v4h-4zM40%2044h4v4h-4zM44%2044h4v4h-4zM48%2048h4v4h-4zM0%2052h4v4h-4zM8%2052h4v4h-4zM36%2052h4v4h-4zM44%2052h4v4h-4zM28%2056h4v4h-4zM40%2056h4v4h-4zM24%2060h4v4h-4z'%2F%3E%3Cpath%20fill%3D'%230f1015'%20d%3D'M16%200h4v4h-4zM52%200h4v4h-4zM0%204h4v4h-4zM60%204h4v4h-4zM12%208h4v4h-4zM8%2012h4v4h-4zM56%2012h4v4h-4zM0%2016h4v4h-4zM8%2016h4v4h-4zM16%2016h4v4h-4zM44%2016h4v4h-4zM56%2016h4v4h-4zM16%2020h4v4h-4zM24%2020h4v4h-4zM20%2028h4v4h-4zM36%2028h4v4h-4zM0%2032h4v4h-4zM44%2032h4v4h-4zM48%2032h4v4h-4zM56%2032h4v4h-4zM0%2036h4v4h-4zM24%2036h4v4h-4zM24%2040h4v4h-4zM44%2040h4v4h-4zM60%2040h4v4h-4zM32%2044h4v4h-4zM48%2044h4v4h-4zM36%2048h4v4h-4zM44%2048h4v4h-4zM56%2048h4v4h-4zM4%2052h4v4h-4zM20%2052h4v4h-4zM32%2052h4v4h-4zM44%2056h4v4h-4zM20%2060h4v4h-4zM36%2060h4v4h-4zM48%2060h4v4h-4zM52%2060h4v4h-4z'%2F%3E%3Cpath%20fill%3D'%2313151b'%20d%3D'M48%200h4v4h-4zM56%204h4v4h-4zM28%208h4v4h-4zM40%208h4v4h-4zM56%208h4v4h-4zM0%2012h4v4h-4zM28%2012h4v4h-4zM0%2020h4v4h-4zM28%2020h4v4h-4zM44%2020h4v4h-4zM8%2024h4v4h-4zM32%2024h4v4h-4zM32%2028h4v4h-4zM40%2032h4v4h-4zM60%2032h4v4h-4zM8%2036h4v4h-4zM12%2036h4v4h-4zM4%2040h4v4h-4zM0%2044h4v4h-4zM8%2044h4v4h-4zM16%2044h4v4h-4zM8%2048h4v4h-4zM32%2048h4v4h-4zM24%2052h4v4h-4zM28%2052h4v4h-4zM20%2056h4v4h-4zM24%2056h4v4h-4zM60%2056h4v4h-4z'%2F%3E%3C%2Fsvg%3E");
-  --pixel-panel: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'64'%20height%3D'64'%20shape-rendering%3D'crispEdges'%3E%3Crect%20width%3D'64'%20height%3D'64'%20fill%3D'%2314161d'%2F%3E%3Cpath%20fill%3D'%23121319'%20d%3D'M0%200h4v4h-4zM12%200h4v4h-4zM20%200h4v4h-4zM40%200h4v4h-4zM44%200h4v4h-4zM44%204h4v4h-4zM56%204h4v4h-4zM8%208h4v4h-4zM16%208h4v4h-4zM44%208h4v4h-4zM8%2012h4v4h-4zM32%2012h4v4h-4zM36%2012h4v4h-4zM44%2012h4v4h-4zM0%2016h4v4h-4zM24%2016h4v4h-4zM40%2016h4v4h-4zM56%2016h4v4h-4zM28%2020h4v4h-4zM52%2020h4v4h-4zM0%2024h4v4h-4zM0%2028h4v4h-4zM16%2028h4v4h-4zM28%2028h4v4h-4zM28%2032h4v4h-4zM36%2032h4v4h-4zM48%2032h4v4h-4zM52%2032h4v4h-4zM56%2032h4v4h-4zM8%2036h4v4h-4zM12%2036h4v4h-4zM20%2036h4v4h-4zM40%2036h4v4h-4zM56%2036h4v4h-4zM8%2040h4v4h-4zM20%2040h4v4h-4zM52%2040h4v4h-4zM56%2040h4v4h-4zM4%2044h4v4h-4zM44%2048h4v4h-4zM56%2048h4v4h-4zM16%2052h4v4h-4zM28%2052h4v4h-4zM32%2052h4v4h-4zM0%2056h4v4h-4zM16%2056h4v4h-4zM28%2056h4v4h-4zM0%2060h4v4h-4zM16%2060h4v4h-4zM24%2060h4v4h-4zM28%2060h4v4h-4zM32%2060h4v4h-4zM36%2060h4v4h-4zM40%2060h4v4h-4zM52%2060h4v4h-4z'%2F%3E%3Cpath%20fill%3D'%23171922'%20d%3D'M4%200h4v4h-4zM16%200h4v4h-4zM24%200h4v4h-4zM8%204h4v4h-4zM36%204h4v4h-4zM60%204h4v4h-4zM12%208h4v4h-4zM20%208h4v4h-4zM32%208h4v4h-4zM48%2012h4v4h-4zM60%2012h4v4h-4zM32%2016h4v4h-4zM12%2020h4v4h-4zM24%2020h4v4h-4zM4%2028h4v4h-4zM32%2028h4v4h-4zM20%2032h4v4h-4zM60%2032h4v4h-4zM12%2040h4v4h-4zM16%2044h4v4h-4zM40%2044h4v4h-4zM56%2044h4v4h-4zM20%2048h4v4h-4zM36%2048h4v4h-4zM60%2048h4v4h-4zM20%2052h4v4h-4zM24%2052h4v4h-4zM20%2056h4v4h-4zM44%2056h4v4h-4zM56%2060h4v4h-4zM60%2060h4v4h-4z'%2F%3E%3Cpath%20fill%3D'%23101117'%20d%3D'M8%200h4v4h-4zM0%208h4v4h-4zM56%208h4v4h-4zM4%2012h4v4h-4zM16%2020h4v4h-4zM24%2028h4v4h-4zM48%2028h4v4h-4zM0%2036h4v4h-4zM16%2036h4v4h-4zM28%2036h4v4h-4zM36%2036h4v4h-4zM32%2040h4v4h-4zM8%2044h4v4h-4zM12%2044h4v4h-4zM24%2044h4v4h-4zM32%2044h4v4h-4zM4%2048h4v4h-4zM8%2048h4v4h-4zM32%2048h4v4h-4zM52%2048h4v4h-4zM8%2052h4v4h-4zM60%2056h4v4h-4zM48%2060h4v4h-4z'%2F%3E%3C%2Fsvg%3E");
+  --pixel-page: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'64'%20height%3D'64'%20shape-rendering%3D'crispEdges'%3E%3Crect%20width%3D'64'%20height%3D'64'%20fill%3D'%230a0b0e'%2F%3E%3Cpath%20fill%3D'%2308090c'%20d%3D'M24%200h4v4h-4zM56%200h4v4h-4zM4%204h4v4h-4zM24%204h4v4h-4zM36%204h4v4h-4zM44%204h4v4h-4zM0%208h4v4h-4zM20%208h4v4h-4zM48%208h4v4h-4zM52%208h4v4h-4zM4%2016h4v4h-4zM20%2016h4v4h-4zM28%2016h4v4h-4zM52%2016h4v4h-4zM32%2020h4v4h-4zM60%2020h4v4h-4zM4%2024h4v4h-4zM12%2024h4v4h-4zM44%2024h4v4h-4zM8%2028h4v4h-4zM12%2028h4v4h-4zM28%2028h4v4h-4zM4%2032h4v4h-4zM8%2032h4v4h-4zM28%2032h4v4h-4zM36%2032h4v4h-4zM52%2032h4v4h-4zM16%2036h4v4h-4zM44%2036h4v4h-4zM0%2040h4v4h-4zM12%2040h4v4h-4zM16%2040h4v4h-4zM40%2040h4v4h-4zM4%2044h4v4h-4zM28%2044h4v4h-4zM36%2044h4v4h-4zM40%2044h4v4h-4zM44%2044h4v4h-4zM48%2048h4v4h-4zM0%2052h4v4h-4zM8%2052h4v4h-4zM36%2052h4v4h-4zM44%2052h4v4h-4zM28%2056h4v4h-4zM40%2056h4v4h-4zM24%2060h4v4h-4z'%2F%3E%3Cpath%20fill%3D'%230c0d10'%20d%3D'M16%200h4v4h-4zM52%200h4v4h-4zM0%204h4v4h-4zM60%204h4v4h-4zM12%208h4v4h-4zM8%2012h4v4h-4zM56%2012h4v4h-4zM0%2016h4v4h-4zM8%2016h4v4h-4zM16%2016h4v4h-4zM44%2016h4v4h-4zM56%2016h4v4h-4zM16%2020h4v4h-4zM24%2020h4v4h-4zM20%2028h4v4h-4zM36%2028h4v4h-4zM0%2032h4v4h-4zM44%2032h4v4h-4zM48%2032h4v4h-4zM56%2032h4v4h-4zM0%2036h4v4h-4zM24%2036h4v4h-4zM24%2040h4v4h-4zM44%2040h4v4h-4zM60%2040h4v4h-4zM32%2044h4v4h-4zM48%2044h4v4h-4zM36%2048h4v4h-4zM44%2048h4v4h-4zM56%2048h4v4h-4zM4%2052h4v4h-4zM20%2052h4v4h-4zM32%2052h4v4h-4zM44%2056h4v4h-4zM20%2060h4v4h-4zM36%2060h4v4h-4zM48%2060h4v4h-4zM52%2060h4v4h-4z'%2F%3E%3Cpath%20fill%3D'%23101117'%20d%3D'M48%200h4v4h-4zM56%204h4v4h-4zM28%208h4v4h-4zM40%208h4v4h-4zM56%208h4v4h-4zM0%2012h4v4h-4zM28%2012h4v4h-4zM0%2020h4v4h-4zM28%2020h4v4h-4zM44%2020h4v4h-4zM8%2024h4v4h-4zM32%2024h4v4h-4zM32%2028h4v4h-4zM40%2032h4v4h-4zM60%2032h4v4h-4zM8%2036h4v4h-4zM12%2036h4v4h-4zM4%2040h4v4h-4zM0%2044h4v4h-4zM8%2044h4v4h-4zM16%2044h4v4h-4zM8%2048h4v4h-4zM32%2048h4v4h-4zM24%2052h4v4h-4zM28%2052h4v4h-4zM20%2056h4v4h-4zM24%2056h4v4h-4zM60%2056h4v4h-4z'%2F%3E%3C%2Fsvg%3E");
+  --pixel-panel: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'64'%20height%3D'64'%20shape-rendering%3D'crispEdges'%3E%3Crect%20width%3D'64'%20height%3D'64'%20fill%3D'%23101218'%2F%3E%3Cpath%20fill%3D'%230e0f14'%20d%3D'M0%200h4v4h-4zM12%200h4v4h-4zM20%200h4v4h-4zM40%200h4v4h-4zM44%200h4v4h-4zM44%204h4v4h-4zM56%204h4v4h-4zM8%208h4v4h-4zM16%208h4v4h-4zM44%208h4v4h-4zM8%2012h4v4h-4zM32%2012h4v4h-4zM36%2012h4v4h-4zM44%2012h4v4h-4zM0%2016h4v4h-4zM24%2016h4v4h-4zM40%2016h4v4h-4zM56%2016h4v4h-4zM28%2020h4v4h-4zM52%2020h4v4h-4zM0%2024h4v4h-4zM0%2028h4v4h-4zM16%2028h4v4h-4zM28%2028h4v4h-4zM28%2032h4v4h-4zM36%2032h4v4h-4zM48%2032h4v4h-4zM52%2032h4v4h-4zM56%2032h4v4h-4zM8%2036h4v4h-4zM12%2036h4v4h-4zM20%2036h4v4h-4zM40%2036h4v4h-4zM56%2036h4v4h-4zM8%2040h4v4h-4zM20%2040h4v4h-4zM52%2040h4v4h-4zM56%2040h4v4h-4zM4%2044h4v4h-4zM44%2048h4v4h-4zM56%2048h4v4h-4zM16%2052h4v4h-4zM28%2052h4v4h-4zM32%2052h4v4h-4zM0%2056h4v4h-4zM16%2056h4v4h-4zM28%2056h4v4h-4zM0%2060h4v4h-4zM16%2060h4v4h-4zM24%2060h4v4h-4zM28%2060h4v4h-4zM32%2060h4v4h-4zM36%2060h4v4h-4zM40%2060h4v4h-4zM52%2060h4v4h-4z'%2F%3E%3Cpath%20fill%3D'%2313151c'%20d%3D'M4%200h4v4h-4zM16%200h4v4h-4zM24%200h4v4h-4zM8%204h4v4h-4zM36%204h4v4h-4zM60%204h4v4h-4zM12%208h4v4h-4zM20%208h4v4h-4zM32%208h4v4h-4zM48%2012h4v4h-4zM60%2012h4v4h-4zM32%2016h4v4h-4zM12%2020h4v4h-4zM24%2020h4v4h-4zM4%2028h4v4h-4zM32%2028h4v4h-4zM20%2032h4v4h-4zM60%2032h4v4h-4zM12%2040h4v4h-4zM16%2044h4v4h-4zM40%2044h4v4h-4zM56%2044h4v4h-4zM20%2048h4v4h-4zM36%2048h4v4h-4zM60%2048h4v4h-4zM20%2052h4v4h-4zM24%2052h4v4h-4zM20%2056h4v4h-4zM44%2056h4v4h-4zM56%2060h4v4h-4zM60%2060h4v4h-4z'%2F%3E%3Cpath%20fill%3D'%230d0e13'%20d%3D'M8%200h4v4h-4zM0%208h4v4h-4zM56%208h4v4h-4zM4%2012h4v4h-4zM16%2020h4v4h-4zM24%2028h4v4h-4zM48%2028h4v4h-4zM0%2036h4v4h-4zM16%2036h4v4h-4zM28%2036h4v4h-4zM36%2036h4v4h-4zM32%2040h4v4h-4zM8%2044h4v4h-4zM12%2044h4v4h-4zM24%2044h4v4h-4zM32%2044h4v4h-4zM4%2048h4v4h-4zM8%2048h4v4h-4zM32%2048h4v4h-4zM52%2048h4v4h-4zM8%2052h4v4h-4zM60%2056h4v4h-4zM48%2060h4v4h-4z'%2F%3E%3C%2Fsvg%3E");
   --pixel-clip: polygon(8px 0, calc(100% - 8px) 0, calc(100% - 8px) 4px, calc(100% - 4px) 4px, calc(100% - 4px) 8px, 100% 8px, 100% calc(100% - 8px), calc(100% - 4px) calc(100% - 8px), calc(100% - 4px) calc(100% - 4px), calc(100% - 8px) calc(100% - 4px), calc(100% - 8px) 100%, 8px 100%, 8px calc(100% - 4px), 4px calc(100% - 4px), 4px calc(100% - 8px), 0 calc(100% - 8px), 0 8px, 4px 8px, 4px 4px, 8px 4px);
   --pixel-clip-notched: polygon(8px 0, calc(100% - 8px) 0, calc(100% - 8px) 4px, calc(100% - 4px) 4px, calc(100% - 4px) 8px, 100% 8px, 100% 36%, calc(100% - 4px) 36%, calc(100% - 4px) calc(36% + 16px), 100% calc(36% + 16px), 100% calc(100% - 8px), calc(100% - 4px) calc(100% - 8px), calc(100% - 4px) calc(100% - 4px), calc(100% - 8px) calc(100% - 4px), calc(100% - 8px) 100%, 8px 100%, 8px calc(100% - 4px), 4px calc(100% - 4px), 4px calc(100% - 8px), 0 calc(100% - 8px), 0 62%, 4px 62%, 4px calc(62% + 16px), 0 calc(62% + 16px), 0 8px, 4px 8px, 4px 4px, 8px 4px);
 }
 
 .topbar {
-  background-color: rgba(13, 14, 18, 0.88);
+  background-color: rgba(10, 11, 14, 0.88);
   background-image: var(--pixel-page);
   background-size: 64px 64px;
   border-bottom-color: var(--line-2);
@@ -311,7 +311,7 @@ footer .copyright { color: var(--muted); }
   background-size: 64px 64px;
   background-attachment: local;
   clip-path: var(--pixel-clip-notched);
-  box-shadow: inset 0 0 0 999px rgba(20, 22, 29, 0.52);
+  box-shadow: inset 0 0 0 999px rgba(16, 18, 24, 0.52);
   filter: drop-shadow(3px 3px 0 rgba(0, 0, 0, 0.35));
 }
 
@@ -511,7 +511,7 @@ details a {
   background-image: var(--pixel-panel);
   background-size: 64px 64px;
   clip-path: var(--pixel-clip-notched);
-  box-shadow: inset 0 0 0 999px rgba(20, 22, 29, 0.52);
+  box-shadow: inset 0 0 0 999px rgba(16, 18, 24, 0.52);
   filter: drop-shadow(3px 3px 0 rgba(0, 0, 0, 0.35));
 }
 .tour-stage::before {
