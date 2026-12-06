@@ -284,6 +284,7 @@
     "Коротко о том, что умеет VexCord: листай стрелками, точками или подожди — слайды сменятся сами.": "A quick look at what VexCord can do: browse with arrows, dots, or just wait — slides advance by themselves.",
     "<strong>1.3.99.</strong> Анимации и тур: на сайте появился интерактивный тур по интерфейсу с макетами экранов и автопрокруткой, пиксельная загрузка, подсветка карточек за курсором и глитч логотипа; расширение, ПК и телефон получили плавные переходы, пульс индикаторов и отклик кнопок.": "<strong>1.3.99.</strong> Animations and a tour: the site now has an interactive interface tour with screen mockups and autoplay, plus a pixel boot, cursor spotlight on cards and a logo glitch; the extension, desktop app and phone got smooth transitions, pulsing indicators and button feedback.",
     "<strong>1.3.100.</strong> ПК: исправлена обводка панелей при наведении — смешивание цветов больше не теряет прозрачность.": "<strong>1.3.100.</strong> Desktop: fixed the panel outline on hover — color mixing no longer drops transparency.",
+    "<strong>1.3.101.</strong> Мобильное приложение: Social SDK больше не пугает «SDK не установлен» — показывается честный статус «Не подключено», доступность SDK и кнопка перехода на GATEWAY; карточка режима теперь сразу под выбором подключения.": "<strong>1.3.101.</strong> Mobile app: Social SDK no longer says \"SDK not installed\" — it shows an honest \"Not connected\" status, SDK availability and a switch to GATEWAY; the mode card now sits right below the connection selector.",
   };
 
   const ATTR_EN = {
@@ -417,7 +418,7 @@
   }
   renderExtensionHint();
 
-  const version = "1.3.100";
+  const version = "1.3.101";
   for (const id of ["version", "footer-version"]) {
     const node = document.getElementById(id);
     if (node) node.textContent = id === "version" ? `v${version}` : version;
