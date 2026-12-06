@@ -19,8 +19,16 @@ body {
   min-height: 100vh;
   color: var(--text);
   background: var(--bg);
-  font-family: Consolas, "Courier New", monospace;
+  font-family: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
   overflow-x: hidden;
+}
+
+/* Моноширинный шрифт остаётся акцентом: заголовки, лейблы, кнопки. */
+h1, h2, h3, .brand, .kicker, .nav, .btn, .version, .lang-toggle, .lang-label,
+.buy-pro, .header-github, .payment-label, code, .window, footer {
+  font-family: Consolas, "Courier New", monospace;
 }
 
 .grid {
@@ -39,8 +47,9 @@ code { color: var(--accent); }
 
 .topbar {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 28px;
+  gap: 12px 28px;
   padding: 18px 5vw;
   border-bottom: 1px solid var(--line);
   background: rgba(8, 8, 11, 0.85);
@@ -56,7 +65,7 @@ code { color: var(--accent); }
   background: var(--accent);
   box-shadow: 0 0 0 3px rgba(184, 167, 240, 0.15);
 }
-.nav { display: flex; gap: 22px; color: var(--muted); font-size: 13px; margin-left: auto; }
+.nav { display: flex; gap: 22px; color: var(--muted); font-size: 14px; margin-left: auto; }
 .nav a:hover { color: var(--accent); }
 .version {
   border: 1px solid var(--line);
@@ -133,7 +142,7 @@ h1 {
   margin: 18px 0 22px;
   letter-spacing: -2px;
 }
-.lead { color: var(--muted); line-height: 1.7; max-width: 620px; font-size: 14px; }
+.lead { color: var(--muted); line-height: 1.7; max-width: 620px; font-size: 16px; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
 .btn {
   display: inline-block;
@@ -149,7 +158,7 @@ h1 {
 .btn:hover { border-color: var(--accent); color: var(--accent); }
 .btn-primary { background: var(--accent); color: #0b0b10; border-color: var(--accent); font-weight: 700; }
 .btn-primary:hover { background: #cdbef9; color: #0b0b10; }
-.hint { color: var(--muted); font-size: 11px; margin-top: 14px; min-height: 16px; }
+.hint { color: var(--muted); font-size: 12px; margin-top: 14px; min-height: 16px; }
 .extension-action { align-items: center; margin-top: 10px; }
 .extension-action .hint { margin-top: 0; }
 
@@ -190,8 +199,8 @@ h1 {
 .now-text .source { color: var(--accent); font-size: 10px; }
 
 .section { padding: 70px 0; border-top: 1px solid var(--line); }
-h2 { font-size: 26px; letter-spacing: -1px; margin: 0 0 26px; }
-.section-lead { color: var(--muted); font-size: 13px; margin-top: -16px; }
+h2 { font-size: 28px; letter-spacing: -1px; margin: 0 0 26px; }
+.section-lead { color: var(--muted); font-size: 14px; margin-top: -16px; }
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
 .card {
   border: 1px solid var(--line);
@@ -199,8 +208,8 @@ h2 { font-size: 26px; letter-spacing: -1px; margin: 0 0 26px; }
   padding: 22px;
   box-shadow: 4px 4px 0 rgba(184, 167, 240, 0.07);
 }
-.card h3 { margin: 0 0 10px; font-size: 14px; color: var(--accent); }
-.card p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.7; }
+.card h3 { margin: 0 0 10px; font-size: 15px; color: var(--accent); }
+.card p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
 
 .theme-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
 .theme {
@@ -212,15 +221,15 @@ h2 { font-size: 26px; letter-spacing: -1px; margin: 0 0 26px; }
 .theme-preview { height: 72px; }
 .theme-name { padding: 12px 14px 0; font-size: 12px; color: var(--text); }
 
-.steps { color: var(--muted); font-size: 13px; line-height: 1.9; padding-left: 20px; }
+.steps { color: var(--muted); font-size: 14px; line-height: 1.9; padding-left: 20px; }
 .steps li { margin-bottom: 8px; }
 
-.license p { color: var(--muted); font-size: 12px; line-height: 1.75; margin: 0 0 14px; }
+.license p { color: var(--muted); font-size: 13px; line-height: 1.75; margin: 0 0 14px; }
 .license strong { color: var(--accent); }
 
 details { border-bottom: 1px solid var(--line); padding: 14px 0; }
 summary { cursor: pointer; color: var(--text); font-size: 13px; }
-details p { color: var(--muted); font-size: 12px; line-height: 1.7; }
+details p { color: var(--muted); font-size: 13px; line-height: 1.7; }
 
 footer {
   display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
@@ -228,7 +237,7 @@ footer {
   padding: 28px 0 42px;
   border-top: 1px solid var(--line);
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
 }
 footer span:first-child { color: var(--accent); }
 footer .copyright { color: var(--muted); opacity: 0.75; }
@@ -342,4 +351,56 @@ footer .copyright { color: var(--muted); opacity: 0.75; }
 .header-github,
 .badge-signature {
   border-radius: 0;
+}
+
+/* ─── Доступность и мелкие экраны ─── */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  padding: 8px 12px;
+  background: var(--accent);
+  color: #0b0b10;
+  font-size: 13px;
+}
+.skip-link:focus {
+  left: 8px;
+  top: 8px;
+}
+
+/* Последняя запись в истории версий. */
+.changelog p:first-child {
+  color: var(--text);
+  border-left: 2px solid var(--accent);
+  padding-left: 10px;
+}
+.changelog p:first-child strong { color: var(--accent); }
+
+@media (max-width: 560px) {
+  .topbar { flex-wrap: wrap; gap: 10px; padding: 12px 4vw; }
+  .nav { display: none; }
+  .header-support { display: none; }
+  .version { display: none; }
+  .hero { padding: 48px 0 40px; gap: 28px; }
+  h1 { font-size: 32px; letter-spacing: -1px; }
+  .actions { flex-direction: column; align-items: stretch; }
+  .btn { text-align: center; }
+  .section { padding: 48px 0; }
+  .window-body { grid-template-columns: 1fr; }
+  .side { display: none; }
+  .now { padding: 46px 0 0 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    transition: none !important;
+    animation: none !important;
+  }
 }
