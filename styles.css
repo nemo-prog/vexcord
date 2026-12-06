@@ -240,7 +240,7 @@ footer {
   font-size: 12px;
 }
 footer span:first-child { color: var(--accent); }
-footer .copyright { color: var(--muted); opacity: 0.75; }
+footer .copyright { color: var(--muted); }
 
 .payment-row {
   display: flex;
@@ -252,7 +252,7 @@ footer .copyright { color: var(--muted); opacity: 0.75; }
   font-size: 11px;
   letter-spacing: 0.5px;
 }
-.payment-label { text-transform: uppercase; opacity: 0.5; }
+.payment-label { text-transform: uppercase; color: var(--muted); }
 .payment-logo {
   display: inline-block;
   opacity: 0.8;
@@ -397,10 +397,145 @@ footer .copyright { color: var(--muted); opacity: 0.75; }
   .now { padding: 46px 0 0 0; }
 }
 
+/* Ссылки внутри текста подчёркнуты: цвет не единственный признак. */
+main p a,
+main li a,
+.license a,
+details a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ─── Анимации ────────────────────────────────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes floatY {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+@keyframes gridDrift {
+  to { background-position: 64px 64px; }
+}
+@keyframes pulseGlow {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(184, 167, 240, 0.15); }
+  50% { box-shadow: 0 0 0 7px rgba(184, 167, 240, 0.04); }
+}
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.96) translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes blink {
+  50% { opacity: 0; }
+}
+@keyframes windowIn {
+  from { opacity: 0; transform: rotateY(-6deg) rotateX(3deg) translateY(20px); }
+  to { opacity: 1; transform: rotateY(-6deg) rotateX(3deg); }
+}
+
+/* Живой фон: мозаика медленно ползёт по экрану. */
+.grid { animation: gridDrift 26s linear infinite; }
+
+/* Логотип дышит. */
+.brand-mark { animation: pulseGlow 3.2s ease-in-out infinite; }
+
+/* Окно в hero: появление и лёгкое парение. */
+.hero-visual { animation: floatY 8s ease-in-out infinite; }
+.window { animation: windowIn 0.8s ease both; }
+
+/* Пиксельный курсор после заголовка. */
+.hero h1::after {
+  content: "▌";
+  margin-left: 4px;
+  color: var(--accent);
+  animation: blink 1.1s steps(1) infinite;
+}
+
+/* Кнопки: «нажимаются» как пиксельные. */
+.btn, .buy-pro, .header-github, .lang-toggle {
+  transition: transform 0.12s ease, border-color 0.15s, color 0.15s,
+    background 0.15s, box-shadow 0.15s;
+}
+.btn:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 rgba(184, 167, 240, 0.25); }
+.btn:active { transform: translate(1px, 1px); box-shadow: none; }
+.buy-pro:hover, .header-github:hover, .lang-toggle:hover { transform: translateY(-1px); }
+
+/* Навигация: пиксельное подчёркивание проявляется слева направо. */
+.nav a { position: relative; transition: color 0.15s; }
+.nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  height: 2px;
+  width: 0;
+  background: var(--accent);
+  transition: width 0.18s ease;
+}
+.nav a:hover::after { width: 100%; }
+
+/* Карточки: подъём и усиление тени при наведении. */
+.card, .theme {
+  transition: transform 0.18s ease, border-color 0.18s ease, filter 0.18s ease;
+}
+.card:hover { transform: translateY(-3px); }
+.theme { animation: popIn 0.5s ease both; }
+.theme:nth-child(2) { animation-delay: 0.05s; }
+.theme:nth-child(3) { animation-delay: 0.1s; }
+.theme:nth-child(4) { animation-delay: 0.15s; }
+.theme:nth-child(5) { animation-delay: 0.2s; }
+.theme:nth-child(6) { animation-delay: 0.25s; }
+.theme:nth-child(7) { animation-delay: 0.3s; }
+.theme:nth-child(8) { animation-delay: 0.35s; }
+.theme-preview { transition: filter 0.2s ease; }
+.theme:hover .theme-preview { filter: brightness(1.25) saturate(1.1); }
+.theme:hover { transform: translateY(-3px); }
+
+/* Шаги установки и FAQ. */
+.steps li { transition: color 0.15s; }
+.steps li:hover { color: var(--text); }
+summary { transition: color 0.15s; }
+summary:hover { color: var(--accent); }
+details[open] summary { color: var(--accent); }
+
+/* Появление блоков при прокрутке (класс ставит script.js). */
+.reveal {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+.reveal.in { opacity: 1; transform: none; }
+.hero-copy > .reveal:nth-child(2) { transition-delay: 0.05s; }
+.hero-copy > .reveal:nth-child(3) { transition-delay: 0.1s; }
+.hero-copy > .reveal:nth-child(4) { transition-delay: 0.15s; }
+.hero-copy > .reveal:nth-child(5) { transition-delay: 0.2s; }
+
+/* Полоса прогресса прокрутки. */
+.scroll-progress {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 3px;
+  z-index: 60;
+  pointer-events: none;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  box-shadow: 0 0 10px rgba(184, 167, 240, 0.7);
+}
+
+@media (max-width: 860px) {
+  .window { animation: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after {
     transition: none !important;
     animation: none !important;
   }
+  .reveal { opacity: 1; transform: none; }
+  .scroll-progress { display: none; }
 }

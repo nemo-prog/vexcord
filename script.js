@@ -277,6 +277,7 @@
     "<strong>1.3.93.</strong> Мобильное приложение: RU/EN перевод интерфейса (248 строк) и переключатель языка в Настройках; по умолчанию язык берётся из системы.": "<strong>1.3.93.</strong> Mobile app: RU/EN interface translation (248 strings) and a language switch in Settings; the default language follows the system.",
     "<strong>1.3.94.</strong> Мобильное приложение: заголовки секций и статусы в верхнем регистре тоже переводятся (регистронезависимый словарь).": "<strong>1.3.94.</strong> Mobile app: uppercase section headers and statuses are translated too (case-insensitive dictionary).",
     "<strong>1.3.95.</strong> Мобильное приложение: навигация снова сбоку на телефоне (возврат нижней панели от 1.3.85), остальные улучшения дизайна сохранены.": "<strong>1.3.95.</strong> Mobile app: navigation is back on the side on phones (the 1.3.85 bottom bar is reverted); other design improvements are kept.",
+    "<strong>1.3.96.</strong> Сайт: анимации (появление секций при прокрутке, парение окна, живой пиксельный фон, полоса прогресса, ховеры кнопок и карточек), контраст подписей исправлен и ссылки в тексте подчёркнуты — Lighthouse Accessibility 100.": "<strong>1.3.96.</strong> Site: animations (scroll reveals, floating window, living pixel background, progress bar, button and card hovers), fixed label contrast and underlined in-text links — Lighthouse Accessibility 100.",
   };
 
   const ATTR_EN = {
@@ -408,7 +409,7 @@
   }
   renderExtensionHint();
 
-  const version = "1.3.95";
+  const version = "1.3.96";
   for (const id of ["version", "footer-version"]) {
     const node = document.getElementById(id);
     if (node) node.textContent = id === "version" ? `v${version}` : version;
@@ -443,5 +444,53 @@
         }
       })
       .catch(() => { /* оставляем fallback-ссылки */ });
+  })();
+
+  // ─── Анимации ──────────────────────────────────────────────────────────
+  // Классы появления ставятся только из JS: без скриптов контент виден
+  // всегда, а при reduced motion анимации не включаются вовсе.
+  (function setupAnimations() {
+    const reduced = window.matchMedia
+      ? window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      : false;
+    if (reduced) return;
+
+    const bar = document.createElement("div");
+    bar.className = "scroll-progress";
+    document.body.appendChild(bar);
+    const updateBar = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = max > 0 ? Math.min(1, window.scrollY / max) : 0;
+      bar.style.transform = `scaleX(${ratio})`;
+    };
+    window.addEventListener("scroll", updateBar, { passive: true });
+    window.addEventListener("resize", updateBar);
+    updateBar();
+
+    if (!("IntersectionObserver" in window)) return;
+    const targets = document.querySelectorAll(
+      "main .section > h2, main .section > .section-lead, main .section > .cards, " +
+      "main .section > .steps, main .section > .license, main .section > details, " +
+      "main .section > .actions, main .section > .payment-row, .hero-copy > *, .hero-visual"
+    );
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("in");
+            observer.unobserve(entry.target);
+          }
+        }
+      },
+      { threshold: 0.1 }
+    );
+    targets.forEach((element) => {
+      element.classList.add("reveal");
+      observer.observe(element);
+    });
+    // Страховка: если наблюдатель не сработал, показываем всё.
+    window.setTimeout(() => {
+      document.querySelectorAll(".reveal:not(.in)").forEach((element) => element.classList.add("in"));
+    }, 2500);
   })();
 })();
