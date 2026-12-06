@@ -275,6 +275,7 @@
     "страница релизов на GitHub ↗": "GitHub releases page ↗",
     "<strong>1.3.92.</strong> Переводы: сайт полностью переводится на всех страницах (гайд получил переключатель RU/EN, восстановлены записи changelog, добавлены недостающие строки), приложение — 34 пропущенных перевода и десятки строк вне tr(), расширение — подписи медиа-кнопок.": "<strong>1.3.92.</strong> Translations: the site is fully translated on every page (the guide got its RU/EN switcher, changelog entries repaired, missing strings added), the app got 34 missing translations plus dozens of strings outside tr(), and the extension translated its media button labels.",
     "<strong>1.3.93.</strong> Мобильное приложение: RU/EN перевод интерфейса (248 строк) и переключатель языка в Настройках; по умолчанию язык берётся из системы.": "<strong>1.3.93.</strong> Mobile app: RU/EN interface translation (248 strings) and a language switch in Settings; the default language follows the system.",
+    "<strong>1.3.94.</strong> Мобильное приложение: заголовки секций и статусы в верхнем регистре тоже переводятся (регистронезависимый словарь).": "<strong>1.3.94.</strong> Mobile app: uppercase section headers and statuses are translated too (case-insensitive dictionary).",
   };
 
   const ATTR_EN = {
@@ -406,7 +407,7 @@
   }
   renderExtensionHint();
 
-  const version = "1.3.93";
+  const version = "1.3.94";
   for (const id of ["version", "footer-version"]) {
     const node = document.getElementById(id);
     if (node) node.textContent = id === "version" ? `v${version}` : version;
