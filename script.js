@@ -290,6 +290,7 @@
     "<strong>1.3.104.</strong> ПК: рамки полей ввода и выделение теперь сразу в цвете сохранённой темы (стиль применялся до загрузки настроек).": "<strong>1.3.104.</strong> Desktop: input field outlines and selection now match the saved theme immediately (the style was applied before settings loaded).",
     "<strong>1.3.105.</strong> ПК-приложение, расширение и сайт: интерфейс стал чуть темнее (фон и панели) для более глубокого контраста.": "<strong>1.3.105.</strong> Desktop app, extension and site: the interface is slightly darker (background and panels) for deeper contrast.",
     "<strong>1.3.106.</strong> ПК-приложение, расширение и сайт: интерфейс стал ещё темнее.": "<strong>1.3.106.</strong> Desktop app, extension and site: the interface is even darker.",
+    "<strong>1.3.107.</strong> Расширение: аватарки больше не подменяются заглушкой «?» навсегда — при неудачной загрузке рисуется фон-заглушка, а настоящая картинка перекрывает её, когда догрузится.": "<strong>1.3.107.</strong> Extension: avatars are no longer permanently replaced with a \"?\" placeholder - a fallback background is drawn on failure and the real image covers it once loaded.",
   };
 
   const ATTR_EN = {
@@ -423,7 +424,7 @@
   }
   renderExtensionHint();
 
-  const version = "1.3.106";
+  const version = "1.3.107";
   for (const id of ["version", "footer-version"]) {
     const node = document.getElementById(id);
     if (node) node.textContent = id === "version" ? `v${version}` : version;
