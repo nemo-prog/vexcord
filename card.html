@@ -256,6 +256,15 @@
     document.getElementById("vc-lang-ru").addEventListener("click", () => setLang("ru"));
     document.getElementById("vc-lang-en").addEventListener("click", () => setLang("en"));
     render();
+
+    // Подсветка карточки следует за курсором (как на главном сайте).
+    document.addEventListener("pointermove", (event) => {
+      const card = event.target.closest(".card");
+      if (!card) return;
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty("--mx", event.clientX - rect.left + "px");
+      card.style.setProperty("--my", event.clientY - rect.top + "px");
+    });
   </script>
 </body>
 </html>
