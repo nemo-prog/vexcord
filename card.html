@@ -11,7 +11,6 @@
   <style>
     /* ─── Визитка: только раскладка, палитра и рамки берутся из styles.css ─── */
     .vc-topbar { gap: 12px 18px; }
-    .vc-crumb { color: var(--muted); font-family: Consolas, "Courier New", monospace; font-size: 11px; letter-spacing: 1px; }
     .vc-back { margin-left: auto; }
     .vc-main { padding: 54px 0 40px; }
     .vc-wrap { width: min(760px, 100%); margin: 0 auto; }
@@ -121,7 +120,6 @@
       .vc-avatar { width: 84px; height: 84px; }
       .vc-id h1 { font-size: 25px; }
       .vc-back { margin-left: 0; }
-      .vc-crumb { display: none; }
     }
     @media (prefers-reduced-motion: reduce) {
       .vc-profile, .vc-section { animation: none; }
@@ -139,7 +137,6 @@
       <span class="brand-mark" aria-hidden="true"></span>
       <span>VEXCORD</span>
     </a>
-    <span class="vc-crumb">// card.txt</span>
     <a class="header-github vc-back" href="./index.html" data-ru="← на сайт" data-en="← back to site">← на сайт</a>
     <div class="lang-switch" role="group" aria-label="Language / Язык">
       <button id="vc-lang-ru" class="lang-toggle active" type="button">RU</button>
@@ -185,7 +182,6 @@
 
   <footer class="vc-footer">
     <span>© 2026 Nemo</span>
-    <span>pixel card · v1</span>
   </footer>
 
   <script>
