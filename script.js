@@ -294,6 +294,7 @@
     "<strong>1.3.108.</strong> Кастомные активности стали отдельными статическими карточками: у каждой своё Application ID из Discord Developer Portal, они не заменяют медиа. В Pro можно включить несколько одновременно.": "<strong>1.3.108.</strong> Custom activities are now separate static cards with their own Application ID from Discord Developer Portal: they no longer replace media. Pro can enable several at once.",
     "<strong>1.3.109.</strong> Кастомные активности теперь добавляются кнопкой «+ Добавить активность» и сворачиваются в компактные строки: настройки каждой открываются отдельно.": "<strong>1.3.109.</strong> Custom activities are now added with the \"+ Add activity\" button and collapse into compact rows, with each activity having its own settings panel.",
     "<strong>1.3.110.</strong> В списке кастомных активностей вместо значков слова: «Вкл/Выкл», «Открыть/Свернуть», «Копия», «Удалить». Английские подписи заменены на русские.": "<strong>1.3.110.</strong> Custom activity list uses words instead of icons: On/Off, Open/Collapse, Copy, Delete. English labels replaced with Russian.",
+    "<strong>1.3.111.</strong> Исправлено: облачная синхронизация при запуске больше не затирает локальные кастомные активности. Для кастомной активности добавлено предупреждение, что тип «Соревнуется» может не отображаться в профиле; новые активности создаются с типом «Играет».": "<strong>1.3.111.</strong> Fixed: cloud sync no longer overwrites local custom activities at startup. Custom activities now warn that the \"Competing\" type may not show in your profile; new activities default to \"Playing\".",
   };
 
   const ATTR_EN = {
@@ -427,7 +428,7 @@
   }
   renderExtensionHint();
 
-  const version = "1.3.110";
+  const version = "1.3.111";
   for (const id of ["version", "footer-version"]) {
     const node = document.getElementById(id);
     if (node) node.textContent = id === "version" ? `v${version}` : version;
