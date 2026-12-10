@@ -295,6 +295,7 @@
     "<strong>1.3.109.</strong> Кастомные активности теперь добавляются кнопкой «+ Добавить активность» и сворачиваются в компактные строки: настройки каждой открываются отдельно.": "<strong>1.3.109.</strong> Custom activities are now added with the \"+ Add activity\" button and collapse into compact rows, with each activity having its own settings panel.",
     "<strong>1.3.110.</strong> В списке кастомных активностей вместо значков слова: «Вкл/Выкл», «Открыть/Свернуть», «Копия», «Удалить». Английские подписи заменены на русские.": "<strong>1.3.110.</strong> Custom activity list uses words instead of icons: On/Off, Open/Collapse, Copy, Delete. English labels replaced with Russian.",
     "<strong>1.3.111.</strong> Исправлено: облачная синхронизация при запуске больше не затирает локальные кастомные активности. Для кастомной активности добавлено предупреждение, что тип «Соревнуется» может не отображаться в профиле; новые активности создаются с типом «Играет».": "<strong>1.3.111.</strong> Fixed: cloud sync no longer overwrites local custom activities at startup. Custom activities now warn that the \"Competing\" type may not show in your profile; new activities default to \"Playing\".",
+    "<strong>1.3.112.</strong> Добавлены готовые одобренные Application ID (VexCord, CustomRP, YouTube Music) — активности с ними отображаются сразу. Свой ID можно вставить по-прежнему, но Discord показывает только одобренные приложения.": "<strong>1.3.112.</strong> Built-in approved Application IDs (VexCord, CustomRP, YouTube Music) display immediately. Custom IDs still work only if approved by Discord.",
   };
 
   const ATTR_EN = {
@@ -428,7 +429,7 @@
   }
   renderExtensionHint();
 
-  const version = "1.3.111";
+  const version = "1.3.112";
   for (const id of ["version", "footer-version"]) {
     const node = document.getElementById(id);
     if (node) node.textContent = id === "version" ? `v${version}` : version;
