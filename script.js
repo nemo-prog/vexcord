@@ -279,6 +279,7 @@
     "<strong>1.3.109.</strong> Кастомные активности теперь добавляются кнопкой «+ Добавить активность» и сворачиваются в компактные строки: настройки каждой открываются отдельно.": "<strong>1.3.109.</strong> Custom activities are now added with the \"+ Add activity\" button and collapse into compact rows, with each activity having its own settings panel.",
     "<strong>1.3.110.</strong> В списке кастомных активностей вместо значков слова: «Вкл/Выкл», «Открыть/Свернуть», «Копия», «Удалить». Английские подписи заменены на русские.": "<strong>1.3.110.</strong> Custom activity list uses words instead of icons: On/Off, Open/Collapse, Copy, Delete. English labels replaced with Russian.",
     "<strong>1.3.111.</strong> Исправлено: облачная синхронизация при запуске больше не затирает локальные кастомные активности. Для кастомной активности добавлено предупреждение, что тип «Соревнуется» может не отображаться в профиле; новые активности создаются с типом «Играет».": "<strong>1.3.111.</strong> Fixed: cloud sync no longer overwrites local custom activities at startup. Custom activities now warn that the \"Competing\" type may not show in your profile; new activities default to \"Playing\".",
+    "<strong>1.3.129.</strong> ??????????: ????????? ???????????? (preroll/midroll/VAST) ?? ?????? ? ???????? ????? ?????????????? ? ??????????, ????? ??????? ?? ????????????.": "<strong>1.3.129.</strong> Extension: ad video inserts (preroll/midroll/VAST) on movie sites are instantly skipped and hidden so ads do not show.",
     "<strong>1.3.128.</strong> ??????????: ?? Behance ?????????? ????????? ???????? ???????? ?? ??????? ????????/Sponsored/AD?; ????????? ?????? ? ???? Adobe-??????????.": "<strong>1.3.128.</strong> Extension: hide promoted project cards on Behance by their explicit ad label; add Adobe telemetry domains and paths.",
     "<strong>1.3.127.</strong> ???????? ??????????? ?????? ??????????: URL-??????? ???????? (`ads_banner`, `/banners/` ?? ???????? ?????, `/ads/` ? ???????) ? ?????? Sentry CDN.": "<strong>1.3.127.</strong> Expanded the built-in blocklist with URL filters for banner images and Sentry CDN domains.",
     "<strong>1.3.126.</strong> Расширен собственный список блокировки: добавлены домены рекламных сетей, аналитики/трекеров и майнеров. Чужие исходники и публичные списки не используются — правила остаются частью VexCord.": "<strong>1.3.126.</strong> Expanded the built-in blocklist with more ad networks, analytics/tracker domains and crypto-mining domains. No third-party source code or filter lists are used — the rules remain part of VexCord.",
@@ -429,7 +430,7 @@
   }
   renderExtensionHint();
 
-  const version = "1.3.128";
+  const version = "1.3.129";
   for (const id of ["version", "footer-version"]) {
     const node = document.getElementById(id);
     if (node) node.textContent = id === "version" ? `v${version}` : version;
