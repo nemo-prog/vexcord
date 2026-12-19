@@ -279,6 +279,7 @@
     "<strong>1.3.109.</strong> Кастомные активности теперь добавляются кнопкой «+ Добавить активность» и сворачиваются в компактные строки: настройки каждой открываются отдельно.": "<strong>1.3.109.</strong> Custom activities are now added with the \"+ Add activity\" button and collapse into compact rows, with each activity having its own settings panel.",
     "<strong>1.3.110.</strong> В списке кастомных активностей вместо значков слова: «Вкл/Выкл», «Открыть/Свернуть», «Копия», «Удалить». Английские подписи заменены на русские.": "<strong>1.3.110.</strong> Custom activity list uses words instead of icons: On/Off, Open/Collapse, Copy, Delete. English labels replaced with Russian.",
     "<strong>1.3.111.</strong> Исправлено: облачная синхронизация при запуске больше не затирает локальные кастомные активности. Для кастомной активности добавлено предупреждение, что тип «Соревнуется» может не отображаться в профиле; новые активности создаются с типом «Играет».": "<strong>1.3.111.</strong> Fixed: cloud sync no longer overwrites local custom activities at startup. Custom activities now warn that the \"Competing\" type may not show in your profile; new activities default to \"Playing\".",
+    "<strong>1.3.156.</strong> Исправлены обновления активности при смене трека: каждое обновление отправляется через свежее подключение к Discord, поэтому карточка больше не застревает на старом треке. Пиксельный фон возвращён на все панели приложения и расширения, ступенчатая обводка теперь идёт по всему периметру панелей и кнопок, предпросмотр карточки больше не наезжает на заголовок.": "<strong>1.3.156.</strong> Fixed activity updates on track change: every update now uses a fresh Discord connection, so the card no longer gets stuck on the old track. Pixel background is restored on all desktop app and extension panels, stepped outlines now run around the whole perimeter of panels and buttons, and the activity preview no longer overlaps its heading.",
     "<strong>1.3.155.</strong> Исправлены цвета и обводки кнопок: сетка и точки убраны со всех панелей, квадратики заменены словами, предпросмотр скрывается кнопкой.": "<strong>1.3.155.</strong> Fixed button colors and outlines: grids and dots removed from all panels, square glyphs replaced with words, preview is hideable.",
     "<strong>1.3.154.</strong> ???????????? ????????? ?????????? ????? ??????/????????; ???????? ??????-????? ??? ???? ???????? (????????, ?).": "<strong>1.3.154.</strong> Custom activity preview can be hidden or shown; added a fallback font for all fancy symbols.",
     "<strong>1.3.153.</strong> ?????????? ??????? ????????? ????????? ???????????: ???? ? ?????? ?????? ?? ??????????, ???????????? ?????.": "<strong>1.3.153.</strong> Fixed custom activity editor layout: fields and buttons no longer truncate, preview stays alongside.",
@@ -456,7 +457,7 @@
   }
   renderExtensionHint();
 
-  const version = "1.3.155";
+  const version = "1.3.156";
   for (const id of ["version", "footer-version"]) {
     const node = document.getElementById(id);
     if (node) node.textContent = id === "version" ? `v${version}` : version;
