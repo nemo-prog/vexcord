@@ -849,3 +849,24 @@ details[open] summary { color: var(--accent); }
 .btn-primary::after, .lang-toggle.active::after { background: var(--accent); }
 .btn-primary:hover { background: #cdbef9; }
 .btn-primary:hover::after { background: #cdbef9; }
+
+/* Hero float and numbered guide steps */
+@keyframes vc-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+.hero-visual .window { animation: vc-float 6s ease-in-out infinite; }
+.steps { counter-reset: vc-step; list-style: none; padding-left: 0; }
+.steps li { position: relative; padding-left: 36px; counter-increment: vc-step; }
+.steps li::before {
+  content: counter(vc-step);
+  position: absolute;
+  left: 0; top: 1px;
+  width: 22px; height: 22px;
+  display: grid; place-items: center;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  background: var(--panel-2);
+  font: 10px Consolas, "Courier New", monospace;
+  clip-path: polygon(4px 0, calc(100% - 4px) 0, calc(100% - 4px) 2px, calc(100% - 2px) 2px, calc(100% - 2px) 4px, 100% 4px, 100% calc(100% - 4px), calc(100% - 2px) calc(100% - 4px), calc(100% - 2px) calc(100% - 2px), calc(100% - 4px) calc(100% - 2px), calc(100% - 4px) 100%, 4px 100%, 4px calc(100% - 2px), 2px calc(100% - 2px), 2px calc(100% - 4px), 0 calc(100% - 4px), 0 4px, 2px 4px, 2px 2px, 4px 2px);
+}
