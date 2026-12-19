@@ -806,7 +806,7 @@ details[open] summary { color: var(--accent); }
   .scroll-progress { display: none; }
 }
 
-/* ??? ?????????? ???? ?????? ? ???????? (???????????????? ? VexCord) ??? */
+/* Pixel corners: border follows every step */
 :root {
   --pixel-corner: polygon(
     6px 0, calc(100% - 6px) 0,
@@ -823,33 +823,29 @@ details[open] summary { color: var(--accent); }
 .btn, .lang-toggle, .buy-pro, .header-github,
 .vc-item, .vc-tag, .vc-chip {
   position: relative;
-  border: 1px solid transparent;
+  border: 0;
   border-radius: 0;
   box-shadow: none;
   clip-path: var(--pixel-corner);
-  background:
-    linear-gradient(var(--panel-2), var(--panel-2)) padding-box,
-    linear-gradient(var(--line), var(--line)) border-box;
+  background: var(--line);
 }
-.btn:hover, .lang-toggle:hover, .buy-pro:hover, .header-github:hover {
-  background:
-    linear-gradient(var(--panel-2), var(--panel-2)) padding-box,
-    linear-gradient(var(--accent), var(--accent)) border-box;
+.btn::after, .lang-toggle::after, .buy-pro::after, .header-github::after,
+.vc-item::after, .vc-tag::after, .vc-chip::after {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  z-index: -1;
+  pointer-events: none;
+  clip-path: var(--pixel-corner);
+  background: var(--panel-2);
 }
+.btn:hover, .lang-toggle:hover, .buy-pro:hover, .header-github:hover { background: var(--accent); }
+.vc-item:hover, .vc-tag:hover, .vc-chip:hover { background: var(--accent); }
 .btn-primary, .lang-toggle.active {
   color: #0b0b10;
   font-weight: 700;
-  background:
-    linear-gradient(var(--accent), var(--accent)) padding-box,
-    linear-gradient(var(--accent), var(--accent)) border-box;
+  background: var(--accent);
 }
-.btn-primary:hover {
-  background:
-    linear-gradient(#cdbef9, #cdbef9) padding-box,
-    linear-gradient(#cdbef9, #cdbef9) border-box;
-}
-.vc-item:hover {
-  background:
-    linear-gradient(var(--panel-2), var(--panel-2)) padding-box,
-    linear-gradient(var(--accent), var(--accent)) border-box;
-}
+.btn-primary::after, .lang-toggle.active::after { background: var(--accent); }
+.btn-primary:hover { background: #cdbef9; }
+.btn-primary:hover::after { background: #cdbef9; }
