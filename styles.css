@@ -891,9 +891,10 @@ details[open] summary { color: var(--accent); }
 }
 .brand { gap: 9px; }
 .brand-mark {
-  width: 16px; height: 16px; background: transparent; box-shadow: none; animation: brandPulse 3.2s ease-in-out infinite;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8' shape-rendering='crispEdges'%3E%3Cpath fill='%23b8a7f0' d='M0 0h2v2H0zM6 0h2v2H6zM0 2h2v2H0zM6 2h2v2H6zM1 4h2v2H1zM5 4h2v2H5zM2 6h4v2H2z'/%3E%3Cpath fill='%23d9cffd' d='M6 0h2v2H6z'/%3E%3C/svg%3E");
-  background-size: contain; background-repeat: no-repeat;
+  width: 20px; height: 20px; background: transparent; box-shadow: none; animation: brandPulse 3.2s ease-in-out infinite;
+  background-image: url("./favicon.png");
+  background-size: contain; background-position: center; background-repeat: no-repeat;
+  image-rendering: pixelated;
 }
 @keyframes brandPulse {
   0%, 100% { filter: drop-shadow(0 0 3px rgba(184, 167, 240, 0.35)); }
@@ -1595,14 +1596,17 @@ footer { row-gap: 8px; padding: 24px 0 34px; }
   min-width: 0;
 }
 .hero-visual .rpc-avatar {
-  display: grid;
-  place-items: center;
-  width: 30px;
-  height: 30px;
+  display: block;
+  width: 32px;
+  height: 32px;
   flex: 0 0 auto;
-  background: var(--accent);
-  color: #0b0b10;
-  font: 700 15px/1 Consolas, "Courier New", monospace;
+  border: 1px solid #37324a;
+  background-color: #0a0a0c;
+  background-image: url("./favicon.png");
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  image-rendering: pixelated;
   box-shadow: 3px 3px 0 rgba(126, 111, 196, 0.55);
 }
 .hero-visual .rpc-lines {
