@@ -1191,3 +1191,274 @@ footer { row-gap: 8px; padding: 24px 0 34px; }
   .header-status { display: none; }
   .faq-grid { grid-template-columns: 1fr; }
 }
+
+/* ═══ Hero-окно: полировка классического превью (v1.3.161) ═════════════ */
+.hero-visual .window {
+  background-image:
+    radial-gradient(360px 230px at 86% 10%, rgba(184, 167, 240, 0.14), transparent 70%),
+    radial-gradient(300px 210px at 6% 98%, rgba(126, 111, 196, 0.13), transparent 70%),
+    var(--pixel-panel);
+  background-size: auto, auto, 64px 64px;
+  background-attachment: scroll, scroll, local;
+  filter: drop-shadow(0 22px 44px rgba(0, 0, 0, 0.62)) drop-shadow(7px 7px 0 rgba(184, 167, 240, 0.13));
+}
+
+/* Градиентная пиксельная обводка окна */
+.hero-visual .window::before {
+  background: linear-gradient(
+    140deg,
+    rgba(217, 207, 253, 0.95),
+    rgba(184, 167, 240, 0.34) 26%,
+    rgba(184, 167, 240, 0.22) 62%,
+    rgba(217, 207, 253, 0.85)
+  );
+}
+
+/* Углы окна обводятся акцентными пиксельными скобками */
+.hero-visual .window::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  pointer-events: none;
+  background-image:
+    linear-gradient(#d9cffd, #d9cffd), linear-gradient(#d9cffd, #d9cffd),
+    linear-gradient(#d9cffd, #d9cffd), linear-gradient(#d9cffd, #d9cffd),
+    linear-gradient(#d9cffd, #d9cffd), linear-gradient(#d9cffd, #d9cffd),
+    linear-gradient(#d9cffd, #d9cffd), linear-gradient(#d9cffd, #d9cffd);
+  background-position:
+    left 11px top 11px, left 11px top 11px,
+    right 11px top 11px, right 11px top 11px,
+    left 11px bottom 11px, left 11px bottom 11px,
+    right 11px bottom 11px, right 11px bottom 11px;
+  background-size:
+    22px 2px, 2px 22px,
+    22px 2px, 2px 22px,
+    22px 2px, 2px 22px,
+    22px 2px, 2px 22px;
+  background-repeat: no-repeat;
+  filter: drop-shadow(0 0 5px rgba(184, 167, 240, 0.55));
+}
+
+/* Заголовок окна: мягкая подсветка и статус RPC */
+.hero-visual .window-title {
+  padding: 11px 16px;
+  gap: 6px;
+  background: linear-gradient(90deg, rgba(184, 167, 240, 0.12), rgba(184, 167, 240, 0.03) 52%, transparent);
+  border-bottom: 1px solid rgba(184, 167, 240, 0.24);
+  color: var(--muted);
+  font-size: 11px;
+  letter-spacing: 0.5px;
+}
+.hero-visual .window-title span {
+  width: 7px;
+  height: 7px;
+  background: #2f2c3b;
+  box-shadow: 0 0 0 1px rgba(184, 167, 240, 0.14);
+}
+.hero-visual .window-title span:first-child {
+  background: var(--accent);
+  box-shadow: 0 0 8px rgba(184, 167, 240, 0.75);
+}
+.hero-visual .window-title::after {
+  content: "RPC READY";
+  margin-left: auto;
+  padding: 1px 6px;
+  border: 1px solid rgba(74, 222, 128, 0.32);
+  background: rgba(74, 222, 128, 0.08);
+  color: var(--green);
+  font: 8px Consolas, "Courier New", monospace;
+  letter-spacing: 1px;
+  line-height: 1.5;
+}
+
+/* Тело окна и логотип-вордмарк */
+.hero-visual .window-body {
+  grid-template-columns: 172px 1fr;
+  min-height: 318px;
+  padding: 16px 18px 18px;
+  position: relative;
+}
+.hero-visual .wordmark {
+  top: 14px;
+  left: 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--accent-light);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-shadow: 2px 2px 0 rgba(126, 111, 196, 0.45);
+  z-index: 2;
+}
+.hero-visual .wordmark::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  background: var(--accent);
+  box-shadow: 2px 2px 0 var(--accent-2), 0 0 10px rgba(184, 167, 240, 0.5);
+}
+.hero-visual .wordmark::after {
+  content: "";
+  width: 4px;
+  height: 4px;
+  margin-left: 1px;
+  background: rgba(184, 167, 240, 0.5);
+  box-shadow: 6px 0 0 rgba(184, 167, 240, 0.25);
+}
+.hero-visual .window-body::after {
+  content: "127.0.0.1:49152  ·  LOCAL";
+  position: absolute;
+  right: 18px;
+  bottom: 14px;
+  padding-right: 10px;
+  border-right: 2px solid rgba(184, 167, 240, 0.6);
+  font: 8px Consolas, "Courier New", monospace;
+  letter-spacing: 1.1px;
+  color: var(--faint);
+  text-align: right;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* Боковое меню: пиксельные маркеры и акцентная активная строка */
+.hero-visual .side {
+  gap: 5px;
+  padding-top: 52px;
+  padding-right: 10px;
+  border-right: 1px solid rgba(184, 167, 240, 0.16);
+}
+.hero-visual .side-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 8px;
+  border: 1px solid transparent;
+  color: var(--muted);
+  font: 9.5px/1.25 Consolas, "Courier New", monospace;
+  letter-spacing: 0.65px;
+  transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+}
+.hero-visual .side-item::before {
+  content: "";
+  width: 4px;
+  height: 4px;
+  flex: 0 0 auto;
+  border: 1px solid rgba(184, 167, 240, 0.42);
+  background: transparent;
+}
+.hero-visual .side-item:hover {
+  color: var(--accent);
+  border-color: rgba(184, 167, 240, 0.2);
+  background: rgba(184, 167, 240, 0.05);
+}
+.hero-visual .side-item.active {
+  color: var(--accent-light);
+  border-color: rgba(184, 167, 240, 0.4);
+  background: rgba(184, 167, 240, 0.12);
+  box-shadow: inset 2px 0 0 var(--accent), 0 0 14px rgba(184, 167, 240, 0.08);
+}
+.hero-visual .side-item.active::before {
+  border-color: var(--accent);
+  background: var(--accent);
+  box-shadow: 0 0 6px rgba(184, 167, 240, 0.75);
+}
+.hero-visual .side-item.active::after {
+  content: "";
+  width: 4px;
+  height: 4px;
+  margin-left: auto;
+  background: var(--accent);
+}
+
+/* Блок «сейчас играет»: обложка в уголках, чип источника, акцентный заголовок */
+.hero-visual .now {
+  padding: 52px 0 0 24px;
+  gap: 22px;
+  align-items: center;
+}
+.hero-visual .cover {
+  position: relative;
+  width: 116px;
+  height: 116px;
+  margin: 6px;
+  border: 1px solid rgba(184, 167, 240, 0.5);
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.55),
+    5px 5px 0 rgba(184, 167, 240, 0.24),
+    0 0 28px rgba(184, 167, 240, 0.16);
+  overflow: visible;
+  transition: transform 0.18s steps(2, end), filter 0.18s ease;
+}
+.hero-visual .cover:hover {
+  transform: translate(-2px, -2px);
+  filter: brightness(1.08) saturate(1.08);
+}
+.hero-visual .cover::before {
+  content: "";
+  position: absolute;
+  inset: -7px;
+  pointer-events: none;
+  background-image:
+    linear-gradient(var(--accent), var(--accent)), linear-gradient(var(--accent), var(--accent)),
+    linear-gradient(var(--accent), var(--accent)), linear-gradient(var(--accent), var(--accent)),
+    linear-gradient(var(--accent), var(--accent)), linear-gradient(var(--accent), var(--accent)),
+    linear-gradient(var(--accent), var(--accent)), linear-gradient(var(--accent), var(--accent));
+  background-position:
+    left top, left top, right top, right top,
+    left bottom, left bottom, right bottom, right bottom;
+  background-size:
+    12px 2px, 2px 12px, 12px 2px, 2px 12px,
+    12px 2px, 2px 12px, 12px 2px, 2px 12px;
+  background-repeat: no-repeat;
+  filter: drop-shadow(0 0 4px rgba(184, 167, 240, 0.55));
+}
+.hero-visual .cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.16) 0 1px, transparent 1px 3px),
+    linear-gradient(135deg, rgba(255, 255, 255, 0.22), transparent 46%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.28), inset 0 0 18px rgba(0, 0, 0, 0.28);
+}
+.hero-visual .now-text { gap: 6px; }
+.hero-visual .now-text strong {
+  color: var(--text);
+  font-size: 21px;
+  letter-spacing: 0.6px;
+  text-shadow: 2px 2px 0 rgba(126, 111, 196, 0.4);
+}
+.hero-visual .now-text > span:not(.source) {
+  color: var(--accent-light);
+  font-size: 12.5px;
+  letter-spacing: 0.3px;
+}
+.hero-visual .now-text .source {
+  align-self: flex-start;
+  margin-top: 4px;
+  padding: 3px 9px;
+  border: 1px solid rgba(184, 167, 240, 0.32);
+  background: rgba(184, 167, 240, 0.09);
+  color: var(--accent);
+  font: 10px Consolas, "Courier New", monospace;
+  letter-spacing: 0.3px;
+  clip-path: var(--pixel-corner);
+}
+
+@media (max-width: 640px) {
+  .hero-visual .window-body {
+    grid-template-columns: 1fr;
+    min-height: 0;
+    padding: 16px 16px 18px;
+  }
+  .hero-visual .side { display: none; }
+  .hero-visual .wordmark { top: 26px; left: 16px; font-size: 14px; }
+  .hero-visual .now { padding: 64px 0 30px 0; gap: 18px; }
+  .hero-visual .cover { width: 92px; height: 92px; margin: 5px; }
+  .hero-visual .now-text strong { font-size: 18px; }
+  .hero-visual .window-body::after { display: none; }
+}
