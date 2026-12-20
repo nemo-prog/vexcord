@@ -3,133 +3,608 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Nemo — визитка: проекты и ссылки.">
+  <meta name="description" id="vc-desc" content="Nemo — визитка: проекты и ссылки.">
   <title>Nemo — визитка</title>
   <link rel="icon" href="./favicon.ico" sizes="any">
   <link rel="icon" type="image/png" href="./favicon.png">
   <link rel="stylesheet" href="./styles.css">
   <style>
-    /* ─── Визитка: только раскладка, палитра и рамки берутся из styles.css ─── */
-    .vc-topbar { gap: 12px 18px; }
-    .vc-back { margin-left: auto; }
-    .vc-main { padding: 54px 0 40px; }
-    .vc-wrap { width: min(760px, 100%); margin: 0 auto; }
-
-    .vc-profile { animation: vc-fade .45s ease both; }
-    .vc-profile .window-title { gap: 6px; }
-    /* styles.css делает квадратики из всех span внутри .window-title,
-       поэтому заголовку возвращаем обычный текст. */
-    .vc-profile .window-title .vc-title {
-      width: auto; height: auto; background: transparent;
-      margin-left: 8px; color: var(--muted); letter-spacing: 1px;
+    /* ═══ Визитка 2.0 (v1.3.161, 10 изменений) ═══════════════════════════
+       Палитра и пиксельные рамки берутся из styles.css, здесь — раскладка
+       и новые блоки: HUD профиля, экшены, плитки, футер-статус, тост. */
+    body { overflow-x: hidden; }
+    .vc-glow {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(184, 167, 240, 0.12), transparent 46%),
+        radial-gradient(circle at 85% 68%, rgba(126, 111, 196, 0.09), transparent 42%);
     }
-    .vc-profile-body { display: flex; gap: 24px; align-items: center; padding: 26px 24px; }
 
+    .vc-main { padding: 46px 0 34px; }
+    .vc-wrap { width: min(780px, calc(100% - 32px)); margin: 0 auto; }
+
+    /* 1. Шапка 2.0: тег визитки, статус-пилл, клавиша «назад», язык */
+    .vc-topbar { gap: 10px 14px; }
+    .vc-topbar .brand { gap: 8px; }
+    .vc-topbar .brand-tag {
+      padding: 2px 5px;
+      border: 1px solid var(--line-2);
+      color: var(--faint);
+      font: 9px Consolas, "Courier New", monospace;
+      letter-spacing: 1px;
+      font-weight: 400;
+    }
+    .vc-top-status {
+      margin-left: auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 8px;
+      border: 1px solid rgba(74, 222, 128, 0.35);
+      background: rgba(74, 222, 128, 0.08);
+      color: var(--green);
+      font: 9.5px Consolas, "Courier New", monospace;
+      letter-spacing: 1px;
+      white-space: nowrap;
+      clip-path: var(--pixel-corner);
+    }
+    .vc-top-status i { width: 5px; height: 5px; background: var(--green); animation: vc-blink 2s steps(1) infinite; }
+    .vc-topbar .vc-back {
+      margin-left: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 8px;
+      clip-path: var(--pixel-corner);
+    }
+    .vc-key {
+      display: inline-grid;
+      place-items: center;
+      min-width: 16px;
+      height: 16px;
+      padding: 0 3px;
+      border: 1px solid var(--line-2);
+      background: var(--inset);
+      color: var(--accent-light);
+      font-size: 10px;
+      line-height: 1;
+    }
+    .vc-topbar .lang-switch { gap: 4px; }
+    .vc-topbar .lang-toggle { padding: 5px 8px; clip-path: var(--pixel-corner); }
+
+    /* 2. Профиль 2.0: HUD-заголовок, нижняя статус-полоса, уголки */
+    .vc-profile { animation: vc-fade 0.45s ease both; }
+    .vc-profile .window-title { gap: 6px; padding: 10px 13px; }
+    /* styles.css делает квадратики из всех span внутри .window-title,
+       поэтому заголовку и пиллу возвращаем обычный текст. */
+    .vc-profile .window-title .vc-title {
+      width: auto;
+      height: auto;
+      margin-left: 8px;
+      background: transparent;
+      color: var(--muted);
+      font-size: 10px;
+      letter-spacing: 1px;
+      animation: none;
+    }
+    .vc-profile .window-title .vc-title-pill {
+      width: auto;
+      height: auto;
+      margin-left: auto;
+      padding: 1px 6px;
+      background: rgba(184, 167, 240, 0.1);
+      color: var(--accent-light);
+      font: 8.5px Consolas, "Courier New", monospace;
+      letter-spacing: 1px;
+      animation: none;
+    }
+    .vc-profile-body {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+      padding: 24px 24px 20px;
+      background-image: linear-gradient(180deg, rgba(184, 167, 240, 0.05), transparent 55%);
+    }
+    .vc-profile-foot {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-top: 1px solid var(--line);
+      background: rgba(7, 8, 11, 0.55);
+      font: 8.5px Consolas, "Courier New", monospace;
+      letter-spacing: 1px;
+      color: var(--faint);
+    }
+    .vc-profile-foot .vc-sq { width: 5px; height: 5px; background: var(--accent); flex: 0 0 auto; }
+    .vc-foot-spacer { flex: 1; }
+
+    /* Совместимость со styles.css: там остались правила старой визитки
+       (.vc-item/.vc-tag/.vc-chip) — перекрываем их под новую раскладку. */
+    .vc-profile { transform: none; }
+    .card.vc-item { clip-path: var(--pixel-clip-notched); }
+    .vc-item { border: 1px solid var(--line-2); background-color: var(--panel); }
+    .vc-item:hover { background-color: var(--panel); }
+    .vc-item::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      background: radial-gradient(
+        220px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(184, 167, 240, 0.12),
+        transparent 60%
+      );
+    }
+    .vc-item:hover::after { opacity: 1; }
+    .vc-tag, .vc-chip { background: transparent; clip-path: none; }
+    .vc-tag::after, .vc-chip::after { content: none; }
+
+    /* 3. Аватар 2.0: пиксельные скобки, скан-линия, LED-индикатор */
+    .vc-avatar-wrap { position: relative; flex: 0 0 auto; padding: 5px; }
+    .vc-avatar-wrap::before,
+    .vc-avatar-wrap::after {
+      content: "";
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      pointer-events: none;
+    }
+    .vc-avatar-wrap::before { top: 0; left: 0; border-top: 2px solid var(--accent); border-left: 2px solid var(--accent); }
+    .vc-avatar-wrap::after { right: 0; bottom: 0; border-right: 2px solid var(--accent); border-bottom: 2px solid var(--accent); }
     .vc-avatar {
       position: relative;
-      flex: 0 0 auto;
-      width: 108px; height: 108px;
+      width: 112px;
+      height: 112px;
       background: var(--panel-2);
       border: 1px solid var(--line-2);
       image-rendering: pixelated;
       overflow: hidden;
+      box-shadow: 4px 4px 0 rgba(184, 167, 240, 0.16);
     }
-    .vc-avatar img { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .vc-avatar img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: saturate(0.92) contrast(1.04);
+      transition: transform 0.2s steps(3, end), filter 0.2s;
+    }
+    .vc-profile:hover .vc-avatar img { transform: scale(1.04); filter: saturate(1) contrast(1.08); }
     .vc-avatar::after {
-      content: ""; position: absolute; inset: 0; pointer-events: none;
-      background: repeating-linear-gradient(0deg, transparent 0 3px, rgba(0, 0, 0, .25) 3px 4px);
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: repeating-linear-gradient(0deg, transparent 0 3px, rgba(0, 0, 0, 0.25) 3px 4px);
+    }
+    .vc-avatar-scan {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: -30%;
+      height: 28%;
+      z-index: 2;
+      pointer-events: none;
+      background: linear-gradient(180deg, transparent, rgba(184, 167, 240, 0.22), transparent);
+      animation: vc-scan 4.2s steps(9) infinite;
+    }
+    .vc-led {
+      position: absolute;
+      right: 1px;
+      bottom: 1px;
+      width: 10px;
+      height: 10px;
+      background: var(--green);
+      border: 2px solid var(--panel);
+      box-shadow: 0 0 8px rgba(74, 222, 128, 0.65);
+      animation: vc-pulse 1.8s steps(2) infinite;
     }
 
-    .vc-id { min-width: 0; }
-    .vc-id h1 { font-size: 30px; line-height: 1.1; margin: 0 0 8px; letter-spacing: 1px; }
+    /* 4. Блок личности 2.0: роль, статус, ID, био-панель, стек */
+    .vc-id { min-width: 0; flex: 1; }
+    .vc-hello {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 6px;
+      font: 9px Consolas, "Courier New", monospace;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--faint);
+    }
+    .vc-hello-line { width: 16px; height: 2px; background: var(--accent); flex: 0 0 auto; }
+    .vc-id h1 { font-size: 32px; line-height: 1.05; margin: 0 0 9px; letter-spacing: 1px; }
     .vc-caret {
-      display: inline-block; width: .5em; height: .9em; margin-left: 7px;
-      background: var(--accent); vertical-align: -2px;
+      display: inline-block;
+      width: 0.5em;
+      height: 0.9em;
+      margin-left: 7px;
+      background: var(--accent);
+      vertical-align: -2px;
       animation: vc-blink 1.05s steps(1) infinite;
     }
-    .vc-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 10px; }
-    .vc-badge {
-      display: inline-flex; align-items: center; justify-content: center;
-      border: 1px solid rgba(184, 167, 240, .4);
-      padding: 4px 5px;
+    .vc-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin: 0 0 10px; }
+    .vc-role {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 7px;
+      border: 1px solid rgba(184, 167, 240, 0.4);
+      background: rgba(184, 167, 240, 0.08);
+      color: var(--accent-light);
+      font: 9px Consolas, "Courier New", monospace;
+      letter-spacing: 1px;
+      clip-path: var(--pixel-corner);
     }
-    .vc-badge i { width: 7px; height: 7px; background: var(--accent); display: inline-block; }
-    .vc-status { display: inline-flex; align-items: center; gap: 7px; color: var(--muted); font-size: 11px; font-family: Consolas, "Courier New", monospace; }
-    .vc-dot { width: 7px; height: 7px; background: var(--green); animation: vc-pulse 1.6s steps(2) infinite; }
-    .vc-bio { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.7; max-width: 46ch; }
+    .vc-role i { width: 5px; height: 5px; background: var(--accent); }
+    .vc-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 7px;
+      border: 1px solid rgba(74, 222, 128, 0.3);
+      background: rgba(74, 222, 128, 0.06);
+      color: var(--green);
+      font: 9px Consolas, "Courier New", monospace;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+    .vc-dot { width: 5px; height: 5px; background: var(--green); animation: vc-pulse 1.6s steps(2) infinite; }
+    .vc-uid {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 7px;
+      border: 1px solid var(--line-2);
+      background: var(--inset);
+      color: var(--muted);
+      font: 9px Consolas, "Courier New", monospace;
+      letter-spacing: 1px;
+    }
+    .vc-uid b { color: var(--accent); font-weight: 700; }
+    .vc-bio {
+      margin: 0;
+      padding: 8px 11px;
+      border-left: 2px solid var(--accent-deep);
+      background: var(--inset);
+      color: var(--muted);
+      font-size: 12.5px;
+      line-height: 1.65;
+      max-width: 52ch;
+    }
+    .vc-stack { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
+    .vc-stack span {
+      padding: 2px 6px;
+      border: 1px solid var(--line);
+      background: var(--panel-2);
+      color: var(--faint);
+      font: 9px Consolas, "Courier New", monospace;
+      letter-spacing: 0.5px;
+    }
+    .vc-stack span::before { content: "▸ "; color: var(--accent); }
 
-    .vc-section { margin-top: 34px; animation: vc-fade .45s ease both; }
-    .vc-section:nth-of-type(2) { animation-delay: .07s; }
-    .vc-section:nth-of-type(3) { animation-delay: .14s; }
+    /* 5. Экшен-кнопки визитки: копировать ID и скачать .vcf */
+    .vc-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+      animation: vc-fade 0.45s ease 0.04s both;
+    }
+    .vc-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 13px;
+      border: 1px solid var(--line-2);
+      background: var(--panel);
+      color: var(--text);
+      font: 600 11px Consolas, "Courier New", monospace;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      clip-path: var(--pixel-corner);
+      transition: border-color 0.15s, background 0.15s, color 0.15s, transform 0.1s steps(2, end);
+    }
+    .vc-btn:hover { border-color: var(--accent); background: var(--panel-2); color: var(--accent-light); }
+    .vc-btn:active { transform: translateY(1px); }
+    .vc-btn-primary { border-color: var(--accent); background: var(--accent); color: #0b0b10; font-weight: 700; }
+    .vc-btn-primary:hover { border-color: var(--accent-light); background: var(--accent-light); color: #0b0b10; }
+    .vc-btn.vc-done { border-color: var(--green); background: var(--green); color: #06140b; }
+    .vc-btn-ico {
+      width: 10px;
+      height: 10px;
+      flex: 0 0 auto;
+      background: currentColor;
+      -webkit-mask: var(--ic) center / contain no-repeat;
+      mask: var(--ic) center / contain no-repeat;
+    }
+    .vc-btn-ico[data-ico="copy"] {
+      --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' shape-rendering='crispEdges'%3E%3Cpath d='M1 1h7v2H1zM1 1h2v7H1zM1 6h7v2H1zM4 4h7v2H4zM9 4h2v7H9zM4 9h7v2H4z'/%3E%3C/svg%3E");
+    }
+    .vc-btn-ico[data-ico="down"] {
+      --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12' shape-rendering='crispEdges'%3E%3Cpath d='M5 0h2v7H5zM2 6h2v2H2zM5 6h2v2H5zM8 6h2v2H8zM3 7h6v2H3zM4 8h4v2H4zM5 9h2v2H5z'/%3E%3C/svg%3E");
+    }
+
+    /* 6. Заголовки секций 2.0: номер-плашка, счётчик, пунктирная линейка */
+    .vc-section { margin-top: 30px; animation: vc-fade 0.45s ease both; }
+    .vc-section:nth-of-type(2) { animation-delay: 0.07s; }
+    .vc-section:nth-of-type(3) { animation-delay: 0.14s; }
     .vc-h2 {
-      display: flex; align-items: baseline; gap: 10px;
-      font-size: 12px; letter-spacing: 2px; text-transform: uppercase;
-      color: var(--text); margin: 0 0 14px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin: 0 0 12px;
+      font: 700 12px Consolas, "Courier New", monospace;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--text);
     }
-    .vc-h2 span { color: var(--accent); }
-    .vc-h2::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+    .vc-h2-num {
+      display: inline-grid;
+      place-items: center;
+      min-width: 24px;
+      height: 20px;
+      padding: 0 5px;
+      background: var(--accent);
+      color: #0b0b10;
+      font: 700 10px Consolas, "Courier New", monospace;
+      letter-spacing: 0.5px;
+      clip-path: var(--pixel-corner);
+    }
+    .vc-h2-count {
+      padding: 1px 5px;
+      border: 1px solid var(--line-2);
+      background: var(--inset);
+      color: var(--accent-light);
+      font: 9px Consolas, "Courier New", monospace;
+      letter-spacing: 0.5px;
+    }
+    .vc-h2-rule { flex: 1; height: 2px; background: repeating-linear-gradient(90deg, var(--line-2) 0 6px, transparent 6px 10px); }
 
-    .vc-grid { display: grid; gap: 10px; }
+    /* 7. Карточки проектов 2.0: номер, плитка-глиф, версия, OPEN-клавиша */
+    .vc-grid { display: grid; gap: 9px; }
+    .vc-projects { grid-template-columns: 1fr; }
     .vc-item {
-      display: flex; align-items: center; gap: 14px;
-      padding: 15px 16px;
-      transition: transform .12s steps(2, end), filter .12s;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 14px;
+      overflow: hidden;
+      transition: transform 0.12s steps(2, end), filter 0.12s;
     }
-    a.vc-item:hover { transform: translate(-2px, -2px); filter: drop-shadow(4px 4px 0 rgba(184, 167, 240, .18)); }
-    a.vc-item:hover .vc-item-name { color: var(--accent); }
+    a.vc-item:hover {
+      transform: translate(-2px, -2px);
+      filter: drop-shadow(4px 4px 0 rgba(184, 167, 240, 0.16));
+    }
+    a.vc-item:hover .vc-item-name { color: var(--accent-light); }
+    a.vc-project:hover { background-image: linear-gradient(90deg, rgba(184, 167, 240, 0.1), transparent 48%), var(--pixel-panel); }
+    .vc-item-num {
+      position: absolute;
+      top: 7px;
+      right: 9px;
+      font: 9px Consolas, "Courier New", monospace;
+      letter-spacing: 1px;
+      color: var(--faint);
+    }
+    .vc-tile {
+      position: relative;
+      flex: 0 0 auto;
+      width: 38px;
+      height: 38px;
+      display: inline-grid;
+      place-items: center;
+      border: 1px solid var(--line-2);
+      background: var(--inset);
+      color: var(--tint, var(--accent));
+      font: 700 12px Consolas, "Courier New", monospace;
+      letter-spacing: 0.5px;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .vc-tile::after {
+      content: "";
+      position: absolute;
+      top: -1px;
+      right: -1px;
+      width: 5px;
+      height: 5px;
+      background: var(--tint, var(--accent));
+    }
+    .vc-tile[data-hue="purple"],
+    .vc-link[data-hue="purple"] { --tint: #b8a7f0; }
+    .vc-tile[data-hue="blurple"],
+    .vc-link[data-hue="blurple"] { --tint: #8b9cf7; }
+    .vc-tile[data-hue="slate"],
+    .vc-link[data-hue="slate"] { --tint: #cbd5e1; }
+    .vc-tile[data-hue="red"],
+    .vc-link[data-hue="red"] { --tint: #f87171; }
+    .vc-tile[data-hue="violet"],
+    .vc-link[data-hue="violet"] { --tint: #a78bfa; }
+    .vc-tile[data-hue="green"],
+    .vc-link[data-hue="green"] { --tint: #4ade80; }
+    .vc-tile[data-hue="gray"],
+    .vc-link[data-hue="gray"] { --tint: #8d8a99; }
+    a.vc-item:hover .vc-tile { border-color: var(--tint, var(--accent)); background: rgba(184, 167, 240, 0.06); }
+    .vc-item-body { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 4px; }
+    .vc-item-top { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 7px; padding-right: 20px; }
+    .vc-item-name { margin: 0; color: var(--text); font-size: 14.5px; font-weight: 700; letter-spacing: 0.2px; transition: color 0.12s; }
+    .vc-ver {
+      padding: 1px 5px;
+      border: 1px solid rgba(74, 222, 128, 0.3);
+      background: rgba(74, 222, 128, 0.06);
+      color: var(--green);
+      font: 8.5px Consolas, "Courier New", monospace;
+      letter-spacing: 0.4px;
+    }
     .vc-tag {
-      flex: 0 0 auto; min-width: 42px; text-align: center;
-      border: 1px solid var(--line-2); color: var(--accent);
-      font-family: Consolas, "Courier New", monospace; font-size: 10px;
-      letter-spacing: 1px; padding: 4px 6px;
+      flex: 0 0 auto;
+      min-width: 42px;
+      padding: 2px 6px;
+      border: 1px solid var(--line-2);
+      color: var(--accent);
+      font: 9px Consolas, "Courier New", monospace;
+      letter-spacing: 1px;
+      text-align: center;
     }
-    .vc-item-body { min-width: 0; flex: 1; }
-    .vc-item-name { color: var(--text); font-size: 14px; margin: 0 0 3px; transition: color .12s; }
-    .vc-item-desc { color: var(--muted); font-size: 12px; line-height: 1.55; margin: 0; }
-    .vc-arrow { color: var(--muted); font-family: Consolas, monospace; font-size: 14px; }
+    .vc-item-desc { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
+    .vc-item-handle {
+      color: var(--faint);
+      font: 10px Consolas, "Courier New", monospace;
+      letter-spacing: 0.2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .vc-open {
+      flex: 0 0 auto;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 7px;
+      border: 1px solid var(--line-2);
+      background: var(--inset);
+      color: var(--muted);
+      font: 8.5px Consolas, "Courier New", monospace;
+      letter-spacing: 1px;
+      transition: border-color 0.15s, color 0.15s;
+    }
+    .vc-open kbd { font: inherit; color: var(--accent-light); }
+    a.vc-item:hover .vc-open { border-color: var(--accent); color: var(--accent-light); }
+    .vc-open-sm { padding: 5px 7px; }
     .vc-chip {
-      flex: 0 0 auto; border: 1px dashed var(--line-2); color: var(--faint, #8d8a99);
-      font-family: Consolas, "Courier New", monospace; font-size: 9px;
-      letter-spacing: 1px; text-transform: uppercase; padding: 3px 6px;
+      flex: 0 0 auto;
+      padding: 3px 6px;
+      border: 1px dashed var(--line-2);
+      color: var(--faint);
+      font: 9px Consolas, "Courier New", monospace;
+      letter-spacing: 1px;
+      text-transform: uppercase;
     }
     .vc-soon { cursor: default; }
     .vc-soon .vc-item-name { color: var(--muted); }
 
+    /* 8. Ссылки 2.0: сетка в две колонки, тонированные плитки, handle */
+    .vc-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .vc-link { padding: 11px 12px; gap: 10px; }
+    .vc-link .vc-tile { width: 34px; height: 34px; font-size: 10.5px; }
+    .vc-link .vc-item-top { padding-right: 0; }
+    .vc-link .vc-item-num { position: static; margin-left: auto; }
+    .vc-link .vc-item-name { font-size: 13.5px; }
+    a.vc-link:hover { background-image: linear-gradient(90deg, rgba(184, 167, 240, 0.1), transparent 60%), var(--pixel-panel); }
+    a.vc-link:hover .vc-open { border-color: var(--tint, var(--accent)); color: var(--tint, var(--accent)); }
+
+    /* 9. Подвал 2.0: двухэтажный футер, статус-полоса, ссылка наверх */
     .vc-footer {
-      display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: space-between;
-      width: min(760px, 100%); margin: 0 auto; padding: 18px 0 34px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: min(780px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 20px 0 36px;
       border-top: 1px solid var(--line);
-      color: var(--muted); font-size: 10px; letter-spacing: 1px; text-transform: uppercase;
+      color: var(--muted);
+      font-size: 10px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
     }
+    .vc-footer-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
+    .vc-footer-brand { color: var(--accent); font-weight: 700; }
+    .vc-footer-brand b { color: var(--accent-light); }
+    .vc-footer-links a { color: var(--muted); }
+    .vc-footer-links a:hover { color: var(--accent); }
+    .vc-footer .vc-footer-status {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 16px;
+      padding-top: 9px;
+      border-top: 1px dashed var(--line);
+      font: 9px Consolas, "Courier New", monospace;
+      letter-spacing: 1px;
+      color: var(--faint);
+    }
+    .vc-footer .vc-footer-status span { display: inline-flex; align-items: center; gap: 6px; color: var(--faint); }
+    .vc-footer .vc-footer-status .vc-to-top { color: var(--accent); }
+    .vc-footer-status span i { width: 5px; height: 5px; background: var(--green); animation: vc-pulse 2.2s steps(1) infinite; }
+    .vc-to-top {
+      margin-left: auto;
+      padding: 2px 8px;
+      border: 1px solid rgba(184, 167, 240, 0.35);
+      background: var(--panel);
+      color: var(--accent);
+      clip-path: var(--pixel-corner);
+    }
+    .vc-to-top:hover { background: var(--accent); color: #0b0b10; }
+
+    /* 10. Тост и анимации 2.0 */
+    #vc-toast {
+      position: fixed;
+      left: 50%;
+      bottom: 18px;
+      z-index: 60;
+      max-width: 90vw;
+      padding: 8px 12px;
+      border: 1px solid var(--accent);
+      background: var(--panel-2);
+      color: var(--accent-light);
+      font: 10px Consolas, "Courier New", monospace;
+      letter-spacing: 0.5px;
+      text-align: center;
+      box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.4);
+      clip-path: var(--pixel-corner);
+      opacity: 0;
+      transform: translate(-50%, 8px);
+      pointer-events: none;
+      transition: opacity 0.18s steps(3), transform 0.18s steps(3);
+    }
+    #vc-toast.show { opacity: 1; transform: translate(-50%, 0); }
 
     @keyframes vc-fade { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
     @keyframes vc-blink { 50% { opacity: 0; } }
-    @keyframes vc-pulse { 50% { opacity: .25; } }
+    @keyframes vc-pulse { 50% { opacity: 0.25; } }
+    @keyframes vc-scan { 0% { top: -30%; } 100% { top: 105%; } }
 
-    @media (max-width: 560px) {
+    @media (max-width: 640px) {
       .vc-main { padding-top: 30px; }
-      .vc-profile-body { flex-direction: column; align-items: flex-start; gap: 18px; padding: 20px 18px; }
-      .vc-avatar { width: 84px; height: 84px; }
-      .vc-id h1 { font-size: 25px; }
-      .vc-back { margin-left: 0; }
+      .vc-profile-body { flex-direction: column; align-items: flex-start; gap: 18px; padding: 20px 18px 18px; }
+      .vc-avatar { width: 92px; height: 92px; }
+      .vc-id h1 { font-size: 27px; }
+      .vc-links { grid-template-columns: 1fr; }
+      .vc-topbar .brand-tag { display: none; }
+      .vc-top-status { order: 4; margin-left: 0; }
+      .vc-topbar .vc-back { margin-left: auto; }
+      .vc-item { padding: 12px; gap: 10px; }
+      .vc-h2 { font-size: 11px; letter-spacing: 1.4px; }
+      .vc-footer-status .vc-to-top { margin-left: 0; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .vc-profile, .vc-section { animation: none; }
-      .vc-caret, .vc-dot { animation: none; }
-      .vc-item { transition: none; }
+      .vc-profile, .vc-section, .vc-actions { animation: none; }
+      .vc-caret, .vc-dot, .vc-led, .vc-avatar-scan, .vc-top-status i, .vc-footer-status span i { animation: none; }
+      .vc-item, .vc-btn, .vc-avatar img { transition: none; }
+      #vc-toast { transition: none; }
     }
   </style>
 </head>
 <body>
-  <a class="skip-link" href="#vc-main">К содержимому</a>
+  <a class="skip-link" href="#vc-main" data-ru="К содержимому" data-en="Skip to content">К содержимому</a>
   <div class="grid" aria-hidden="true"></div>
+  <div class="vc-glow" aria-hidden="true"></div>
 
   <header class="topbar vc-topbar">
     <a class="brand" href="./index.html">
       <span class="brand-mark" aria-hidden="true"></span>
       <span>VEXCORD</span>
+      <span class="brand-tag" data-ru="ВИЗИТКА" data-en="BUSINESS CARD">ВИЗИТКА</span>
     </a>
-    <a class="header-github vc-back" href="./index.html" data-ru="← на сайт" data-en="← back to site">← на сайт</a>
+    <span class="vc-top-status"><i aria-hidden="true"></i><span data-ru="НА СВЯЗИ" data-en="ONLINE">НА СВЯЗИ</span></span>
+    <a class="header-github vc-back" href="./index.html"><span class="vc-key" aria-hidden="true">←</span><span data-ru="на сайт" data-en="back to site">на сайт</span></a>
     <div class="lang-switch" role="group" aria-label="Language / Язык">
       <button id="vc-lang-ru" class="lang-toggle active" type="button">RU</button>
       <button id="vc-lang-en" class="lang-toggle" type="button">EN</button>
@@ -142,42 +617,94 @@
         <div class="window-title">
           <span></span><span></span><span></span>
           <span class="vc-title">profile.dat</span>
+          <span class="vc-title-pill">CARD v2.0</span>
         </div>
         <div class="vc-profile-body">
-          <div class="vc-avatar" aria-hidden="true">
-            <img src="./avatar.jpg" alt="">
+          <div class="vc-avatar-wrap">
+            <div class="vc-avatar" aria-hidden="true">
+              <img src="./avatar.jpg" alt="">
+              <span class="vc-avatar-scan"></span>
+            </div>
+            <span class="vc-led" aria-hidden="true"></span>
           </div>
           <div class="vc-id">
+            <div class="vc-hello">
+              <span class="vc-hello-line" aria-hidden="true"></span>
+              <span data-ru="разработчик · nemo-prog" data-en="developer · nemo-prog">разработчик · nemo-prog</span>
+            </div>
             <h1 id="vc-name">Nemo<span class="vc-caret" aria-hidden="true"></span></h1>
             <div class="vc-meta">
-              <span class="vc-badge" aria-hidden="true"><i></i></span>
+              <span class="vc-role"><i aria-hidden="true"></i>VEXCORD DEV</span>
               <span class="vc-status"><span class="vc-dot" aria-hidden="true"></span><span data-ru="онлайн" data-en="online">онлайн</span></span>
+              <span class="vc-uid"><b>ID</b> 001</span>
             </div>
             <p class="vc-bio" id="vc-bio"></p>
+            <div class="vc-stack" aria-label="Stack">
+              <span>Rust</span><span>Kotlin</span><span>JavaScript</span><span>WinAPI</span>
+            </div>
           </div>
+        </div>
+        <div class="vc-profile-foot">
+          <i class="vc-sq" aria-hidden="true"></i>
+          <span>LOCAL PROFILE</span>
+          <span class="vc-foot-spacer"></span>
+          <span>NO TELEMETRY</span>
         </div>
       </section>
 
+      <div class="vc-actions">
+        <button id="vc-copy" class="vc-btn vc-btn-primary" type="button">
+          <span class="vc-btn-ico" data-ico="copy" aria-hidden="true"></span>
+          <span id="vc-copy-label" data-ru="Скопировать Discord ID" data-en="Copy Discord ID">Скопировать Discord ID</span>
+        </button>
+        <button id="vc-vcard" class="vc-btn" type="button">
+          <span class="vc-btn-ico" data-ico="down" aria-hidden="true"></span>
+          <span data-ru="Скачать визитку .vcf" data-en="Download card .vcf">Скачать визитку .vcf</span>
+        </button>
+      </div>
+
       <section class="vc-section" aria-labelledby="vc-projects-title">
-        <h2 class="vc-h2" id="vc-projects-title"><span>01</span><span data-ru="проекты" data-en="projects">проекты</span></h2>
-        <div class="vc-grid" id="vc-projects"></div>
+        <h2 class="vc-h2" id="vc-projects-title">
+          <span class="vc-h2-num">01</span>
+          <span data-ru="проекты" data-en="projects">проекты</span>
+          <span class="vc-h2-count" id="vc-projects-count">0</span>
+          <span class="vc-h2-rule" aria-hidden="true"></span>
+        </h2>
+        <div class="vc-grid vc-projects" id="vc-projects"></div>
       </section>
 
       <section class="vc-section" aria-labelledby="vc-links-title">
-        <h2 class="vc-h2" id="vc-links-title"><span>02</span><span data-ru="ссылки" data-en="links">ссылки</span></h2>
-        <div class="vc-grid" id="vc-links"></div>
+        <h2 class="vc-h2" id="vc-links-title">
+          <span class="vc-h2-num">02</span>
+          <span data-ru="ссылки" data-en="links">ссылки</span>
+          <span class="vc-h2-count" id="vc-links-count">0</span>
+          <span class="vc-h2-rule" aria-hidden="true"></span>
+        </h2>
+        <div class="vc-grid vc-links" id="vc-links"></div>
       </section>
-
     </div>
   </main>
 
   <footer class="vc-footer">
-    <span>© 2026 Nemo</span>
+    <div class="vc-footer-row">
+      <span class="vc-footer-brand">VEXCORD <b>CARD 2.0</b></span>
+      <span>© 2026 Nemo</span>
+      <span class="vc-footer-links"><a href="https://github.com/nemo-prog/vexcord" target="_blank" rel="noopener">github.com/nemo-prog/vexcord</a></span>
+    </div>
+    <div class="vc-footer-status">
+      <span><i aria-hidden="true"></i>LOCAL PROFILE</span>
+      <span data-ru="БЕЗ ТЕЛЕМЕТРИИ" data-en="NO TELEMETRY">БЕЗ ТЕЛЕМЕТРИИ</span>
+      <a class="vc-to-top" href="#vc-main" data-ru="НАВЕРХ ↑" data-en="BACK TO TOP ↑">НАВЕРХ ↑</a>
+    </div>
   </footer>
+
+  <div id="vc-toast" role="status" aria-live="polite"></div>
 
   <script>
     // Конфиг визитки: сюда подставляются ссылки, когда будут готовы.
     const VC = {
+      discordId: "1138767780225761321",
+      version: "1.3.161",
       bio: {
         ru: "Разработчик VexCord: Windows-приложение, браузерное расширение и Android. Пишу на Rust, Kotlin и JavaScript.",
         en: "VexCord developer: Windows app, browser extension and Android. I write in Rust, Kotlin and JavaScript."
@@ -186,6 +713,8 @@
         {
           tag: "APP",
           name: "VexCord",
+          glyph: "V",
+          hue: "purple",
           desc: {
             ru: "Discord Rich Presence для Windows и Android: музыка, видео, сайты и окна программ в статусе.",
             en: "Discord Rich Presence for Windows and Android: music, video, sites and app windows in your status."
@@ -195,56 +724,95 @@
         {
           tag: "SOON",
           name: "next_project",
+          glyph: "?",
+          hue: "gray",
           desc: { ru: "Место под следующий проект.", en: "Room for the next project." },
           url: ""
         }
       ],
       links: [
-        { key: "DC", name: "Discord", url: "https://discord.com/users/1138767780225761321" },
-        { key: "DS", name: "Discord Server", url: "https://discord.gg/aQht3bYJkU" },
-        { key: "GH", name: "GitHub", url: "https://github.com/nemo-prog/vexcord" },
-        { key: "YT", name: "YouTube", url: "https://www.youtube.com/@wsNEMO" },
-        { key: "TW", name: "Twitch", url: "https://www.twitch.tv/nemo_ws" },
-        { key: "FP", name: "FunPay", url: "https://funpay.com/users/14985675/" }
+        { key: "DC", name: "Discord", handle: "discord.com/users/1138767780225761321", url: "https://discord.com/users/1138767780225761321", hue: "blurple" },
+        { key: "DS", name: "Discord Server", handle: "discord.gg/aQht3bYJkU", url: "https://discord.gg/aQht3bYJkU", hue: "slate" },
+        { key: "GH", name: "GitHub", handle: "@nemo-prog", url: "https://github.com/nemo-prog/vexcord", hue: "slate" },
+        { key: "YT", name: "YouTube", handle: "@wsNEMO", url: "https://www.youtube.com/@wsNEMO", hue: "red" },
+        { key: "TW", name: "Twitch", handle: "twitch.tv/nemo_ws", url: "https://www.twitch.tv/nemo_ws", hue: "violet" },
+        { key: "FP", name: "FunPay", handle: "funpay.com/users/14985675", url: "https://funpay.com/users/14985675/", hue: "green" }
       ]
     };
 
+    const VC_META = {
+      ru: { title: "Nemo — визитка", desc: "Nemo — визитка: проекты и ссылки." },
+      en: { title: "Nemo — business card", desc: "Nemo — business card: projects and links." }
+    };
+
     let vcLang = "ru";
+    let vcToastTimer = null;
+    let vcCopyTimer = null;
+
+    function showToast(message) {
+      const toast = document.getElementById("vc-toast");
+      if (!toast) return;
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(vcToastTimer);
+      vcToastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
+    }
+
+    function pad2(value) {
+      return String(value).padStart(2, "0");
+    }
 
     function render() {
       const bio = document.getElementById("vc-bio");
       bio.textContent = VC.bio[vcLang];
 
       const projects = document.getElementById("vc-projects");
-      projects.innerHTML = VC.projects.map((p) => {
+      projects.innerHTML = VC.projects.map((p, index) => {
         const desc = p.desc[vcLang];
         const inner = `
-          <span class="vc-tag">${p.tag}</span>
+          <span class="vc-item-num" aria-hidden="true">${pad2(index + 1)}</span>
+          <span class="vc-tile" data-hue="${p.hue || "purple"}" aria-hidden="true">${p.glyph || "◆"}</span>
           <span class="vc-item-body">
-            <p class="vc-item-name">${p.name}</p>
-            <p class="vc-item-desc">${desc}</p>
+            <span class="vc-item-top">
+              <span class="vc-item-name">${p.name}</span>
+              ${p.name === "VexCord" ? `<span class="vc-ver">v${VC.version}</span>` : ""}
+              <span class="vc-tag">${p.tag}</span>
+            </span>
+            <span class="vc-item-desc">${desc}</span>
           </span>
-          ${p.url ? '<span class="vc-arrow">↗</span>' : '<span class="vc-chip">soon</span>'}`;
+          ${p.url ? '<span class="vc-open" aria-hidden="true">OPEN <kbd>↗</kbd></span>' : '<span class="vc-chip">soon</span>'}`;
         return p.url
-          ? `<a class="card vc-item" href="${p.url}">${inner}</a>`
-          : `<div class="card vc-item vc-soon">${inner}</div>`;
+          ? `<a class="card vc-item vc-project" href="${p.url}">${inner}</a>`
+          : `<div class="card vc-item vc-project vc-soon">${inner}</div>`;
       }).join("");
+      document.getElementById("vc-projects-count").textContent = String(VC.projects.length);
 
       const links = document.getElementById("vc-links");
-      links.innerHTML = VC.links.map((l) => {
+      links.innerHTML = VC.links.map((l, index) => {
         const inner = `
-          <span class="vc-tag">${l.key}</span>
-          <span class="vc-item-body"><p class="vc-item-name">${l.name}</p></span>
-          ${l.url ? '<span class="vc-arrow">↗</span>' : '<span class="vc-chip">soon</span>'}`;
+          <span class="vc-tile vc-tile-letter" data-hue="${l.hue || "purple"}" aria-hidden="true">${l.key}</span>
+          <span class="vc-item-body">
+            <span class="vc-item-top">
+              <span class="vc-item-name">${l.name}</span>
+              <span class="vc-item-num" aria-hidden="true">${pad2(index + 1)}</span>
+            </span>
+            <span class="vc-item-handle">${l.handle || ""}</span>
+          </span>
+          ${l.url ? '<span class="vc-open vc-open-sm" aria-hidden="true"><kbd>↗</kbd></span>' : '<span class="vc-chip">soon</span>'}`;
         return l.url
-          ? `<a class="card vc-item" href="${l.url}" target="_blank" rel="noopener">${inner}</a>`
-          : `<div class="card vc-item vc-soon">${inner}</div>`;
+          ? `<a class="card vc-item vc-link" data-hue="${l.hue || "purple"}" href="${l.url}" target="_blank" rel="noopener">${inner}</a>`
+          : `<div class="card vc-item vc-link vc-soon" data-hue="${l.hue || "purple"}">${inner}</div>`;
       }).join("");
+      document.getElementById("vc-links-count").textContent = String(VC.links.length);
     }
 
     function setLang(lang) {
       vcLang = lang;
       document.documentElement.lang = lang;
+      const meta = VC_META[lang] || VC_META.ru;
+      document.title = meta.title;
+      const desc = document.getElementById("vc-desc");
+      if (desc) desc.setAttribute("content", meta.desc);
       document.querySelectorAll("[data-ru]").forEach((el) => {
         el.textContent = el.getAttribute("data-" + lang);
       });
@@ -253,9 +821,61 @@
       render();
     }
 
+    // Копирование Discord ID с тостом и возвратом подписи кнопки.
+    const vcCopyBtn = document.getElementById("vc-copy");
+    const vcCopyLabel = document.getElementById("vc-copy-label");
+    vcCopyBtn.addEventListener("click", async () => {
+      const text = VC.discordId;
+      try {
+        await navigator.clipboard.writeText(text);
+      } catch (_error) {
+        const area = document.createElement("textarea");
+        area.value = text;
+        document.body.appendChild(area);
+        area.select();
+        document.execCommand("copy");
+        area.remove();
+      }
+      vcCopyBtn.classList.add("vc-done");
+      vcCopyLabel.textContent = vcLang === "ru" ? "ID скопирован ✓" : "ID copied ✓";
+      showToast((vcLang === "ru" ? "Discord ID скопирован: " : "Discord ID copied: ") + text);
+      clearTimeout(vcCopyTimer);
+      vcCopyTimer = setTimeout(() => {
+        vcCopyBtn.classList.remove("vc-done");
+        vcCopyLabel.textContent = vcCopyLabel.getAttribute("data-" + vcLang);
+      }, 1900);
+    });
+
+    // Скачивание визитки в формате vCard 3.0.
+    document.getElementById("vc-vcard").addEventListener("click", () => {
+      const lines = [
+        "BEGIN:VCARD",
+        "VERSION:3.0",
+        "N:Nemo;;;;",
+        "FN:Nemo",
+        "NICKNAME:Nemo",
+        "ORG:VexCord",
+        "TITLE:Developer",
+        "URL:https://github.com/nemo-prog/vexcord",
+        "X-DISCORD-ID:" + VC.discordId,
+        "NOTE:VexCord developer | Rust, Kotlin, JavaScript",
+        "END:VCARD"
+      ];
+      const blob = new Blob([lines.join("\r\n") + "\r\n"], { type: "text/vcard;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "nemo.vcf";
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1200);
+      showToast(vcLang === "ru" ? "Файл nemo.vcf сохранён" : "nemo.vcf saved");
+    });
+
     document.getElementById("vc-lang-ru").addEventListener("click", () => setLang("ru"));
     document.getElementById("vc-lang-en").addEventListener("click", () => setLang("en"));
-    render();
+    setLang("ru");
 
     // Подсветка карточки следует за курсором (как на главном сайте).
     document.addEventListener("pointermove", (event) => {

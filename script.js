@@ -279,6 +279,7 @@
     "<strong>1.3.109.</strong> Кастомные активности теперь добавляются кнопкой «+ Добавить активность» и сворачиваются в компактные строки: настройки каждой открываются отдельно.": "<strong>1.3.109.</strong> Custom activities are now added with the \"+ Add activity\" button and collapse into compact rows, with each activity having its own settings panel.",
     "<strong>1.3.110.</strong> В списке кастомных активностей вместо значков слова: «Вкл/Выкл», «Открыть/Свернуть», «Копия», «Удалить». Английские подписи заменены на русские.": "<strong>1.3.110.</strong> Custom activity list uses words instead of icons: On/Off, Open/Collapse, Copy, Delete. English labels replaced with Russian.",
     "<strong>1.3.111.</strong> Исправлено: облачная синхронизация при запуске больше не затирает локальные кастомные активности. Для кастомной активности добавлено предупреждение, что тип «Соревнуется» может не отображаться в профиле; новые активности создаются с типом «Играет».": "<strong>1.3.111.</strong> Fixed: cloud sync no longer overwrites local custom activities at startup. Custom activities now warn that the \"Competing\" type may not show in your profile; new activities default to \"Playing\".",
+    "<strong>1.3.161.</strong> Глобальный редизайн 2.0: ПК-приложение, мобильное приложение, главный сайт, расширение и визитка получили по 10 новых деталей — пиксельные HUD-панели, статус-полосы, клавиши-подсказки, живые индикаторы и обновлённые экраны.": "<strong>1.3.161.</strong> Global 2.0 redesign: desktop app, mobile app, main site, extension and business card each got 10 new details — pixel HUD panels, status strips, key hints, live indicators and refreshed screens.",
     "<strong>1.3.160.</strong> Сайт: вернули пиксельный фон — тёмная мозаика снова видна на всей странице, в шапке, карточках, окне предпросмотра и блоке тура, а не только в приложении и расширении.": "<strong>1.3.160.</strong> Site: restored the pixel background — the dark mosaic is visible again across the page, header, cards, preview window and tour stage, not just in the app and extension.",
     "<strong>1.3.159.</strong> Дизайн-пасс: убран случайный водяной знак NEMO из фона, кнопки панелей в шапке получили понятные пиксельные иконки и подсказки, карточки кастомных активностей выстроены в аккуратные две строки без переносов, известные сайты и программы — с фирменными цветами, а редактор CSS тем стал шире и читабельнее. Исправлены подписи с аббревиатурами («ID приложения», «CSS темы»), в Pro снова доступен свой акцент (HEX).": "<strong>1.3.159.</strong> Design pass: removed the stray NEMO background watermark, header panel toggles got clear pixel icons and tooltips, custom activity cards use a tidy two-row layout, known sites and apps get brand-colored icons, and the theme CSS editor is wider and easier to read. Fixed labels with acronyms (“App ID”, “CSS themes”), and Pro users can set a custom accent (HEX) again.",
     "<strong>1.3.158.</strong> Исправлены кнопки и выбранные пункты меню: убраны внутренние швы, из-за которых сквозь заливку просвечивала рамка и кнопка выглядела как «кнопка внутри кнопки». Теперь у каждого элемента один аккуратный контур.": "<strong>1.3.158.</strong> Fixed buttons and selected menu items: removed inner seams that let the border show through the fill and made buttons look like a button inside a button. Every element now has a single clean outline.",
@@ -328,6 +329,33 @@
     "<strong>1.3.114.</strong> Исправлена настоящая причина пропажи кастомных активностей: пустое поле URL картинки ломало RPC-пакет. Обычные https-ссылки на картинки (включая tenor/gif) поддерживаются и отображаются.": "<strong>1.3.114.</strong> Fixed the real cause of missing custom activities: an empty large image URL field broke the RPC payload. Normal https image links (including tenor/gif) are supported and displayed.",
     "<strong>1.3.113.</strong> Исправлено: кастомные активности больше не пропадают из-за некорректных полей. Некорректные значения картинок пропускаются, и активность всё равно отображается. Пустые поля также обрабатываются безопасно.": "<strong>1.3.113.</strong> Fixed: custom activities no longer disappear because of invalid fields. Invalid image values are skipped and the activity still shows. Empty fields are also handled safely.",
     "<strong>1.3.112.</strong> Добавлены готовые одобренные Application ID (VexCord, CustomRP, YouTube Music) — активности с ними отображаются сразу. Свой ID можно вставить по-прежнему, но Discord показывает только одобренные приложения.": "<strong>1.3.112.</strong> Built-in approved Application IDs (VexCord, CustomRP, YouTube Music) display immediately. Custom IDs still work only if approved by Discord.",
+    // ─── Редизайн 2.0 сайта (v1.3.161) ───────────────────────────────────
+    "Локально": "Local",
+    "Без токенов": "No tokens",
+    "громкость вкладки": "tab volume",
+    "тем оформления": "themes",
+    "телеметрии": "telemetry",
+    "платформы": "platforms",
+    "СИГНАЛ АКТИВНОСТИ": "ACTIVITY SIGNAL",
+    "Spotify · играет": "Spotify · playing",
+    "YouTube · смотрит": "YouTube · watching",
+    "Twitch · стрим": "Twitch · stream",
+    "FunPay · сайт": "FunPay · site",
+    "VexCord · локально": "VexCord · local",
+    "Discord · RPC": "Discord · RPC",
+    "СЕЙЧАС ИГРАЕТ": "NOW PLAYING",
+    "2 АКТИВНОСТИ": "2 ACTIVITIES",
+    "БЕЗ ТЕЛЕМЕТРИИ": "NO TELEMETRY",
+    "Скачать на Android": "Download for Android",
+    "Архив · распаковать и запустить": "Archive · extract and run",
+    "APK · установить вручную": "APK · install manually",
+    "Расширение · Opera Add-ons": "Extension · Opera Add-ons",
+    "навсегда · без подписки": "forever · no subscription",
+    "Кнопка RPC со своим текстом": "RPC button with custom text",
+    "Темы Spotify и свой CSS": "Spotify themes and custom CSS",
+    "Безлимит кастомных активностей": "Unlimited custom activities",
+    "Облачная синхронизация": "Cloud sync",
+    "Приоритетная поддержка": "Priority support",
   };
 
   const ATTR_EN = {
@@ -425,11 +453,25 @@
       tile.className = "theme";
       const preview = document.createElement("div");
       preview.className = "theme-preview";
-      preview.style.background = `linear-gradient(135deg, ${theme.from}, ${theme.to})`;
-      const name = document.createElement("div");
+      preview.style.setProperty("--tf", theme.from);
+      preview.style.setProperty("--tt", theme.to);
+      preview.innerHTML =
+        '<div class="tp-top"><i></i><i></i><i></i><b>PRESET</b></div>' +
+        '<div class="tp-main"><span class="tp-cover"></span><span class="tp-lines"><i></i><i></i><i></i></span></div>' +
+        '<div class="tp-bar"><i></i></div>';
+      const foot = document.createElement("div");
+      foot.className = "theme-foot";
+      const swatch = document.createElement("span");
+      swatch.className = "theme-swatch";
+      swatch.style.background = theme.from;
+      const name = document.createElement("span");
       name.className = "theme-name";
       name.textContent = lang === "en" ? SITE_EN[theme.name] || theme.name : theme.name;
-      tile.append(preview, name);
+      const hex = document.createElement("span");
+      hex.className = "theme-hex";
+      hex.textContent = String(theme.from).toUpperCase();
+      foot.append(swatch, name, hex);
+      tile.append(preview, foot);
       grid.append(tile);
     }
   }
@@ -461,10 +503,10 @@
   }
   renderExtensionHint();
 
-  const version = "1.3.160";
-  for (const id of ["version", "footer-version"]) {
+  const version = "1.3.161";
+  for (const id of ["version", "footer-version", "win-version"]) {
     const node = document.getElementById(id);
-    if (node) node.textContent = id === "version" ? `v${version}` : version;
+    if (node) node.textContent = id === "footer-version" ? version : `v${version}`;
   }
 
   // Кнопки скачивания всегда ведут на самый свежий релиз GitHub.
@@ -489,9 +531,9 @@
         }
         const tag = (rel.tag_name || "").replace(/^v/i, "");
         if (/^\d+\.\d+\.\d+$/.test(tag)) {
-          for (const id of ["version", "footer-version"]) {
+          for (const id of ["version", "footer-version", "win-version"]) {
             const node = document.getElementById(id);
-            if (node) node.textContent = id === "version" ? `v${tag}` : tag;
+            if (node) node.textContent = id === "footer-version" ? tag : `v${tag}`;
           }
         }
       })
@@ -552,6 +594,8 @@
     const targets = document.querySelectorAll(
       "main .section > h2, main .section > .section-lead, main .section > .cards, " +
       "main .section > .steps, main .section > .license, main .section > details, " +
+      "main .section > .dl-cards, main .section > .pro-strip, main .section > .faq-grid, " +
+      "main .section > .theme-grid, " +
       "main .section > .actions, main .section > .payment-row, main .section > .tour, " +
       ".hero-copy > *, .hero-visual"
     );
@@ -574,6 +618,35 @@
     window.setTimeout(() => {
       document.querySelectorAll(".reveal:not(.in)").forEach((element) => element.classList.add("in"));
     }, 2500);
+  })();
+
+  // ─── Шапка 2.0: тень при прокрутке и активный пункт меню ───────────────
+  (function setupHeader() {
+    const header = document.querySelector(".topbar");
+    if (!header) return;
+    const onScroll = () => header.classList.toggle("scrolled", window.scrollY > 8);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    const links = [...document.querySelectorAll(".nav a[href^='#']")];
+    const sections = links
+      .map((link) => document.querySelector(link.getAttribute("href")))
+      .filter(Boolean);
+    if (!("IntersectionObserver" in window) || !sections.length) return;
+    const navObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          links.forEach((link) => {
+            const active = link.getAttribute("href") === "#" + entry.target.id;
+            link.classList.toggle("active", active);
+            if (active) link.setAttribute("aria-current", "true");
+            else link.removeAttribute("aria-current");
+          });
+        }
+      },
+      { rootMargin: "-35% 0px -55% 0px", threshold: 0 }
+    );
+    sections.forEach((section) => navObserver.observe(section));
   })();
 
   // ─── Тур по интерфейсу ────────────────────────────────────────────────
@@ -640,6 +713,8 @@
     const prev = document.getElementById("tour-prev");
     const next = document.getElementById("tour-next");
     const progress = document.getElementById("tour-progress");
+    const hudEl = document.getElementById("tour-hud");
+    const hudTotal = document.getElementById("tour-hud-total");
     const SLIDE_MS = 6500;
     const reduced = window.matchMedia
       ? window.matchMedia("(prefers-reduced-motion: reduce)").matches
@@ -652,6 +727,7 @@
     let remaining = SLIDE_MS;
 
     totalEl.textContent = String(TOUR.length).padStart(2, "0");
+    if (hudTotal) hudTotal.textContent = String(TOUR.length).padStart(2, "0");
     TOUR.forEach((_, index) => {
       const dot = document.createElement("button");
       dot.type = "button";
@@ -672,6 +748,7 @@
       titleEl.textContent = slide.title[lang === "en" ? 1 : 0];
       textEl.textContent = slide.text[lang === "en" ? 1 : 0];
       indexEl.textContent = String(current + 1).padStart(2, "0");
+      if (hudEl) hudEl.textContent = String(current + 1).padStart(2, "0");
       [...dotsEl.children].forEach((dot, index) =>
         dot.classList.toggle("active", index === current)
       );
@@ -709,6 +786,15 @@
     next.addEventListener("click", () => {
       auto = false;
       go(current + 1);
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+      if (/^(INPUT|TEXTAREA|SELECT)$/.test((event.target && event.target.tagName) || "")) return;
+      const rect = root.getBoundingClientRect();
+      if (rect.bottom < 80 || rect.top > window.innerHeight - 80) return;
+      event.preventDefault();
+      auto = false;
+      go(current + (event.key === "ArrowRight" ? 1 : -1));
     });
     root.addEventListener("mouseenter", () => {
       if (!auto) return;
