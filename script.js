@@ -35,9 +35,12 @@
       `VexCord collects playback from your browser and desktop players, active sites and app windows, then sends it to Discord Rich Presence. Multiple activities at once, custom rules and themes.`,
     "САЙТЫ": "SITES",
     "ПРОГРАММЫ": "APPS",
+    "АКТИВНОСТЬ": "ACTIVITY",
     "КАСТОМНАЯ АКТИВНОСТЬ": "CUSTOM ACTIVITY",
     "ТЕМЫ": "THEMES",
     "НАСТРОЙКИ": "SETTINGS",
+    "СЕЙЧАС ВОСПРОИЗВОДИТСЯ": "NOW PLAYING",
+    "ПРЕВЬЮ В DISCORD": "DISCORD PREVIEW",
     "Пауза без исчезновения": "Pause without disappearing",
     "Статус остаётся в Discord, таймер замирает, состояние помечается как пауза.":
       "The status stays in Discord, the timer freezes and the state is marked as paused.",

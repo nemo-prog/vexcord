@@ -100,23 +100,50 @@
       </div>
 
       <div class="hero-visual">
-        <div class="window">
-          <div class="window-title"><span></span><span></span><span></span> VexCord</div>
+        <div class="window" role="img" aria-label="Превью окна VexCord: трек TEST COVER играет из Spotify Web и отправляется в Discord Rich Presence">
+          <div class="window-title">
+            <span class="win-lights" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="win-app">VexCord</span>
+            <span class="win-rpc"><i></i>RPC</span>
+          </div>
           <div class="window-body">
-            <div class="wordmark">VEXCORD</div>
-            <div class="side">
-              <span class="side-item active">САЙТЫ</span>
-              <span class="side-item">ПРОГРАММЫ</span>
-              <span class="side-item">КАСТОМНАЯ АКТИВНОСТЬ</span>
-              <span class="side-item">ТЕМЫ</span>
-              <span class="side-item">НАСТРОЙКИ</span>
-            </div>
-            <div class="now">
-              <div class="cover" aria-hidden="true"></div>
-              <div class="now-text">
-                <strong>TEST COVER</strong>
-                <span>VexCord</span>
-                <span class="source">Spotify Web · [open.spotify.com]</span>
+            <aside class="win-side">
+              <div class="wordmark"><i></i>VEXCORD</div>
+              <nav class="side" aria-hidden="true">
+                <span class="side-item active">САЙТЫ</span>
+                <span class="side-item">ПРОГРАММЫ</span>
+                <span class="side-item">АКТИВНОСТЬ</span>
+                <span class="side-item">ТЕМЫ</span>
+                <span class="side-item">НАСТРОЙКИ</span>
+              </nav>
+              <div class="win-side-foot"><i></i>LOCAL · 49152</div>
+            </aside>
+            <div class="win-main">
+              <div class="np-head">
+                <span class="np-kicker">СЕЙЧАС ВОСПРОИЗВОДИТСЯ</span>
+                <span class="np-source"><i></i>Spotify Web</span>
+              </div>
+              <div class="now">
+                <div class="cover" aria-hidden="true"><span class="cover-art"></span></div>
+                <div class="now-text">
+                  <strong>TEST COVER</strong>
+                  <span class="np-artist">VexCord</span>
+                  <span class="np-host">open.spotify.com</span>
+                </div>
+              </div>
+              <div class="np-progress" aria-hidden="true">
+                <span class="np-track"><i></i></span>
+                <div class="np-times"><span>1:42</span><span>3:58</span></div>
+              </div>
+              <div class="rpc-preview">
+                <div class="rpc-head">ПРЕВЬЮ В DISCORD</div>
+                <div class="rpc-card">
+                  <span class="rpc-avatar" aria-hidden="true">V</span>
+                  <div class="rpc-lines">
+                    <strong>TEST COVER</strong>
+                    <span>VexCord · Spotify Web</span>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
