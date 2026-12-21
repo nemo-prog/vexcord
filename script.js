@@ -506,7 +506,7 @@
   }
   renderExtensionHint();
 
-  const version = "1.3.162";
+  const version = "1.3.163";
   for (const id of ["version", "footer-version", "win-version"]) {
     const node = document.getElementById(id);
     if (node) node.textContent = id === "footer-version" ? version : `v${version}`;
