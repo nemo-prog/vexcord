@@ -48,8 +48,24 @@
     @keyframes qm-pulse { 50% { opacity: 0.25; } }
     @keyframes qm-fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
+    /* Seller badge */
+    .qm-seller-badge {
+      margin-top: 28px; display: flex; gap: 12px; align-items: flex-start;
+      padding: 14px 16px; border: 1px solid rgba(88, 101, 242, 0.35);
+      background: linear-gradient(180deg, rgba(88,101,242,0.10), rgba(88,101,242,0.03));
+      color: #d7dcf2; font-size: 13px; line-height: 1.7;
+      clip-path: var(--pixel-clip);
+    }
+    .qm-seller-icon {
+      flex: 0 0 auto; width: 22px; height: 22px; display: inline-grid; place-items: center;
+      background: rgba(35,165,90,0.16); border: 1px solid rgba(35,165,90,0.45);
+      color: #6fd89a; font: 12px/1 Consolas, "Courier New", monospace;
+    }
+    .qm-seller-link { color: #aebaff; text-decoration: underline; text-underline-offset: 3px; }
+    .qm-seller-link:hover { color: #d0d7ff; }
+
     /* Hero */
-    .qm-hero { padding: 64px 0 28px; animation: qm-fade 0.45s ease both; }
+    .qm-hero { padding: 44px 0 28px; animation: qm-fade 0.45s ease both; }
     .qm-kicker { color: var(--qm-accent); font-size: 11px; letter-spacing: 3px; margin: 0 0 14px; }
     .qm-hero h1 {
       font-size: clamp(30px, 4.8vw, 56px); line-height: 1.08; margin: 0 0 18px;
@@ -77,6 +93,13 @@
     }
     .qm-warn-icon { font-size: 18px; line-height: 1.2; flex: 0 0 auto; }
     .qm-warn strong { color: #ffe3a1; }
+    .qm-warn-vpn {
+      margin-top: 12px;
+      border-color: rgba(88, 101, 242, 0.55);
+      background: linear-gradient(180deg, rgba(88,101,242,0.16), rgba(88,101,242,0.05));
+      color: #dbe1ff;
+    }
+    .qm-warn-vpn strong { color: #ffffff; }
 
     /* Sections / steps */
     .qm-section { padding: 56px 0; border-top: 1px solid var(--line); }
@@ -267,12 +290,13 @@
     }
 
     /* Lightbox */
+    .qm-lightbox[hidden] { display: none !important; }
     .qm-lightbox {
       position: fixed; inset: 0; z-index: 500; display: none;
       align-items: center; justify-content: center; padding: 24px;
       background: rgba(4, 5, 8, 0.86); backdrop-filter: blur(4px);
     }
-    .qm-lightbox.open { display: flex; }
+    .qm-lightbox.open { display: flex !important; }
     .qm-lightbox-dialog {
       position: relative; width: min(1180px, 100%); max-height: calc(100vh - 48px);
       border: 1px solid var(--line-2); background: #0b0d12;
@@ -334,6 +358,11 @@
   </header>
 
   <main id="top">
+    <div class="qm-seller-badge" role="note">
+      <span class="qm-seller-icon" aria-hidden="true">✓</span>
+      <span>Товар приобретён у продавца <a class="qm-seller-link" href="https://funpay.com/users/14985675/" target="_blank" rel="noopener noreferrer">nemo00oo00</a> на торговой площадке FunPay. Доступ предоставлен исключительно для личного использования.</span>
+    </div>
+
     <section class="qm-hero">
       <p class="qm-kicker">DISCORD &bull; QUESTS &bull; AUTO-COMPLETE</p>
       <h1>QuestMaster — <span class="qm-hl">Автовыполнение квестов</span> Discord</h1>
@@ -347,6 +376,10 @@
         <div class="qm-warn-icon" aria-hidden="true">⚠️</div>
         <div><strong>Важно:</strong> способ предназначен для официального ПК-клиента Discord (Windows / Mac). В браузерной версии работают только задания на просмотр видео. На телефонах не работает.</div>
       </div>
+      <div class="qm-warn qm-warn-vpn" role="note">
+        <div class="qm-warn-icon" aria-hidden="true">🌍</div>
+        <div><strong>Обязательно для пользователей из РФ:</strong> задания Discord недоступны с российского IP! Перед запуском Discord и на всё время выполнения квестов обязательно включите VPN (любая зарубежная страна — Германия, Нидерланды, США и др.). Одного только обхода блокировок (Zapret) для отображения и засчитывания квестов недостаточно!</div>
+      </div>
     </section>
 
     <section class="qm-section" id="step-1">
@@ -355,6 +388,7 @@
       <div class="card qm-card">
         <span class="card-num" aria-hidden="true"></span>
         <ol class="qm-steps">
+          <li><strong>Включите VPN</strong> на вашем ПК (выберите зарубежный сервер) и только после этого откройте или перезапустите (<code>Ctrl + R</code>) приложение Discord.</li>
           <li>Откройте приложение <strong>Discord</strong> на компьютере.</li>
           <li>В левой панели (в самом низу списка ваших серверов) нажмите на иконку компаса <strong>«Путешествие» (Discover)</strong> → перейдите во вкладку <strong>«Задания» (Quests)</strong>.</li>
           <li>Нажмите кнопку <strong>«Принять задание»</strong> на всех квестах, которые хотите выполнить (можно принять сразу все доступные).</li>
@@ -437,7 +471,7 @@
             </ul>
           </li>
           <li>Поставьте галочки напротив нужных квестов в списке и нажмите кнопку <strong><code>START</code></strong>.</li>
-          <li><strong>Не закрывайте Discord</strong>, пока шкала прогресса не дойдет до <strong>100%</strong>: видео-квесты выполняются за <strong>2–4 минуты</strong>, игровые и стрим-квесты — за <strong>10–25 минут</strong>.</li>
+          <li><strong>Не закрывайте Discord и не отключайте VPN</strong>, пока шкала прогресса не дойдет до <strong>100%</strong>: видео-квесты выполняются за <strong>2–4 минуты</strong>, игровые и стрим-квесты — за <strong>10–25 минут</strong>.</li>
         </ul>
 
         <div class="qm-gallery" aria-label="Скриншоты интерфейса QuestMaster">
@@ -464,6 +498,11 @@
       <div class="qm-faq-grid">
         <article class="card qm-faq">
           <span class="card-num" aria-hidden="true"></span>
+          <h3>Вкладка «Задания» (Quests) пустая или прогресс не идет</h3>
+          <p>Discord скрывает квесты для IP из РФ. Включите зарубежный VPN (убедитесь, что он работает на весь трафик ПК / в режиме TUN), перезапустите клиент (<code>Ctrl + R</code>) и повторите запуск.</p>
+        </article>
+        <article class="card qm-faq">
+          <span class="card-num" aria-hidden="true"></span>
           <h3>Как свернуть меню, чтобы не мешало</h3>
           <p>Нажмите клавишу <code>&gt;</code> (или <code>Shift + &gt;</code>) в окне Discord — панель скроется. Повторное нажатие вернет её обратно.</p>
         </article>
@@ -480,7 +519,7 @@
         <article class="card qm-faq">
           <span class="card-num" aria-hidden="true"></span>
           <h3>Ошибка сети <span class="qm-err">Failed to fetch</span></h3>
-          <p>Ваш провайдер блокирует доступ к серверам GitHub. Включите средство обхода блокировок (например, Zapret) и повторите запуск.</p>
+          <p>Нет доступа к серверам загрузки скрипта — проверьте, что у вас включен VPN (или средство обхода блокировок) и повторите запуск.</p>
         </article>
         <article class="card qm-faq">
           <span class="card-num" aria-hidden="true"></span>
@@ -498,11 +537,11 @@
 
   <footer class="qm-footer">
     <span class="qm-footer-brand">QUESTMASTER GUIDE</span>
-    <span class="qm-footer-note">Поддержка и помощь по запуску — исключительно в чате заказа на FunPay.</span>
+    <span class="qm-footer-note">Поддержка и помощь по запуску — исключительно в чате заказа у продавца <a class="qm-seller-link" href="https://funpay.com/users/14985675/" target="_blank" rel="noopener noreferrer">nemo00oo00</a> на FunPay.</span>
     <p class="qm-footer-legal">Доступ предоставлен для личного использования. Копирование, распространение и перепродажа данной страницы или ссылки третьим лицам запрещены (при обнаружении слива доступ по ссылке будет аннулирован, а на аккаунт продавца направлена жалоба в арбитраж FunPay).</p>
   </footer>
 
-  <div class="qm-lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Просмотр скриншота">
+  <div class="qm-lightbox" id="lightbox" aria-hidden="true" hidden role="dialog" aria-label="Просмотр скриншота">
     <div class="qm-lightbox-dialog">
       <button class="qm-lightbox-close" type="button" id="lightboxClose" aria-label="Закрыть">×</button>
       <figure class="qm-lightbox-figure">
@@ -676,6 +715,7 @@
         lbImg.src = src;
         lbImg.alt = alt || caption || 'Скриншот';
         lbCap.textContent = caption || '';
+        lb.hidden = false;
         lb.classList.add('open');
         lb.setAttribute('aria-hidden', 'false');
         document.body.style.overflow = 'hidden';
@@ -685,6 +725,7 @@
       function closeLightbox() {
         lb.classList.remove('open');
         lb.setAttribute('aria-hidden', 'true');
+        lb.hidden = true;
         lbImg.src = '';
         document.body.style.overflow = '';
         if (lastFocus && typeof lastFocus.focus === 'function') {
