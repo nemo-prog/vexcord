@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" data-lang="ru">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="description" content="QuestMaster — пошаговая инструкция по запуску автозагрузчика квестов Discord.">
+  <meta name="description" id="metaDesc" content="QuestMaster — пошаговая инструкция по запуску автозагрузчика квестов Discord.">
   <title>QuestMaster — Инструкция по запуску</title>
   <link rel="stylesheet" href="./styles.css?v=1614">
   <style>
@@ -38,13 +38,42 @@
       font: 9px Consolas, "Courier New", monospace; letter-spacing: 1px; font-weight: 400;
     }
     .qm-status {
-      margin-left: auto; display: inline-flex; align-items: center; gap: 7px;
+      margin-left: 0; display: inline-flex; align-items: center; gap: 7px;
       padding: 5px 10px; border: 1px solid var(--qm-green-line);
       background: var(--qm-green-soft); color: var(--qm-green);
       font: 10px Consolas, "Courier New", monospace; letter-spacing: 1px; white-space: nowrap;
       clip-path: var(--pixel-corner);
     }
     .qm-status i { width: 6px; height: 6px; background: var(--qm-green); box-shadow: 0 0 8px rgba(35,165,90,0.7); animation: qm-pulse 1.8s steps(2) infinite; }
+    /* Language switch */
+    .qm-lang-switch {
+      margin-left: auto;
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 6px;
+      border: 1px solid rgba(88, 101, 242, 0.45);
+      background: rgba(88, 101, 242, 0.10);
+      clip-path: var(--pixel-corner);
+    }
+    .qm-lang-label {
+      font: 10px Consolas, "Courier New", monospace;
+      letter-spacing: 1px; text-transform: uppercase;
+      color: #aebaff; padding: 0 6px 0 4px; white-space: nowrap;
+    }
+    .qm-lang-btn {
+      min-width: 44px; padding: 7px 10px;
+      border: 1px solid rgba(88, 101, 242, 0.55);
+      background: rgba(88, 101, 242, 0.14);
+      color: #dbe1ff;
+      font: 11px Consolas, "Courier New", monospace; font-weight: 700;
+      letter-spacing: 1px; cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+      clip-path: var(--pixel-corner);
+    }
+    .qm-lang-btn:hover { background: rgba(88, 101, 242, 0.28); border-color: #8ea1ff; color: #fff; }
+    .qm-lang-btn.active {
+      background: #5865F2; border-color: #7f8cff; color: #fff;
+      box-shadow: 0 0 0 2px rgba(88,101,242,0.18), 0 0 18px rgba(88,101,242,0.28);
+    }
     @keyframes qm-pulse { 50% { opacity: 0.25; } }
     @keyframes qm-fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
@@ -340,6 +369,8 @@
     @media (max-width: 560px) {
       .qm-topbar { padding: 14px 4vw; }
       .qm-status { margin-left: 0; }
+      .qm-lang-switch { margin-left: 0; width: 100%; justify-content: space-between; }
+      .qm-lang-btn { flex: 1; }
       .qm-hero { padding: 34px 0 20px; }
       .qm-hero h1 { font-size: 30px; letter-spacing: -0.8px; }
       .qm-hero-actions { flex-direction: column; align-items: stretch; }
@@ -367,71 +398,76 @@
       <span class="qm-brand-name">QUESTMASTER</span>
       <span class="qm-brand-tag">DISCORD QUESTS</span>
     </div>
-    <span class="qm-status"><i aria-hidden="true"></i>ОНЛАЙН / АКТУАЛЬНО</span>
+    <div class="qm-lang-switch" role="group" aria-label="Language / Язык">
+      <span class="qm-lang-label" data-i18n="lang_label">Язык</span>
+      <button class="qm-lang-btn active" type="button" data-lang="ru">RU</button>
+      <button class="qm-lang-btn" type="button" data-lang="en">EN</button>
+    </div>
+    <span class="qm-status"><i aria-hidden="true"></i><span data-i18n="status_online">ОНЛАЙН / АКТУАЛЬНО</span></span>
   </header>
 
   <main id="top">
     <div class="qm-seller-badge" role="note">
       <span class="qm-seller-icon" aria-hidden="true">✓</span>
-      <span>Товар приобретён у продавца <a class="qm-seller-link" href="https://funpay.com/users/14985675/" target="_blank" rel="noopener noreferrer">nemo00oo00</a> на торговой площадке FunPay. Доступ предоставлен исключительно для личного использования.</span>
+      <span data-i18n-html="seller_badge">Товар приобретён у продавца <a class="qm-seller-link" href="https://funpay.com/users/14985675/" target="_blank" rel="noopener noreferrer">nemo00oo00</a> на торговой площадке FunPay. Доступ предоставлен исключительно для личного использования.</span>
     </div>
 
     <section class="qm-hero">
-      <p class="qm-kicker">DISCORD &bull; QUESTS &bull; AUTO-COMPLETE</p>
-      <h1>QuestMaster — <span class="qm-hl">Автовыполнение квестов</span> Discord</h1>
-      <p class="qm-lead">Пошаговое руководство по запуску скрипта с автообновлением для быстрого фарма Orbs, рамок аватара и игровых наград.</p>
+      <p class="qm-kicker" data-i18n-html="kicker">DISCORD &bull; QUESTS &bull; AUTO-COMPLETE</p>
+      <h1 data-i18n-html="hero_title">QuestMaster — <span class="qm-hl">Автовыполнение квестов</span> Discord</h1>
+      <p class="qm-lead" data-i18n="hero_lead">Пошаговое руководство по запуску скрипта с автообновлением для быстрого фарма Orbs, рамок аватара и игровых наград.</p>
       <div class="qm-hero-badges" aria-label="Ключевые особенности">
-        <span class="qm-pill"><span class="dot" aria-hidden="true"></span>Windows / Mac</span>
-        <span class="qm-pill"><span class="dot green" aria-hidden="true"></span>Автозагрузка свежей версии</span>
-        <span class="qm-pill"><span class="dot" aria-hidden="true"></span>Orbs, рамки и награды</span>
+        <span class="qm-pill"><span class="dot" aria-hidden="true"></span><span data-i18n="pill_winmac">Windows / Mac</span></span>
+        <span class="qm-pill"><span class="dot green" aria-hidden="true"></span><span data-i18n="pill_autoupd">Автозагрузка свежей версии</span></span>
+        <span class="qm-pill"><span class="dot" aria-hidden="true"></span><span data-i18n="pill_rewards">Orbs, рамки и награды</span></span>
       </div>
       <div class="qm-warn qm-warn-vpn" role="note">
         <div class="qm-warn-icon" aria-hidden="true">🌍</div>
-        <div><strong>Обязательно для пользователей из РФ:</strong> задания Discord недоступны с российского IP! Перед запуском Discord и на всё время выполнения квестов обязательно включите VPN (любая зарубежная страна — Германия, Нидерланды, США и др.). Одного только обхода блокировок (Zapret) недостаточно для доступа к GitHub и заданиям Discord.</div>
+        <div data-i18n-html="vpn_warn"><strong>Обязательно для пользователей из РФ:</strong> задания Discord недоступны с российского IP! Перед запуском Discord и на всё время выполнения квестов обязательно включите VPN (любая зарубежная страна — Германия, Нидерланды, США и др.). Одного только обхода блокировок (Zapret) недостаточно для доступа к GitHub и заданиям Discord.</div>
       </div>
       <div class="qm-hero-actions">
         <button class="qm-btn-download qm-btn-download-hero js-download-script" type="button" data-download-url="https://raw.githubusercontent.com/power0matin/discord-quest-auto-completer/main/quest_completer.js" data-download-name="quest_completer.js" data-label-base="Скачать скрипт">Скачать скрипт</button>
         <div class="qm-hero-actions-notes">
-          <span class="qm-hero-actions-note">Сначала скачайте скрипт, затем следуйте шагам ниже.</span>
-          <span class="qm-hero-actions-note qm-hero-actions-note-warn">Если файл не качается или не открывается — включите VPN.</span>
+          <span class="qm-hero-actions-note" data-i18n="hero_note1">Сначала скачайте скрипт, затем следуйте шагам ниже.</span>
+          <span class="qm-hero-actions-note qm-hero-actions-note-warn" data-i18n="hero_note2">Если файл не качается или не открывается — включите VPN.</span>
         </div>
       </div>
       <div class="qm-warn" role="note">
         <div class="qm-warn-icon" aria-hidden="true">⚠️</div>
-        <div><strong>Важно:</strong> способ предназначен для официального ПК-клиента Discord (Windows / Mac). В браузерной версии работают только задания на просмотр видео. На телефонах не работает.</div>
+        <div data-i18n-html="pc_warn"><strong>Важно:</strong> способ предназначен для официального ПК-клиента Discord (Windows / Mac). В браузерной версии работают только задания на просмотр видео. На телефонах не работает.</div>
       </div>
     </section>
 
     <section class="qm-section" id="step-1">
-      <h2><span class="qm-step-badge">ШАГ 1</span><span class="qm-h2-text">Принятие заданий в Discord</span></h2>
-      <p class="qm-section-lead">Сначала примите квесты внутри Discord — скрипт выполняет уже принятые задания.</p>
+      <h2><span class="qm-step-badge" data-i18n="step1_badge">ШАГ 1</span><span class="qm-h2-text" data-i18n="step1_title">Принятие заданий в Discord</span></h2>
+      <p class="qm-section-lead" data-i18n="step1_lead">Сначала примите квесты внутри Discord — скрипт выполняет уже принятые задания.</p>
       <div class="card qm-card">
         <span class="card-num" aria-hidden="true"></span>
         <ol class="qm-steps">
-          <li><strong>Включите VPN</strong> на вашем ПК (выберите зарубежный сервер) и только после этого откройте или перезапустите (<code>Ctrl + R</code>) приложение Discord.</li>
-          <li>Откройте приложение <strong>Discord</strong> на компьютере.</li>
-          <li>В левой панели (в самом низу списка ваших серверов) нажмите на иконку компаса <strong>«Путешествие» (Discover)</strong> → перейдите во вкладку <strong>«Задания» (Quests)</strong>.</li>
-          <li>Нажмите кнопку <strong>«Принять задание»</strong> на всех квестах, которые хотите выполнить (можно принять сразу все доступные).</li>
+          <li data-i18n-html="s1_li1"><strong>Включите VPN</strong> на вашем ПК (выберите зарубежный сервер) и только после этого откройте или перезапустите (<code>Ctrl + R</code>) приложение Discord.</li>
+          <li data-i18n-html="s1_li2">Откройте приложение <strong>Discord</strong> на компьютере.</li>
+          <li data-i18n-html="s1_li3">В левой панели (в самом низу списка ваших серверов) нажмите на иконку компаса <strong>«Путешествие» (Discover)</strong> → перейдите во вкладку <strong>«Задания» (Quests)</strong>.</li>
+          <li data-i18n-html="s1_li4">Нажмите кнопку <strong>«Принять задание»</strong> на всех квестах, которые хотите выполнить (можно принять сразу все доступные).</li>
         </ol>
       </div>
     </section>
 
     <section class="qm-section" id="step-2">
-      <h2><span class="qm-step-badge">ШАГ 2</span><span class="qm-h2-text">Открытие консоли разработчика (DevTools)</span></h2>
-      <p class="qm-section-lead">Консоль нужна, чтобы вставить команду запуска QuestMaster внутри клиента Discord.</p>
+      <h2><span class="qm-step-badge" data-i18n="step2_badge">ШАГ 2</span><span class="qm-h2-text" data-i18n="step2_title">Открытие консоли разработчика (DevTools)</span></h2>
+      <p class="qm-section-lead" data-i18n="step2_lead">Консоль нужна, чтобы вставить команду запуска QuestMaster внутри клиента Discord.</p>
       <div class="card qm-card">
         <span class="card-num" aria-hidden="true"></span>
         <ol class="qm-steps">
-          <li>Находясь в окне Discord, нажмите комбинацию клавиш <code>Ctrl + Shift + I</code> (на Mac: <code>Cmd + Option + I</code>).</li>
-          <li>В открывшейся панели разработчика сверху перейдите на вкладку <code>Console</code> (Консоль).</li>
+          <li data-i18n-html="s2_li1">Находясь в окне Discord, нажмите комбинацию клавиш <code>Ctrl + Shift + I</code> (на Mac: <code>Cmd + Option + I</code>).</li>
+          <li data-i18n-html="s2_li2">В открывшейся панели разработчика сверху перейдите на вкладку <code>Console</code> (Консоль).</li>
         </ol>
 
         <div class="qm-callout" role="note" aria-label="Подсказка, если консоль не открывается">
           <div class="qm-callout-title">
             <span aria-hidden="true">❗</span>
-            <span>Что делать, если консоль не открывается по <code>Ctrl + Shift + I</code>?</span>
+            <span data-i18n-html="s2_callout_title">Что делать, если консоль не открывается по <code>Ctrl + Shift + I</code>?</span>
           </div>
-          <p>В стандартном Discord панель разработчика по умолчанию заблокирована. Чтобы она заработала, установите поверх обычного клиента официальный мод <strong>BetterDiscord</strong> или <strong>Vencord</strong> — установка занимает 1 минуту. После установки перезапустите Discord, и консоль сразу откроется.</p>
+          <p data-i18n-html="s2_callout_text">В стандартном Discord панель разработчика по умолчанию заблокирована. Чтобы она заработала, установите поверх обычного клиента официальный мод <strong>BetterDiscord</strong> или <strong>Vencord</strong> — установка занимает 1 минуту. После установки перезапустите Discord, и консоль сразу откроется.</p>
           <div class="qm-link-row">
             <a class="qm-ext-link" href="https://betterdiscord.app/" target="_blank" rel="noopener noreferrer">BetterDiscord <span class="arr" aria-hidden="true">↗</span></a>
             <a class="qm-ext-link" href="https://vencord.dev/" target="_blank" rel="noopener noreferrer">Vencord <span class="arr" aria-hidden="true">↗</span></a>
@@ -440,24 +476,24 @@
       </div>
     </section>
     <section class="qm-section" id="step-3">
-      <h2><span class="qm-step-badge">ШАГ 3</span><span class="qm-h2-text">Разрешение вставки и запуск скрипта</span></h2>
-      <p class="qm-section-lead">Discord защищает консоль от случайной вставки. Сначала разрешите вставку, затем запустите автозагрузчик.</p>
+      <h2><span class="qm-step-badge" data-i18n="step3_badge">ШАГ 3</span><span class="qm-h2-text" data-i18n="step3_title">Разрешение вставки и запуск скрипта</span></h2>
+      <p class="qm-section-lead" data-i18n="step3_lead">Discord защищает консоль от случайной вставки. Сначала разрешите вставку, затем запустите автозагрузчик.</p>
       <div class="card qm-card">
         <span class="card-num" aria-hidden="true"></span>
 
         <div class="qm-substep">
-          <p class="qm-substep-title">3.1. Разрешите вставку</p>
-          <p>В самом низу вкладки <strong>Console</strong> найдите строку ввода (рядом со значком <code>&gt;</code>), введите туда фразу <code>allow pasting</code> и нажмите <strong><code>Enter</code></strong>.</p>
+          <p class="qm-substep-title" data-i18n="s3_1_title">3.1. Разрешите вставку</p>
+          <p data-i18n-html="s3_1_text">В самом низу вкладки <strong>Console</strong> найдите строку ввода (рядом со значком <code>&gt;</code>), введите туда фразу <code>allow pasting</code> и нажмите <strong><code>Enter</code></strong>.</p>
           <div class="qm-copy-row">
             <span class="qm-code-pill" id="allowPastingText">allow pasting</span>
-            <button class="qm-btn-copy" type="button" data-copy-target="allowPastingText" data-copy-label="Копировать" data-copied-label="Скопировано ✓">Копировать</button>
+            <button class="qm-btn-copy" type="button" data-copy-target="allowPastingText" data-copy-label="Копировать" data-copied-label="Скопировано ✓" data-i18n="btn_copy">Копировать</button>
           </div>
-          <p class="qm-note" style="margin-top:14px;"><strong>Пояснение:</strong> это встроенная защита самого Discord от случайной вставки кода — без этого шага вставить скрипт не получится.</p>
+          <p class="qm-note" style="margin-top:14px;" data-i18n-html="s3_1_note"><strong>Пояснение:</strong> это встроенная защита самого Discord от случайной вставки кода — без этого шага вставить скрипт не получится.</p>
         </div>
 
         <div class="qm-substep">
-          <p class="qm-substep-title">3.2. Вставьте команду автозагрузки</p>
-          <p>Скопируйте команду автозагрузки ниже, вставьте её в ту же строку консоли (<strong><code>Ctrl + V</code></strong>) и нажмите <strong><code>Enter</code></strong>.</p>
+          <p class="qm-substep-title" data-i18n="s3_2_title">3.2. Вставьте команду автозагрузки</p>
+          <p data-i18n-html="s3_2_text">Скопируйте команду автозагрузки ниже, вставьте её в ту же строку консоли (<strong><code>Ctrl + V</code></strong>) и нажмите <strong><code>Enter</code></strong>.</p>
 
           <div class="qm-code-block" aria-label="Команда запуска QuestMaster">
             <div class="qm-code-head">
@@ -466,90 +502,90 @@
             </div>
             <pre class="qm-code-pre" id="questCommand"><code><span class="fn">fetch</span>(<span class="str">"https://raw.githubusercontent.com/.../quest_completer.js"</span>).<span class="fn">then</span>(r =&gt; r.<span class="fn">text</span>()).<span class="fn">then</span>(eval);</code></pre>
             <div class="qm-code-actions">
-              <button class="qm-btn-copy-main" type="button" data-copy="fetch(&quot;https://raw.githubusercontent.com/power0matin/discord-quest-auto-completer/main/quest_completer.js&quot;).then(r =&gt; r.text()).then(eval);" data-copy-label="Скопировать команду запуска" data-copied-label="Скопировано ✓">Скопировать команду запуска</button>
+              <button class="qm-btn-copy-main" type="button" data-copy="fetch(&quot;https://raw.githubusercontent.com/power0matin/discord-quest-auto-completer/main/quest_completer.js&quot;).then(r =&gt; r.text()).then(eval);" data-copy-label="Скопировать команду запуска" data-copied-label="Скопировано ✓" data-i18n="btn_copy_cmd">Скопировать команду запуска</button>
               <button class="qm-btn-download js-download-script" type="button" data-download-url="https://raw.githubusercontent.com/power0matin/discord-quest-auto-completer/main/quest_completer.js" data-download-name="quest_completer.js" data-label-base="Скачать скрипт">Скачать скрипт</button>
             </div>
           </div>
 
-          <p class="qm-note"><strong>Примечание:</strong> можно запустить скрипт командой выше (автозагрузчик сам подтянет свежую версию) или скачать файл кнопкой и вставить его содержимое в консоль вручную.</p>
+          <p class="qm-note" data-i18n-html="s3_2_note"><strong>Примечание:</strong> можно запустить скрипт командой выше (автозагрузчик сам подтянет свежую версию) или скачать файл кнопкой и вставить его содержимое в консоль вручную.</p>
         </div>
       </div>
     </section>
 
     <section class="qm-section" id="step-4">
-      <h2><span class="qm-step-badge">ШАГ 4</span><span class="qm-h2-text">Настройка и фарм в панели QuestMaster</span></h2>
-      <p class="qm-section-lead">После запуска появится панель управления — выберите квесты, включите автофункции и дождитесь прогресса 100%.</p>
+      <h2><span class="qm-step-badge" data-i18n="step4_badge">ШАГ 4</span><span class="qm-h2-text" data-i18n="step4_title">Настройка и фарм в панели QuestMaster</span></h2>
+      <p class="qm-section-lead" data-i18n="step4_lead">После запуска появится панель управления — выберите квесты, включите автофункции и дождитесь прогресса 100%.</p>
       <div class="card qm-card">
         <span class="card-num" aria-hidden="true"></span>
         <ul class="qm-steps" style="list-style: disc;">
-          <li>Через 1–2 секунды поверх окна Discord появится перетаскиваемая панель управления <strong>QuestMaster</strong>.</li>
-          <li>Нажмите на иконку <strong>шестеренки</strong> (Настройки) в правом верхнем углу панели, чтобы включить нужные опции:
+          <li data-i18n-html="s4_li1">Через 1–2 секунды поверх окна Discord появится перетаскиваемая панель управления <strong>QuestMaster</strong>.</li>
+          <li data-i18n-html="s4_li2">Нажмите на иконку <strong>шестеренки</strong> (Настройки) в правом верхнем углу панели, чтобы включить нужные опции:
             <ul class="qm-steps" style="list-style: circle; margin-top: 8px;">
               <li><code>Auto-enroll</code> — автоматически принимает новые доступные квесты.</li>
               <li><code>Auto-claim</code> — автоматически забирает награду (Orbs, украшения) сразу после завершения квеста.</li>
               <li><code>Random delay</code> — добавляет случайные паузы между заданиями.</li>
             </ul>
           </li>
-          <li>Поставьте галочки напротив нужных квестов в списке и нажмите кнопку <strong><code>START</code></strong>.</li>
-          <li><strong>Не закрывайте Discord и не отключайте VPN</strong>, пока шкала прогресса не дойдет до <strong>100%</strong>: видео-квесты выполняются за <strong>2–4 минуты</strong>, игровые и стрим-квесты — за <strong>10–25 минут</strong>.</li>
+          <li data-i18n-html="s4_li3">Поставьте галочки напротив нужных квестов в списке и нажмите кнопку <strong><code>START</code></strong>.</li>
+          <li data-i18n-html="s4_li4"><strong>Не закрывайте Discord и не отключайте VPN</strong>, пока шкала прогресса не дойдет до <strong>100%</strong>: видео-квесты выполняются за <strong>2–4 минуты</strong>, игровые и стрим-квесты — за <strong>10–25 минут</strong>.</li>
         </ul>
 
         <div class="qm-gallery" aria-label="Скриншоты интерфейса QuestMaster">
           <figure class="qm-shot">
-            <button class="qm-shot-btn" type="button" data-lightbox-src="https://raw.githubusercontent.com/power0matin/discord-quest-auto-completer/main/assets/questmaster-dashboard.png" data-lightbox-caption="Главное окно управления QuestMaster" aria-label="Увеличить скриншот: Главное окно управления QuestMaster">
-              <img src="https://raw.githubusercontent.com/power0matin/discord-quest-auto-completer/main/assets/questmaster-dashboard.png" alt="Главное окно управления QuestMaster" loading="lazy">
-              <span class="qm-shot-zoom" aria-hidden="true">УВЕЛИЧИТЬ +</span>
+            <button class="qm-shot-btn" type="button" data-lightbox-src="https://raw.githubusercontent.com/power0matin/discord-quest-auto-completer/main/assets/questmaster-dashboard.png" data-lightbox-caption="Главное окно управления QuestMaster" data-i18n-attr="data-lightbox-caption:fig1cap,aria-label:fig1aria,alt:fig1cap" aria-label="Увеличить скриншот: Главное окно управления QuestMaster">
+              <img src="https://raw.githubusercontent.com/power0matin/discord-quest-auto-completer/main/assets/questmaster-dashboard.png" alt="Главное окно управления QuestMaster" data-i18n-alt="fig1cap" loading="lazy">
+              <span class="qm-shot-zoom" aria-hidden="true" data-i18n="zoom">УВЕЛИЧИТЬ +</span>
             </button>
-            <figcaption><span>01</span>Главное окно управления QuestMaster</figcaption>
+            <figcaption data-i18n-html="fig1"><span>01</span>Главное окно управления QuestMaster</figcaption>
           </figure>
           <figure class="qm-shot">
-            <button class="qm-shot-btn" type="button" data-lightbox-src="https://raw.githubusercontent.com/power0matin/discord-quest-auto-completer/main/assets/questmaster-settings.png" data-lightbox-caption="Панель настроек и автосбора наград" aria-label="Увеличить скриншот: Панель настроек и автосбора наград">
-              <img src="https://raw.githubusercontent.com/power0matin/discord-quest-auto-completer/main/assets/questmaster-settings.png" alt="Панель настроек и автосбора наград" loading="lazy">
-              <span class="qm-shot-zoom" aria-hidden="true">УВЕЛИЧИТЬ +</span>
+            <button class="qm-shot-btn" type="button" data-lightbox-src="https://raw.githubusercontent.com/power0matin/discord-quest-auto-completer/main/assets/questmaster-settings.png" data-lightbox-caption="Панель настроек и автосбора наград" data-i18n-attr="data-lightbox-caption:fig2cap,aria-label:fig2aria,alt:fig2cap" aria-label="Увеличить скриншот: Панель настроек и автосбора наград">
+              <img src="https://raw.githubusercontent.com/power0matin/discord-quest-auto-completer/main/assets/questmaster-settings.png" alt="Панель настроек и автосбора наград" data-i18n-alt="fig2cap" loading="lazy">
+              <span class="qm-shot-zoom" aria-hidden="true" data-i18n="zoom">УВЕЛИЧИТЬ +</span>
             </button>
-            <figcaption><span>02</span>Панель настроек и автосбора наград</figcaption>
+            <figcaption data-i18n-html="fig2"><span>02</span>Панель настроек и автосбора наград</figcaption>
           </figure>
         </div>
       </div>
     </section>
     <section class="qm-section" id="faq">
-      <h2><span class="qm-step-badge">FAQ</span><span class="qm-h2-text">Полезные кнопки и решение проблем</span></h2>
-      <p class="qm-section-lead">Короткие ответы на частые вопросы и ошибки при запуске.</p>
+      <h2><span class="qm-step-badge">FAQ</span><span class="qm-h2-text" data-i18n="faq_title">Полезные кнопки и решение проблем</span></h2>
+      <p class="qm-section-lead" data-i18n="faq_lead">Короткие ответы на частые вопросы и ошибки при запуске.</p>
       <div class="qm-faq-grid">
         <article class="card qm-faq">
           <span class="card-num" aria-hidden="true"></span>
-          <h3>Вкладка «Задания» (Quests) пустая или прогресс не идет</h3>
-          <p>Discord скрывает квесты для IP из РФ. Включите зарубежный VPN (убедитесь, что он работает на весь трафик ПК / в режиме TUN), перезапустите клиент (<code>Ctrl + R</code>) и повторите запуск.</p>
+          <h3 data-i18n="faq1_h">Вкладка «Задания» (Quests) пустая или прогресс не идет</h3>
+          <p data-i18n-html="faq1_p">Discord скрывает квесты для IP из РФ. Включите зарубежный VPN (убедитесь, что он работает на весь трафик ПК / в режиме TUN), перезапустите клиент (<code>Ctrl + R</code>) и повторите запуск.</p>
         </article>
         <article class="card qm-faq">
           <span class="card-num" aria-hidden="true"></span>
-          <h3>Как свернуть меню, чтобы не мешало</h3>
-          <p>Нажмите клавишу <code>&gt;</code> (или <code>Shift + &gt;</code>) в окне Discord — панель скроется. Повторное нажатие вернет её обратно.</p>
+          <h3 data-i18n="faq2_h">Как свернуть меню, чтобы не мешало</h3>
+          <p data-i18n-html="faq2_p">Нажмите клавишу <code>&gt;</code> (или <code>Shift + &gt;</code>) в окне Discord — панель скроется. Повторное нажатие вернет её обратно.</p>
         </article>
         <article class="card qm-faq">
           <span class="card-num" aria-hidden="true"></span>
-          <h3>Как остановить скрипт</h3>
-          <p>Нажмите красную кнопку <code>STOP</code> внутри панели QuestMaster.</p>
+          <h3 data-i18n="faq3_h">Как остановить скрипт</h3>
+          <p data-i18n-html="faq3_p">Нажмите красную кнопку <code>STOP</code> внутри панели QuestMaster.</p>
         </article>
         <article class="card qm-faq">
           <span class="card-num" aria-hidden="true"></span>
-          <h3>Ошибка <span class="qm-err">No auth token</span> в консоли</h3>
-          <p>Просто перезагрузите интерфейс Discord комбинацией <code>Ctrl + R</code>, подождите 5 секунд и вставьте команду запуска заново.</p>
+          <h3 data-i18n-html="faq4_h">Ошибка <span class="qm-err">No auth token</span> в консоли</h3>
+          <p data-i18n-html="faq4_p">Просто перезагрузите интерфейс Discord комбинацией <code>Ctrl + R</code>, подождите 5 секунд и вставьте команду запуска заново.</p>
         </article>
         <article class="card qm-faq">
           <span class="card-num" aria-hidden="true"></span>
-          <h3>Ошибка сети <span class="qm-err">Failed to fetch</span></h3>
-          <p>Нет доступа к серверам загрузки скрипта — проверьте, что у вас включен VPN (или средство обхода блокировок) и повторите запуск.</p>
+          <h3 data-i18n-html="faq5_h">Ошибка сети <span class="qm-err">Failed to fetch</span></h3>
+          <p data-i18n-html="faq5_p">Нет доступа к серверам загрузки скрипта — проверьте, что у вас включен VPN (или средство обхода блокировок) и повторите запуск.</p>
         </article>
         <article class="card qm-faq">
           <span class="card-num" aria-hidden="true"></span>
-          <h3>Квест завис на 0%</h3>
-          <p>Убедитесь, что вы используете именно <strong>десктопное приложение Discord</strong> (не браузер), так как игровые и стрим-квесты в браузере не засчитываются.</p>
+          <h3 data-i18n="faq6_h">Квест завис на 0%</h3>
+          <p data-i18n-html="faq6_p">Убедитесь, что вы используете именно <strong>десктопное приложение Discord</strong> (не браузер), так как игровые и стрим-квесты в браузере не засчитываются.</p>
         </article>
         <article class="card qm-faq">
           <span class="card-num" aria-hidden="true"></span>
-          <h3>Квесты с пометкой <code>ACTION REQUIRED</code> (достижения)</h3>
-          <p>Для их автоматического прохождения требуется установленный <a href="https://vencord.dev/" target="_blank" rel="noopener noreferrer">Vencord</a> с плагином <em>OrionQuests</em>, либо такие задания нужно выполнить вручную.</p>
+          <h3 data-i18n-html="faq7_h">Квесты с пометкой <code>ACTION REQUIRED</code> (достижения)</h3>
+          <p data-i18n-html="faq7_p">Для их автоматического прохождения требуется установленный <a href="https://vencord.dev/" target="_blank" rel="noopener noreferrer">Vencord</a> с плагином <em>OrionQuests</em>, либо такие задания нужно выполнить вручную.</p>
         </article>
       </div>
     </section>
@@ -557,8 +593,8 @@
 
   <footer class="qm-footer">
     <span class="qm-footer-brand">QUESTMASTER GUIDE</span>
-    <span class="qm-footer-note">Поддержка и помощь по запуску — исключительно в чате заказа у продавца <a class="qm-seller-link" href="https://funpay.com/users/14985675/" target="_blank" rel="noopener noreferrer">nemo00oo00</a> на FunPay.</span>
-    <p class="qm-footer-legal">Доступ предоставлен для личного использования. Копирование, распространение и перепродажа данной страницы или ссылки третьим лицам запрещены (при обнаружении слива доступ по ссылке будет аннулирован, а на аккаунт покупателя будет направлена жалоба в арбитраж FunPay за нарушение условий сделки).</p>
+    <span class="qm-footer-note" data-i18n-html="footer_support">Поддержка и помощь по запуску — исключительно в чате заказа у продавца <a class="qm-seller-link" href="https://funpay.com/users/14985675/" target="_blank" rel="noopener noreferrer">nemo00oo00</a> на FunPay.</span>
+    <p class="qm-footer-legal" data-i18n="footer_legal">Доступ предоставлен для личного использования. Копирование, распространение и перепродажа данной страницы или ссылки третьим лицам запрещены (при обнаружении слива доступ по ссылке будет аннулирован, а на аккаунт покупателя будет направлена жалоба в арбитраж FunPay за нарушение условий сделки).</p>
   </footer>
 
   <div class="qm-lightbox" id="lightbox" aria-hidden="true" hidden role="dialog" aria-label="Просмотр скриншота">
@@ -653,6 +689,81 @@
         });
       });
 
+
+      // i18n
+      var I18N = {"lang_label":{"ru":"Язык","en":"Language"},"status_online":{"ru":"ОНЛАЙН / АКТУАЛЬНО","en":"ONLINE / UP TO DATE"},"seller_badge":{"ru":"Товар приобретён у продавца <a class=\"qm-seller-link\" href=\"https://funpay.com/users/14985675/\" target=\"_blank\" rel=\"noopener noreferrer\">nemo00oo00</a> на торговой площадке FunPay. Доступ предоставлен исключительно для личного использования.","en":"This product was purchased from seller <a class=\"qm-seller-link\" href=\"https://funpay.com/users/14985675/\" target=\"_blank\" rel=\"noopener noreferrer\">nemo00oo00</a> on FunPay. Access is provided for personal use only."},"kicker":{"ru":"DISCORD &bull; QUESTS &bull; AUTO-COMPLETE","en":"DISCORD &bull; QUESTS &bull; AUTO-COMPLETE"},"hero_title":{"ru":"QuestMaster — <span class=\"qm-hl\">Автовыполнение квестов</span> Discord","en":"QuestMaster — <span class=\"qm-hl\">Discord Quest</span> Auto-Completer"},"hero_lead":{"ru":"Пошаговое руководство по запуску скрипта с автообновлением для быстрого фарма Orbs, рамок аватара и игровых наград.","en":"Step-by-step guide for launching the auto-updating script to quickly farm Orbs, avatar frames, and in-game rewards."},"pill_winmac":{"ru":"Windows / Mac","en":"Windows / Mac"},"pill_autoupd":{"ru":"Автозагрузка свежей версии","en":"Auto-loads latest version"},"pill_rewards":{"ru":"Orbs, рамки и награды","en":"Orbs, frames & rewards"},"vpn_warn":{"ru":"<strong>Обязательно для пользователей из РФ:</strong> задания Discord недоступны с российского IP! Перед запуском Discord и на всё время выполнения квестов обязательно включите VPN (любая зарубежная страна — Германия, Нидерланды, США и др.). Одного только обхода блокировок (Zapret) недостаточно для доступа к GitHub и заданиям Discord.","en":"<strong>Required for users in Russia:</strong> Discord quests are unavailable from a Russian IP address. Before launching Discord and for the entire time quests are running, you must enable a VPN (any foreign country — Germany, Netherlands, USA, etc.). Bypass tools like Zapret alone are not enough for access to GitHub and Discord quests."},"hero_note1":{"ru":"Сначала скачайте скрипт, затем следуйте шагам ниже.","en":"Download the script first, then follow the steps below."},"hero_note2":{"ru":"Если файл не качается или не открывается — включите VPN.","en":"If the file does not download or open — turn on a VPN."},"pc_warn":{"ru":"<strong>Важно:</strong> способ предназначен для официального ПК-клиента Discord (Windows / Mac). В браузерной версии работают только задания на просмотр видео. На телефонах не работает.","en":"<strong>Important:</strong> this method is intended for the official Discord desktop client (Windows / Mac). In the browser version, only video-watching quests work. It does not work on phones."},"step1_badge":{"ru":"ШАГ 1","en":"STEP 1"},"step1_title":{"ru":"Принятие заданий в Discord","en":"Accept quests in Discord"},"step1_lead":{"ru":"Сначала примите квесты внутри Discord — скрипт выполняет уже принятые задания.","en":"First, accept the quests inside Discord — the script completes quests that have already been accepted."},"s1_li1":{"ru":"<strong>Включите VPN</strong> на вашем ПК (выберите зарубежный сервер) и только после этого откройте или перезапустите (<code>Ctrl + R</code>) приложение Discord.","en":"<strong>Turn on a VPN</strong> on your PC (choose a foreign server) and only then open or restart (<code>Ctrl + R</code>) the Discord app."},"s1_li2":{"ru":"Откройте приложение <strong>Discord</strong> на компьютере.","en":"Open the <strong>Discord</strong> app on your computer."},"s1_li3":{"ru":"В левой панели (в самом низу списка ваших серверов) нажмите на иконку компаса <strong>«Путешествие» (Discover)</strong> → перейдите во вкладку <strong>«Задания» (Quests)</strong>.","en":"In the left panel (at the very bottom of your server list), click the compass icon <strong>Discover</strong> → go to the <strong>Quests</strong> tab."},"s1_li4":{"ru":"Нажмите кнопку <strong>«Принять задание»</strong> на всех квестах, которые хотите выполнить (можно принять сразу все доступные).","en":"Click <strong>Accept Quest</strong> on all quests you want to complete (you can accept all available quests at once)."},"step2_badge":{"ru":"ШАГ 2","en":"STEP 2"},"step2_title":{"ru":"Открытие консоли разработчика (DevTools)","en":"Open Developer Console (DevTools)"},"step2_lead":{"ru":"Консоль нужна, чтобы вставить команду запуска QuestMaster внутри клиента Discord.","en":"The console is needed to paste the QuestMaster launch command inside the Discord client."},"s2_li1":{"ru":"Находясь в окне Discord, нажмите комбинацию клавиш <code>Ctrl + Shift + I</code> (на Mac: <code>Cmd + Option + I</code>).","en":"While in the Discord window, press <code>Ctrl + Shift + I</code> (on Mac: <code>Cmd + Option + I</code>)."},"s2_li2":{"ru":"В открывшейся панели разработчика сверху перейдите на вкладку <code>Console</code> (Консоль).","en":"In the developer panel that opens, switch to the <code>Console</code> tab at the top."},"s2_callout_title":{"ru":"Что делать, если консоль не открывается по <code>Ctrl + Shift + I</code>?","en":"What to do if the console does not open with <code>Ctrl + Shift + I</code>?"},"s2_callout_text":{"ru":"В стандартном Discord панель разработчика по умолчанию заблокирована. Чтобы она заработала, установите поверх обычного клиента официальный мод <strong>BetterDiscord</strong> или <strong>Vencord</strong> — установка занимает 1 минуту. После установки перезапустите Discord, и консоль сразу откроется.","en":"In the standard Discord client, the developer panel is disabled by default. To enable it, install the official <strong>BetterDiscord</strong> or <strong>Vencord</strong> mod on top of the regular client — installation takes about 1 minute. After installation, restart Discord and the console will open."},"step3_badge":{"ru":"ШАГ 3","en":"STEP 3"},"step3_title":{"ru":"Разрешение вставки и запуск скрипта","en":"Allow pasting and run the script"},"step3_lead":{"ru":"Discord защищает консоль от случайной вставки. Сначала разрешите вставку, затем запустите автозагрузчик.","en":"Discord protects the console from accidental pasting. First allow pasting, then run the auto-loader."},"s3_1_title":{"ru":"3.1. Разрешите вставку","en":"3.1. Allow pasting"},"s3_1_text":{"ru":"В самом низу вкладки <strong>Console</strong> найдите строку ввода (рядом со значком <code>&gt;</code>), введите туда фразу <code>allow pasting</code> и нажмите <strong><code>Enter</code></strong>.","en":"At the very bottom of the <strong>Console</strong> tab, find the input line (next to the <code>&gt;</code> symbol), type <code>allow pasting</code>, and press <strong><code>Enter</code></strong>."},"btn_copy":{"ru":"Копировать","en":"Copy"},"s3_1_note":{"ru":"<strong>Пояснение:</strong> это встроенная защита самого Discord от случайной вставки кода — без этого шага вставить скрипт не получится.","en":"<strong>Note:</strong> this is Discord's built-in protection against accidental code pasting — without this step you won't be able to paste the script."},"s3_2_title":{"ru":"3.2. Вставьте команду автозагрузки","en":"3.2. Paste the auto-loader command"},"s3_2_text":{"ru":"Скопируйте команду автозагрузки ниже, вставьте её в ту же строку консоли (<strong><code>Ctrl + V</code></strong>) и нажмите <strong><code>Enter</code></strong>.","en":"Copy the auto-loader command below, paste it into the same console line (<strong><code>Ctrl + V</code></strong>), and press <strong><code>Enter</code></strong>."},"btn_copy_cmd":{"ru":"Скопировать команду запуска","en":"Copy launch command"},"s3_2_note":{"ru":"<strong>Примечание:</strong> можно запустить скрипт командой выше (автозагрузчик сам подтянет свежую версию) или скачать файл кнопкой и вставить его содержимое в консоль вручную.","en":"<strong>Note:</strong> you can run the script with the command above (the auto-loader will fetch the latest version) or download the file with the button and paste its contents into the console manually."},"step4_badge":{"ru":"ШАГ 4","en":"STEP 4"},"step4_title":{"ru":"Настройка и фарм в панели QuestMaster","en":"Configure and farm in the QuestMaster panel"},"step4_lead":{"ru":"После запуска появится панель управления — выберите квесты, включите автофункции и дождитесь прогресса 100%.","en":"After launch, a control panel will appear — select quests, enable auto features, and wait for 100% progress."},"s4_li1":{"ru":"Через 1–2 секунды поверх окна Discord появится перетаскиваемая панель управления <strong>QuestMaster</strong>.","en":"In 1–2 seconds, a draggable <strong>QuestMaster</strong> control panel will appear over the Discord window."},"s4_li2":{"ru":"Нажмите на иконку <strong>шестеренки</strong> (Настройки) в правом верхнем углу панели, чтобы включить нужные опции:\n            <ul class=\"qm-steps\" style=\"list-style: circle; margin-top: 8px;\">\n              <li><code>Auto-enroll</code> — автоматически принимает новые доступные квесты.</li>\n              <li><code>Auto-claim</code> — автоматически забирает награду (Orbs, украшения) сразу после завершения квеста.</li>\n              <li><code>Random delay</code> — добавляет случайные паузы между заданиями.</li>\n            </ul>","en":"Click the <strong>gear</strong> icon (Settings) in the top-right corner of the panel to enable the options you need:\n            <ul class=\"qm-steps\" style=\"list-style: circle; margin-top: 8px;\">\n              <li><code>Auto-enroll</code> — automatically accepts newly available quests.</li>\n              <li><code>Auto-claim</code> — automatically claims rewards (Orbs, decorations) as soon as a quest is completed.</li>\n              <li><code>Random delay</code> — adds random pauses between tasks.</li>\n            </ul>"},"s4_li3":{"ru":"Поставьте галочки напротив нужных квестов в списке и нажмите кнопку <strong><code>START</code></strong>.","en":"Check the quests you want in the list and click <strong><code>START</code></strong>."},"s4_li4":{"ru":"<strong>Не закрывайте Discord и не отключайте VPN</strong>, пока шкала прогресса не дойдет до <strong>100%</strong>: видео-квесты выполняются за <strong>2–4 минуты</strong>, игровые и стрим-квесты — за <strong>10–25 минут</strong>.","en":"<strong>Do not close Discord and do not turn off the VPN</strong> until the progress bar reaches <strong>100%</strong>: video quests take <strong>2–4 minutes</strong>, game and stream quests take <strong>10–25 minutes</strong>."},"fig1":{"ru":"<span>01</span>Главное окно управления QuestMaster","en":"<span>01</span>QuestMaster main control window"},"fig2":{"ru":"<span>02</span>Панель настроек и автосбора наград","en":"<span>02</span>Settings and auto-claim panel"},"fig1cap":{"ru":"Главное окно управления QuestMaster","en":"QuestMaster main control window"},"fig2cap":{"ru":"Панель настроек и автосбора наград","en":"Settings and auto-claim panel"},"fig1aria":{"ru":"Увеличить скриншот: Главное окно управления QuestMaster","en":"Enlarge screenshot: QuestMaster main control window"},"fig2aria":{"ru":"Увеличить скриншот: Панель настроек и автосбора наград","en":"Enlarge screenshot: Settings and auto-claim panel"},"zoom":{"ru":"УВЕЛИЧИТЬ +","en":"ZOOM IN +"},"faq_title":{"ru":"Полезные кнопки и решение проблем","en":"Useful buttons and troubleshooting"},"faq_lead":{"ru":"Короткие ответы на частые вопросы и ошибки при запуске.","en":"Quick answers to common questions and launch errors."},"faq1_h":{"ru":"Вкладка «Задания» (Quests) пустая или прогресс не идет","en":"The Quests tab is empty or progress is not moving"},"faq1_p":{"ru":"Discord скрывает квесты для IP из РФ. Включите зарубежный VPN (убедитесь, что он работает на весь трафик ПК / в режиме TUN), перезапустите клиент (<code>Ctrl + R</code>) и повторите запуск.","en":"Discord hides quests for Russian IP addresses. Turn on a foreign VPN (make sure it covers all PC traffic / TUN mode), restart the client (<code>Ctrl + R</code>), and try again."},"faq2_h":{"ru":"Как свернуть меню, чтобы не мешало","en":"How to hide the menu so it does not get in the way"},"faq2_p":{"ru":"Нажмите клавишу <code>&gt;</code> (или <code>Shift + &gt;</code>) в окне Discord — панель скроется. Повторное нажатие вернет её обратно.","en":"Press <code>&gt;</code> (or <code>Shift + &gt;</code>) in the Discord window — the panel will hide. Press again to bring it back."},"faq3_h":{"ru":"Как остановить скрипт","en":"How to stop the script"},"faq3_p":{"ru":"Нажмите красную кнопку <code>STOP</code> внутри панели QuestMaster.","en":"Click the red <code>STOP</code> button inside the QuestMaster panel."},"faq4_h":{"ru":"Ошибка <span class=\"qm-err\">No auth token</span> в консоли","en":"<span class=\"qm-err\">No auth token</span> error in console"},"faq4_p":{"ru":"Просто перезагрузите интерфейс Discord комбинацией <code>Ctrl + R</code>, подождите 5 секунд и вставьте команду запуска заново.","en":"Simply reload the Discord interface with <code>Ctrl + R</code>, wait 5 seconds, and paste the launch command again."},"faq5_h":{"ru":"Ошибка сети <span class=\"qm-err\">Failed to fetch</span>","en":"Network error <span class=\"qm-err\">Failed to fetch</span>"},"faq5_p":{"ru":"Нет доступа к серверам загрузки скрипта — проверьте, что у вас включен VPN (или средство обхода блокировок) и повторите запуск.","en":"No access to the script download servers — make sure your VPN (or bypass tool) is enabled and try again."},"faq6_h":{"ru":"Квест завис на 0%","en":"Quest is stuck at 0%"},"faq6_p":{"ru":"Убедитесь, что вы используете именно <strong>десктопное приложение Discord</strong> (не браузер), так как игровые и стрим-квесты в браузере не засчитываются.","en":"Make sure you are using the <strong>Discord desktop app</strong> (not a browser), because game and stream quests do not count in the browser."},"faq7_h":{"ru":"Квесты с пометкой <code>ACTION REQUIRED</code> (достижения)","en":"Quests marked <code>ACTION REQUIRED</code> (achievements)"},"faq7_p":{"ru":"Для их автоматического прохождения требуется установленный <a href=\"https://vencord.dev/\" target=\"_blank\" rel=\"noopener noreferrer\">Vencord</a> с плагином <em>OrionQuests</em>, либо такие задания нужно выполнить вручную.","en":"To complete them automatically, you need <a href=\"https://vencord.dev/\" target=\"_blank\" rel=\"noopener noreferrer\">Vencord</a> installed with the <em>OrionQuests</em> plugin, or you need to complete such quests manually."},"footer_support":{"ru":"Поддержка и помощь по запуску — исключительно в чате заказа у продавца <a class=\"qm-seller-link\" href=\"https://funpay.com/users/14985675/\" target=\"_blank\" rel=\"noopener noreferrer\">nemo00oo00</a> на FunPay.","en":"Support and launch help — only in the order chat with seller <a class=\"qm-seller-link\" href=\"https://funpay.com/users/14985675/\" target=\"_blank\" rel=\"noopener noreferrer\">nemo00oo00</a> on FunPay."},"footer_legal":{"ru":"Доступ предоставлен для личного использования. Копирование, распространение и перепродажа данной страницы или ссылки третьим лицам запрещены (при обнаружении слива доступ по ссылке будет аннулирован, а на аккаунт покупателя будет направлена жалоба в арбитраж FunPay за нарушение условий сделки).","en":"Access is provided for personal use only. Copying, sharing, or reselling this page or link to third parties is prohibited (if a leak is detected, access to the link will be revoked and a complaint will be filed against the buyer's account in FunPay arbitration for violation of the deal terms)."},"meta_desc":{"ru":"QuestMaster — пошаговая инструкция по запуску автозагрузчика квестов Discord.","en":"QuestMaster — step-by-step guide for launching the Discord quest auto-completer."},"page_title":{"ru":"QuestMaster — Инструкция по запуску","en":"QuestMaster — Launch Guide"},"btn_copy_label":{"ru":"Копировать","en":"Copy"},"btn_copied":{"ru":"Скопировано ✓","en":"Copied ✓"},"btn_copy_cmd_label":{"ru":"Скопировать команду запуска","en":"Copy launch command"},"btn_download":{"ru":"Скачать скрипт","en":"Download script"}};
+      var currentLang = localStorage.getItem('qm_lang') || 'ru';
+      var langButtons = Array.prototype.slice.call(document.querySelectorAll('[data-lang]'));
+
+      function t(key) {
+        var entry = I18N[key];
+        if (!entry) return null;
+        return entry[currentLang] != null ? entry[currentLang] : entry.ru;
+      }
+
+      function applyLang(lang) {
+        currentLang = (lang === 'en') ? 'en' : 'ru';
+        localStorage.setItem('qm_lang', currentLang);
+        document.documentElement.lang = currentLang;
+        document.documentElement.setAttribute('data-lang', currentLang);
+
+        document.querySelectorAll('[data-i18n]').forEach(function (el) {
+          var val = t(el.getAttribute('data-i18n'));
+          if (val != null) el.textContent = val;
+        });
+        document.querySelectorAll('[data-i18n-html]').forEach(function (el) {
+          var val = t(el.getAttribute('data-i18n-html'));
+          if (val != null) el.innerHTML = val;
+        });
+        document.querySelectorAll('[data-i18n-alt]').forEach(function (el) {
+          var val = t(el.getAttribute('data-i18n-alt'));
+          if (val != null) el.setAttribute('alt', val);
+        });
+        // Update special attributes
+        document.querySelectorAll('[data-i18n-attr]').forEach(function (el) {
+          var spec = el.getAttribute('data-i18n-attr').split(',');
+          spec.forEach(function (pair) {
+            var parts = pair.split(':');
+            var attr = parts[0] && parts[0].trim();
+            var key = parts[1] && parts[1].trim();
+            var val = t(key);
+            if (attr && val != null) el.setAttribute(attr, val);
+          });
+        });
+
+        var title = t('page_title');
+        if (title) document.title = title;
+        var meta = document.getElementById('metaDesc');
+        var metaDesc = t('meta_desc');
+        if (meta && metaDesc) meta.setAttribute('content', metaDesc);
+
+        // Update copy/download button labels
+        document.querySelectorAll('[data-copy-target="allowPastingText"]').forEach(function (btn) {
+          if (!btn.classList.contains('copied')) btn.textContent = t('btn_copy_label') || btn.textContent;
+          btn.setAttribute('data-copy-label', t('btn_copy_label') || 'Copy');
+          btn.setAttribute('data-copied-label', t('btn_copied') || 'Copied ✓');
+        });
+        document.querySelectorAll('[data-copy].qm-btn-copy-main').forEach(function (btn) {
+          if (!btn.classList.contains('copied')) btn.textContent = t('btn_copy_cmd_label') || btn.textContent;
+          btn.setAttribute('data-copy-label', t('btn_copy_cmd_label') || 'Copy launch command');
+          btn.setAttribute('data-copied-label', t('btn_copied') || 'Copied ✓');
+        });
+        document.querySelectorAll('.js-download-script').forEach(function (btn) {
+          btn.setAttribute('data-label-base', t('btn_download') || 'Download script');
+        });
+        // Refresh download labels (keeps version)
+        if (typeof setDownloadLabels === 'function') setDownloadLabels(latestVersion);
+
+        langButtons.forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-lang') === currentLang);
+        });
+      }
+
+      langButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          applyLang(btn.getAttribute('data-lang'));
+        });
+      });
       // Download script (always latest) + auto-detect version label
       var dlBtns = Array.prototype.slice.call(document.querySelectorAll('.js-download-script'));
       var latestVersion = '';
@@ -699,6 +810,9 @@
           });
       }
 
+      // Apply saved language
+      applyLang(currentLang);
+
       if (dlBtns.length) {
         detectLatestVersion();
 
@@ -711,7 +825,7 @@
             var base = dlBtn.getAttribute('data-label-base') || 'Скачать скрипт';
             var idleLabel = latestVersion ? (base + ' (' + latestVersion + ')') : base;
             dlBtns.forEach(function (btn) {
-              btn.textContent = 'Скачивание...';
+              btn.textContent = t('btn_downloading') || 'Скачивание...';
               btn.classList.add('loading');
             });
             fetch(url, { cache: 'no-store' })
@@ -737,7 +851,7 @@
                 document.body.removeChild(a);
                 setTimeout(function () { URL.revokeObjectURL(blobUrl); }, 1000);
                 dlBtns.forEach(function (btn) {
-                  btn.textContent = 'Скачано! ✓';
+                  btn.textContent = t('btn_downloaded') || 'Скачано! ✓';
                   btn.classList.remove('loading');
                   btn.classList.add('done');
                 });
