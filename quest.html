@@ -1,0 +1,713 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="QuestMaster — пошаговая инструкция по запуску автозагрузчика квестов Discord.">
+  <title>QuestMaster — Инструкция по запуску</title>
+  <link rel="stylesheet" href="./styles.css?v=1614">
+  <style>
+    /* QuestMaster page — Discord-accented overrides (inherits site pixel/dark style) */
+    :root {
+      --qm-accent: #5865F2;
+      --qm-accent-2: #4752c4;
+      --qm-accent-soft: rgba(88, 101, 242, 0.14);
+      --qm-accent-line: rgba(88, 101, 242, 0.42);
+      --qm-green: #23a55a;
+      --qm-green-soft: rgba(35, 165, 90, 0.12);
+      --qm-green-line: rgba(35, 165, 90, 0.42);
+      --qm-warn: #f0b232;
+      --qm-warn-soft: rgba(240, 178, 50, 0.10);
+      --qm-warn-line: rgba(240, 178, 50, 0.38);
+    }
+    body { overflow-x: hidden; }
+    .qm-glow {
+      position: fixed; inset: 0; z-index: -1; pointer-events: none;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(88, 101, 242, 0.16), transparent 46%),
+        radial-gradient(circle at 85% 68%, rgba(35, 165, 90, 0.08), transparent 42%);
+    }
+    /* Topbar */
+    .qm-topbar { gap: 10px 14px; }
+    .qm-topbar .brand { gap: 10px; }
+    .qm-topbar .brand-mark { background: var(--qm-accent); box-shadow: 0 0 0 3px rgba(88,101,242,0.18); }
+    .qm-brand-name { font-weight: 700; letter-spacing: 2px; color: var(--text); }
+    .qm-brand-tag {
+      padding: 2px 6px; border: 1px solid var(--line-2); color: var(--faint, #7f7d8a);
+      font: 9px Consolas, "Courier New", monospace; letter-spacing: 1px; font-weight: 400;
+    }
+    .qm-status {
+      margin-left: auto; display: inline-flex; align-items: center; gap: 7px;
+      padding: 5px 10px; border: 1px solid var(--qm-green-line);
+      background: var(--qm-green-soft); color: var(--qm-green);
+      font: 10px Consolas, "Courier New", monospace; letter-spacing: 1px; white-space: nowrap;
+      clip-path: var(--pixel-corner);
+    }
+    .qm-status i { width: 6px; height: 6px; background: var(--qm-green); box-shadow: 0 0 8px rgba(35,165,90,0.7); animation: qm-pulse 1.8s steps(2) infinite; }
+    @keyframes qm-pulse { 50% { opacity: 0.25; } }
+    @keyframes qm-fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Hero */
+    .qm-hero { padding: 64px 0 28px; animation: qm-fade 0.45s ease both; }
+    .qm-kicker { color: var(--qm-accent); font-size: 11px; letter-spacing: 3px; margin: 0 0 14px; }
+    .qm-hero h1 {
+      font-size: clamp(30px, 4.8vw, 56px); line-height: 1.08; margin: 0 0 18px;
+      letter-spacing: -1.5px; max-width: 980px;
+    }
+    .qm-hero h1 .qm-hl { color: #8ea1ff; }
+    .qm-lead { color: var(--muted); line-height: 1.75; max-width: 860px; font-size: 16px; margin: 0; }
+    .qm-hero-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+    .qm-pill {
+      display: inline-flex; align-items: center; gap: 8px; padding: 7px 10px;
+      border: 1px solid var(--line); background: rgba(14,16,22,0.8); color: var(--muted);
+      font: 10px Consolas, "Courier New", monospace; letter-spacing: 0.5px;
+      clip-path: var(--pixel-corner);
+    }
+    .qm-pill .dot { width: 6px; height: 6px; background: var(--qm-accent); flex: 0 0 auto; }
+    .qm-pill .dot.green { background: var(--qm-green); }
+
+    /* Warning */
+    .qm-warn {
+      margin-top: 22px; display: flex; gap: 14px; align-items: flex-start;
+      padding: 16px 18px; border: 1px solid var(--qm-warn-line);
+      background: linear-gradient(180deg, rgba(240,178,50,0.10), rgba(240,178,50,0.04));
+      color: #f3d489; font-size: 14px; line-height: 1.7;
+      clip-path: var(--pixel-clip);
+    }
+    .qm-warn-icon { font-size: 18px; line-height: 1.2; flex: 0 0 auto; }
+    .qm-warn strong { color: #ffe3a1; }
+
+    /* Sections / steps */
+    .qm-section { padding: 56px 0; border-top: 1px solid var(--line); }
+    .qm-section h2 { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .qm-step-badge {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 42px; height: 28px; padding: 0 10px;
+      background: var(--qm-accent-soft); border: 1px solid var(--qm-accent-line);
+      color: #aebaff; font: 11px Consolas, "Courier New", monospace; letter-spacing: 1px;
+      clip-path: var(--pixel-corner); flex: 0 0 auto;
+    }
+    .qm-section h2 .qm-h2-text { font-size: clamp(22px, 3.2vw, 30px); letter-spacing: -0.5px; }
+    .qm-section-lead { color: var(--muted); font-size: 14px; line-height: 1.75; margin: -10px 0 22px; max-width: 860px; }
+
+    /* Cards inside sections reuse .card but tweak accent */
+    .qm-card.card { padding: 24px; }
+    .qm-card .card-num::before { color: rgba(88,101,242,0.55); }
+    .qm-card:hover { border-color: transparent; }
+    .qm-accent { color: #aebaff; }
+    .qm-green-text { color: #6fd89a; }
+
+    /* Ordered steps */
+    .qm-steps { margin: 0; padding-left: 22px; color: #cfd0da; font-size: 14px; line-height: 1.85; }
+    .qm-steps li { margin-bottom: 10px; padding-left: 4px; }
+    .qm-steps li:last-child { margin-bottom: 0; }
+    .qm-steps strong { color: var(--text); }
+    .qm-steps code, .qm-inline-code {
+      color: #cdd5ff; background: rgba(88,101,242,0.12); border: 1px solid rgba(88,101,242,0.25);
+      padding: 1px 6px; font-size: 12px; white-space: nowrap;
+    }
+
+    /* Callout */
+    .qm-callout {
+      margin-top: 18px; padding: 18px 20px; border: 1px solid rgba(88,101,242,0.35);
+      background: linear-gradient(180deg, rgba(88,101,242,0.10), rgba(88,101,242,0.03));
+      clip-path: var(--pixel-clip);
+    }
+    .qm-callout-title {
+      display: flex; align-items: flex-start; gap: 10px; margin: 0 0 10px;
+      color: #dbe1ff; font-size: 14px; line-height: 1.7; font-weight: 700;
+    }
+    .qm-callout p { margin: 0; color: #c7c9d6; font-size: 13px; line-height: 1.75; }
+    .qm-callout p + p { margin-top: 10px; }
+    .qm-callout strong { color: #eef0ff; }
+    .qm-link-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    .qm-ext-link {
+      display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px;
+      border: 1px solid var(--qm-accent-line); background: rgba(88,101,242,0.10);
+      color: #dbe1ff; font: 11px Consolas, "Courier New", monospace; letter-spacing: 0.3px;
+      text-decoration: none; transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+      clip-path: var(--pixel-corner);
+    }
+    .qm-ext-link:hover { background: rgba(88,101,242,0.22); border-color: #7f8cff; color: #fff; }
+    .qm-ext-link .arr { color: #8ea1ff; }
+
+    /* Code / copy */
+    .qm-copy-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 14px; }
+    .qm-code-pill {
+      display: inline-flex; align-items: center; padding: 10px 14px;
+      border: 1px solid var(--line-2); background: #0a0c11; color: #d7dcff;
+      font: 13px Consolas, "Courier New", monospace; letter-spacing: 0.3px;
+      min-height: 42px;
+    }
+    .qm-btn-copy, .qm-btn-copy-main {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 16px; border: 1px solid var(--qm-accent-line);
+      background: rgba(88,101,242,0.12); color: #dbe1ff;
+      font: 11px Consolas, "Courier New", monospace; letter-spacing: 0.4px;
+      cursor: pointer; transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, transform 0.18s ease;
+      clip-path: var(--pixel-corner); white-space: nowrap;
+    }
+    .qm-btn-copy:hover, .qm-btn-copy-main:hover { background: rgba(88,101,242,0.24); border-color: #8ea1ff; color: #fff; }
+    .qm-btn-copy.copied, .qm-btn-copy-main.copied {
+      background: var(--qm-green-soft); border-color: var(--qm-green-line); color: #9ee7bd;
+    }
+    .qm-btn-copy-main {
+      padding: 14px 20px; font-size: 12px; font-weight: 700;
+      background: var(--qm-accent); border-color: var(--qm-accent); color: #fff;
+      box-shadow: 0 0 0 3px rgba(88,101,242,0.12);
+    }
+    .qm-btn-copy-main:hover { background: #6a77ff; border-color: #6a77ff; color: #fff; }
+    .qm-btn-copy-main.copied { background: #1f8f52; border-color: #1f8f52; color: #fff; box-shadow: 0 0 0 3px rgba(35,165,90,0.12); }
+    .qm-code-block {
+      margin-top: 14px; border: 1px solid #3a4278;
+      background: #090b14; box-shadow: inset 0 0 0 1px rgba(88,101,242,0.15);
+      clip-path: var(--pixel-clip);
+    }
+    .qm-code-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 14px; border-bottom: 1px solid #2a2f52;
+      background: rgba(88,101,242,0.08);
+      font: 10px Consolas, "Courier New", monospace; letter-spacing: 1px; color: #9aa3d6;
+    }
+    .qm-code-head .dots { display: inline-flex; gap: 6px; }
+    .qm-code-head .dots i { width: 8px; height: 8px; background: #3a4068; }
+    .qm-code-head .dots i:nth-child(1) { background: #5865F2; }
+    .qm-code-head .dots i:nth-child(2) { background: #4752c4; }
+    .qm-code-head .dots i:nth-child(3) { background: #23a55a; }
+    .qm-code-pre {
+      margin: 0; padding: 18px 16px; overflow-x: auto;
+      font: 13px/1.75 Consolas, "Courier New", monospace; color: #d7dcff;
+      white-space: pre-wrap; word-break: break-word;
+    }
+    .qm-code-pre .fn { color: #8ea1ff; }
+    .qm-code-pre .str { color: #9ee7bd; }
+    .qm-code-pre .cm { color: #7f86a8; }
+    .qm-code-actions { padding: 0 16px 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .qm-btn-download {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 14px 20px; border: 1px solid var(--qm-green-line);
+      background: var(--qm-green-soft); color: #b9f0d1;
+      font: 11px Consolas, "Courier New", monospace; letter-spacing: 0.4px; font-weight: 700;
+      cursor: pointer; transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+      clip-path: var(--pixel-corner); white-space: nowrap; text-decoration: none;
+    }
+    .qm-btn-download:hover { background: rgba(35,165,90,0.22); border-color: #52d888; color: #eafff3; }
+    .qm-btn-download.loading { opacity: 0.75; pointer-events: none; }
+    .qm-btn-download.done { background: #1f8f52; border-color: #1f8f52; color: #fff; }
+    .qm-note {
+      margin-top: 14px; padding: 12px 14px; border-left: 3px solid var(--qm-green);
+      background: rgba(35,165,90,0.06); color: #b9d9c7; font-size: 13px; line-height: 1.7;
+    }
+    .qm-note strong { color: #d7f3e3; }
+    .qm-substep {
+      margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--line);
+    }
+    .qm-substep:first-of-type { margin-top: 0; padding-top: 0; border-top: 0; }
+    .qm-substep-title {
+      margin: 0 0 10px; font: 700 13px Consolas, "Courier New", monospace;
+      color: #dbe1ff; letter-spacing: 0.5px;
+    }
+    .qm-substep p { margin: 0; color: #c7c9d6; font-size: 14px; line-height: 1.75; }
+
+    /* Gallery */
+    .qm-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 20px; }
+    .qm-shot {
+      margin: 0; border: 1px solid var(--line-2); background: #0a0c11;
+      padding: 10px; clip-path: var(--pixel-clip); transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .qm-shot:hover { border-color: rgba(88,101,242,0.55); }
+    .qm-shot-btn {
+      display: block; width: 100%; padding: 0; margin: 0; border: 0; background: transparent; cursor: zoom-in;
+      position: relative; overflow: hidden;
+    }
+    .qm-shot-btn img {
+      display: block; width: 100%; height: auto; border-radius: 10px;
+      border: 1px solid #2a2d38; transition: transform 0.25s ease, filter 0.25s ease;
+      background: #11131a;
+    }
+    .qm-shot-btn:hover img { transform: scale(1.01); filter: saturate(1.04) brightness(1.03); }
+    .qm-shot-zoom {
+      position: absolute; right: 10px; bottom: 10px;
+      padding: 6px 8px; background: rgba(6,7,9,0.78); border: 1px solid var(--line-2);
+      color: #dbe1ff; font: 10px Consolas, "Courier New", monospace; letter-spacing: 0.5px;
+      pointer-events: none;
+    }
+    .qm-shot figcaption {
+      margin-top: 10px; padding: 2px 2px 0; color: #c7c9d6;
+      font: 11px Consolas, "Courier New", monospace; line-height: 1.6; letter-spacing: 0.2px;
+    }
+    .qm-shot figcaption span { color: #8ea1ff; margin-right: 6px; }
+
+    /* FAQ grid */
+    .qm-faq-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .qm-faq.card { padding: 20px; }
+    .qm-faq h3 { font-size: 14px; line-height: 1.5; margin: 0 0 10px; color: #dbe1ff; }
+    .qm-faq p { margin: 0; color: #bfc2ce; font-size: 13px; line-height: 1.75; }
+    .qm-faq code {
+      color: #cdd5ff; background: rgba(88,101,242,0.12); border: 1px solid rgba(88,101,242,0.22);
+      padding: 1px 5px; font-size: 12px;
+    }
+    .qm-faq a { color: #aebaff; text-decoration: underline; text-underline-offset: 3px; }
+    .qm-faq a:hover { color: #d0d7ff; }
+    .qm-faq .qm-err { color: #ffb4b4; }
+
+    /* Footer */
+    .qm-footer {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px 18px;
+      width: min(1180px, 92vw); margin: 0 auto; padding: 24px 0 40px;
+      border-top: 1px solid var(--line); color: var(--muted); font-size: 12px;
+    }
+    .qm-footer-brand { color: #aebaff; font-weight: 700; letter-spacing: 1px; }
+    .qm-footer-note { color: #9a97a8; }
+
+    /* Lightbox */
+    .qm-lightbox {
+      position: fixed; inset: 0; z-index: 500; display: none;
+      align-items: center; justify-content: center; padding: 24px;
+      background: rgba(4, 5, 8, 0.86); backdrop-filter: blur(4px);
+    }
+    .qm-lightbox.open { display: flex; }
+    .qm-lightbox-dialog {
+      position: relative; width: min(1180px, 100%); max-height: calc(100vh - 48px);
+      border: 1px solid var(--line-2); background: #0b0d12;
+      padding: 12px; clip-path: var(--pixel-clip);
+      box-shadow: 0 24px 80px rgba(0,0,0,0.6);
+      animation: qm-fade 0.18s ease;
+    }
+    .qm-lightbox-close {
+      position: absolute; top: 10px; right: 10px; z-index: 2;
+      width: 38px; height: 38px; display: inline-grid; place-items: center;
+      border: 1px solid var(--line-2); background: rgba(11,13,18,0.92); color: #dbe1ff;
+      font: 18px/1 Consolas, "Courier New", monospace; cursor: pointer;
+      clip-path: var(--pixel-corner);
+    }
+    .qm-lightbox-close:hover { border-color: var(--qm-accent-line); color: #fff; background: rgba(88,101,242,0.2); }
+    .qm-lightbox-figure { margin: 0; }
+    .qm-lightbox-img {
+      display: block; width: 100%; max-height: calc(100vh - 130px);
+      object-fit: contain; background: #090b10; border-radius: 8px;
+    }
+    .qm-lightbox-cap {
+      margin-top: 10px; padding: 4px 4px 2px; color: #c7c9d6;
+      font: 12px Consolas, "Courier New", monospace; line-height: 1.6;
+    }
+
+    /* Responsive */
+    @media (max-width: 860px) {
+      .qm-hero { padding-top: 44px; }
+      .qm-gallery, .qm-faq-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 560px) {
+      .qm-topbar { padding: 14px 4vw; }
+      .qm-status { margin-left: 0; }
+      .qm-hero { padding: 34px 0 20px; }
+      .qm-hero h1 { font-size: 30px; letter-spacing: -0.8px; }
+      .qm-section { padding: 42px 0; }
+      .qm-card.card { padding: 18px; }
+      .qm-copy-row { flex-direction: column; align-items: stretch; }
+      .qm-btn-copy, .qm-btn-copy-main, .qm-btn-download, .qm-code-pill { width: 100%; justify-content: center; white-space: normal; }
+      .qm-code-pre { font-size: 12px; padding: 14px 12px; }
+      .qm-footer { padding: 22px 0 30px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head><body>
+  <a class="skip-link" href="#top">К содержанию</a>
+  <div class="grid" aria-hidden="true"></div>
+  <div class="qm-glow" aria-hidden="true"></div>
+
+  <header class="topbar qm-topbar">
+    <div class="brand" aria-label="QuestMaster">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="qm-brand-name">QUESTMASTER</span>
+      <span class="qm-brand-tag">DISCORD QUESTS</span>
+    </div>
+    <span class="qm-status"><i aria-hidden="true"></i>ОНЛАЙН / АКТУАЛЬНО</span>
+  </header>
+
+  <main id="top">
+    <section class="qm-hero">
+      <p class="qm-kicker">DISCORD &bull; QUESTS &bull; AUTO-COMPLETE</p>
+      <h1>QuestMaster — <span class="qm-hl">Автовыполнение квестов</span> Discord</h1>
+      <p class="qm-lead">Пошаговое руководство по запуску скрипта с автообновлением для быстрого фарма Orbs, рамок аватара и игровых наград.</p>
+      <div class="qm-hero-badges" aria-label="Ключевые особенности">
+        <span class="qm-pill"><span class="dot" aria-hidden="true"></span>Windows / Mac</span>
+        <span class="qm-pill"><span class="dot green" aria-hidden="true"></span>Автозагрузка свежей версии</span>
+        <span class="qm-pill"><span class="dot" aria-hidden="true"></span>Orbs, рамки и награды</span>
+      </div>
+      <div class="qm-warn" role="note">
+        <div class="qm-warn-icon" aria-hidden="true">⚠️</div>
+        <div><strong>Важно:</strong> способ предназначен для официального ПК-клиента Discord (Windows / Mac). В браузерной версии работают только задания на просмотр видео. На телефонах не работает.</div>
+      </div>
+    </section>
+
+    <section class="qm-section" id="step-1">
+      <h2><span class="qm-step-badge">ШАГ 1</span><span class="qm-h2-text">Принятие заданий в Discord</span></h2>
+      <p class="qm-section-lead">Сначала примите квесты внутри Discord — скрипт выполняет уже принятые задания.</p>
+      <div class="card qm-card">
+        <span class="card-num" aria-hidden="true"></span>
+        <ol class="qm-steps">
+          <li>Откройте приложение <strong>Discord</strong> на компьютере.</li>
+          <li>В левой панели (в самом низу списка ваших серверов) нажмите на иконку компаса <strong>«Путешествие» (Discover)</strong> → перейдите во вкладку <strong>«Задания» (Quests)</strong>.</li>
+          <li>Нажмите кнопку <strong>«Принять задание»</strong> на всех квестах, которые хотите выполнить (можно принять сразу все доступные).</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="qm-section" id="step-2">
+      <h2><span class="qm-step-badge">ШАГ 2</span><span class="qm-h2-text">Открытие консоли разработчика (DevTools)</span></h2>
+      <p class="qm-section-lead">Консоль нужна, чтобы вставить команду запуска QuestMaster внутри клиента Discord.</p>
+      <div class="card qm-card">
+        <span class="card-num" aria-hidden="true"></span>
+        <ol class="qm-steps">
+          <li>Находясь в окне Discord, нажмите комбинацию клавиш <code>Ctrl + Shift + I</code> (на Mac: <code>Cmd + Option + I</code>).</li>
+          <li>В открывшейся панели разработчика сверху перейдите на вкладку <code>Console</code> (Консоль).</li>
+        </ol>
+
+        <div class="qm-callout" role="note" aria-label="Подсказка, если консоль не открывается">
+          <div class="qm-callout-title">
+            <span aria-hidden="true">❗</span>
+            <span>Что делать, если консоль не открывается по <code>Ctrl + Shift + I</code>?</span>
+          </div>
+          <p>В стандартном Discord панель разработчика по умолчанию заблокирована. Чтобы она заработала, установите поверх обычного клиента официальный мод <strong>BetterDiscord</strong> или <strong>Vencord</strong> — установка занимает 1 минуту. После установки перезапустите Discord, и консоль сразу откроется.</p>
+          <div class="qm-link-row">
+            <a class="qm-ext-link" href="https://betterdiscord.app/" target="_blank" rel="noopener noreferrer">BetterDiscord <span class="arr" aria-hidden="true">↗</span></a>
+            <a class="qm-ext-link" href="https://vencord.dev/" target="_blank" rel="noopener noreferrer">Vencord <span class="arr" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="qm-section" id="step-3">
+      <h2><span class="qm-step-badge">ШАГ 3</span><span class="qm-h2-text">Разрешение вставки и запуск скрипта</span></h2>
+      <p class="qm-section-lead">Discord защищает консоль от случайной вставки. Сначала разрешите вставку, затем запустите автозагрузчик.</p>
+      <div class="card qm-card">
+        <span class="card-num" aria-hidden="true"></span>
+
+        <div class="qm-substep">
+          <p class="qm-substep-title">3.1. Разрешите вставку</p>
+          <p>В самом низу вкладки <strong>Console</strong> найдите строку ввода (рядом со значком <code>&gt;</code>), введите туда фразу <code>allow pasting</code> и нажмите <strong><code>Enter</code></strong>.</p>
+          <div class="qm-copy-row">
+            <span class="qm-code-pill" id="allowPastingText">allow pasting</span>
+            <button class="qm-btn-copy" type="button" data-copy-target="allowPastingText" data-copy-label="Копировать" data-copied-label="Скопировано! ✓">Копировать</button>
+          </div>
+          <p class="qm-note" style="margin-top:14px;"><strong>Пояснение:</strong> это встроенная защита самого Discord от случайной вставки кода — без этого шага вставить скрипт не получится.</p>
+        </div>
+
+        <div class="qm-substep">
+          <p class="qm-substep-title">3.2. Вставьте команду автозагрузки</p>
+          <p>Скопируйте команду автозагрузки ниже, вставьте её в ту же строку консоли (<strong><code>Ctrl + V</code></strong>) и нажмите <strong><code>Enter</code></strong>.</p>
+
+          <div class="qm-code-block" aria-label="Команда запуска QuestMaster">
+            <div class="qm-code-head">
+              <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span>CONSOLE / AUTO-LOADER</span>
+            </div>
+            <pre class="qm-code-pre" id="questCommand"><code><span class="fn">fetch</span>(<span class="str">"https://raw.githubusercontent.com/power0matin/discord-quest-auto-completer/main/quest_completer.js"</span>).<span class="fn">then</span>(r =&gt; r.<span class="fn">text</span>()).<span class="fn">then</span>(eval);</code></pre>
+            <div class="qm-code-actions">
+              <button class="qm-btn-copy-main" type="button" data-copy-target="questCommand" data-copy-label="Скопировать команду запуска" data-copied-label="Скопировано! ✓">Скопировать команду запуска</button>
+              <button class="qm-btn-download" type="button" id="downloadScriptBtn" data-download-url="https://raw.githubusercontent.com/power0matin/discord-quest-auto-completer/main/quest_completer.js" data-download-name="quest_completer.js" data-label-base="Скачать скрипт">Скачать скрипт</button>
+            </div>
+          </div>
+
+          <p class="qm-note"><strong>Примечание:</strong> можно запустить скрипт командой выше (автозагрузчик сам подтянет свежую версию) или скачать файл кнопкой и вставить его содержимое в консоль вручную.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="qm-section" id="step-4">
+      <h2><span class="qm-step-badge">ШАГ 4</span><span class="qm-h2-text">Настройка и фарм в панели QuestMaster</span></h2>
+      <p class="qm-section-lead">После запуска появится панель управления — выберите квесты, включите автофункции и дождитесь прогресса 100%.</p>
+      <div class="card qm-card">
+        <span class="card-num" aria-hidden="true"></span>
+        <ul class="qm-steps" style="list-style: disc;">
+          <li>Через 1–2 секунды поверх окна Discord появится перетаскиваемая панель управления <strong>QuestMaster</strong>.</li>
+          <li>Нажмите на иконку <strong>шестеренки</strong> (Настройки) в правом верхнем углу панели, чтобы включить нужные опции:
+            <ul class="qm-steps" style="list-style: circle; margin-top: 8px;">
+              <li><code>Auto-enroll</code> — автоматически принимает новые доступные квесты.</li>
+              <li><code>Auto-claim</code> — автоматически забирает награду (Orbs, украшения) сразу после завершения квеста.</li>
+              <li><code>Random delay</code> — добавляет случайные паузы между заданиями.</li>
+            </ul>
+          </li>
+          <li>Поставьте галочки напротив нужных квестов в списке и нажмите кнопку <strong><code>START</code></strong>.</li>
+          <li><strong>Не закрывайте Discord</strong>, пока шкала прогресса не дойдет до <strong>100%</strong>: видео-квесты выполняются за <strong>2–4 минуты</strong>, игровые и стрим-квесты — за <strong>10–25 минут</strong>.</li>
+        </ul>
+
+        <div class="qm-gallery" aria-label="Скриншоты интерфейса QuestMaster">
+          <figure class="qm-shot">
+            <button class="qm-shot-btn" type="button" data-lightbox-src="https://raw.githubusercontent.com/power0matin/discord-quest-auto-completer/main/assets/questmaster-dashboard.png" data-lightbox-caption="Главное окно управления QuestMaster" aria-label="Увеличить скриншот: Главное окно управления QuestMaster">
+              <img src="https://raw.githubusercontent.com/power0matin/discord-quest-auto-completer/main/assets/questmaster-dashboard.png" alt="Главное окно управления QuestMaster" loading="lazy">
+              <span class="qm-shot-zoom" aria-hidden="true">УВЕЛИЧИТЬ +</span>
+            </button>
+            <figcaption><span>01</span>Главное окно управления QuestMaster</figcaption>
+          </figure>
+          <figure class="qm-shot">
+            <button class="qm-shot-btn" type="button" data-lightbox-src="https://raw.githubusercontent.com/power0matin/discord-quest-auto-completer/main/assets/questmaster-settings.png" data-lightbox-caption="Панель настроек и автосбора наград" aria-label="Увеличить скриншот: Панель настроек и автосбора наград">
+              <img src="https://raw.githubusercontent.com/power0matin/discord-quest-auto-completer/main/assets/questmaster-settings.png" alt="Панель настроек и автосбора наград" loading="lazy">
+              <span class="qm-shot-zoom" aria-hidden="true">УВЕЛИЧИТЬ +</span>
+            </button>
+            <figcaption><span>02</span>Панель настроек и автосбора наград</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+    <section class="qm-section" id="faq">
+      <h2><span class="qm-step-badge">FAQ</span><span class="qm-h2-text">Полезные кнопки и решение проблем</span></h2>
+      <p class="qm-section-lead">Короткие ответы на частые вопросы и ошибки при запуске.</p>
+      <div class="qm-faq-grid">
+        <article class="card qm-faq">
+          <span class="card-num" aria-hidden="true"></span>
+          <h3>Как свернуть меню, чтобы не мешало</h3>
+          <p>Нажмите клавишу <code>&gt;</code> (или <code>Shift + &gt;</code>) в окне Discord — панель скроется. Повторное нажатие вернет её обратно.</p>
+        </article>
+        <article class="card qm-faq">
+          <span class="card-num" aria-hidden="true"></span>
+          <h3>Как остановить скрипт</h3>
+          <p>Нажмите красную кнопку <code>STOP</code> внутри панели QuestMaster.</p>
+        </article>
+        <article class="card qm-faq">
+          <span class="card-num" aria-hidden="true"></span>
+          <h3>Ошибка <span class="qm-err">No auth token</span> в консоли</h3>
+          <p>Просто перезагрузите интерфейс Discord комбинацией <code>Ctrl + R</code>, подождите 5 секунд и вставьте команду запуска заново.</p>
+        </article>
+        <article class="card qm-faq">
+          <span class="card-num" aria-hidden="true"></span>
+          <h3>Ошибка сети <span class="qm-err">Failed to fetch</span></h3>
+          <p>Ваш провайдер блокирует доступ к серверам GitHub. Включите средство обхода блокировок (например, Zapret) и повторите запуск.</p>
+        </article>
+        <article class="card qm-faq">
+          <span class="card-num" aria-hidden="true"></span>
+          <h3>Квест завис на 0%</h3>
+          <p>Убедитесь, что вы используете именно <strong>десктопное приложение Discord</strong> (не браузер), так как игровые и стрим-квесты в браузере не засчитываются.</p>
+        </article>
+        <article class="card qm-faq">
+          <span class="card-num" aria-hidden="true"></span>
+          <h3>Квесты с пометкой <code>ACTION REQUIRED</code> (достижения)</h3>
+          <p>Для их автоматического прохождения требуется установленный <a href="https://vencord.dev/" target="_blank" rel="noopener noreferrer">Vencord</a> с плагином <em>OrionQuests</em>, либо такие задания нужно выполнить вручную.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="qm-footer">
+    <span class="qm-footer-brand">QUESTMASTER GUIDE</span>
+    <span class="qm-footer-note">Поддержка и помощь по запуску — исключительно в чате заказа на FunPay.</span>
+  </footer>
+
+  <div class="qm-lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Просмотр скриншота">
+    <div class="qm-lightbox-dialog">
+      <button class="qm-lightbox-close" type="button" id="lightboxClose" aria-label="Закрыть">×</button>
+      <figure class="qm-lightbox-figure">
+        <img class="qm-lightbox-img" id="lightboxImg" src="" alt="">
+        <figcaption class="qm-lightbox-cap" id="lightboxCap"></figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      function copyText(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          return navigator.clipboard.writeText(text).catch(function () {
+            return fallbackCopy(text);
+          });
+        }
+        return fallbackCopy(text);
+      }
+
+      function fallbackCopy(text) {
+        return new Promise(function (resolve, reject) {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.left = '-9999px';
+          ta.style.top = '0';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.focus();
+          ta.select();
+          ta.setSelectionRange(0, text.length);
+          try {
+            var ok = document.execCommand('copy');
+            document.body.removeChild(ta);
+            if (ok) resolve();
+            else reject(new Error('copy failed'));
+          } catch (e) {
+            document.body.removeChild(ta);
+            reject(e);
+          }
+        });
+      }
+
+      function getCopyValue(btn) {
+        var targetId = btn.getAttribute('data-copy-target');
+        if (targetId) {
+          var el = document.getElementById(targetId);
+          if (el) return (el.innerText || el.textContent || '').trim();
+        }
+        return (btn.getAttribute('data-copy') || '').trim();
+      }
+
+      function flashCopied(btn) {
+        var original = btn.getAttribute('data-copy-label') || btn.textContent;
+        var copied = btn.getAttribute('data-copied-label') || 'Скопировано! ✓';
+        btn.textContent = copied;
+        btn.classList.add('copied');
+        clearTimeout(btn._copyTimer);
+        btn._copyTimer = setTimeout(function () {
+          btn.textContent = original;
+          btn.classList.remove('copied');
+        }, 2000);
+      }
+
+      document.addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-copy-target], [data-copy]');
+        if (!btn) return;
+        var text = getCopyValue(btn);
+        if (!text) return;
+        copyText(text).then(function () {
+          flashCopied(btn);
+        }).catch(function () {
+          /* If clipboard is fully blocked, select text as a manual fallback. */
+          var targetId = btn.getAttribute('data-copy-target');
+          var el = targetId ? document.getElementById(targetId) : null;
+          if (el) {
+            var range = document.createRange();
+            range.selectNodeContents(el);
+            var sel = window.getSelection();
+            sel.removeAllRanges();
+            sel.addRange(range);
+          }
+        });
+      });
+
+      // Download script (always latest) + auto-detect version label
+      var dlBtn = document.getElementById('downloadScriptBtn');
+      var latestVersion = '';
+
+      function setDownloadLabel(ver) {
+        if (!dlBtn) return;
+        var base = dlBtn.getAttribute('data-label-base') || 'Скачать скрипт';
+        dlBtn.textContent = ver ? (base + ' (' + ver + ')') : base;
+      }
+
+      function detectLatestVersion() {
+        if (!dlBtn) return Promise.resolve('');
+        var url = dlBtn.getAttribute('data-download-url');
+        if (!url) return Promise.resolve('');
+        return fetch(url, { cache: 'no-store' })
+          .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
+          .then(function (text) {
+            var m = text.match(/VERSION\s*:\s*["']([^"']+)["']/);
+            latestVersion = m ? m[1].trim() : '';
+            setDownloadLabel(latestVersion);
+            return latestVersion;
+          })
+          .catch(function () { return ''; });
+      }
+
+      if (dlBtn) {
+        detectLatestVersion();
+
+        dlBtn.addEventListener('click', function () {
+          var url = dlBtn.getAttribute('data-download-url');
+          var name = dlBtn.getAttribute('data-download-name') || 'quest_completer.js';
+          if (!url) return;
+          var base = dlBtn.getAttribute('data-label-base') || 'Скачать скрипт';
+          var idleLabel = latestVersion ? (base + ' (' + latestVersion + ')') : base;
+          dlBtn.textContent = 'Скачивание...';
+          dlBtn.classList.add('loading');
+          fetch(url, { cache: 'no-store' })
+            .then(function (r) {
+              if (!r.ok) throw new Error('HTTP ' + r.status);
+              return r.text();
+            })
+            .then(function (text) {
+              var m = text.match(/VERSION\s*:\s*["']([^"']+)["']/);
+              if (m) {
+                latestVersion = m[1].trim();
+                idleLabel = base + ' (' + latestVersion + ')';
+              }
+              var blob = new Blob([text], { type: 'application/javascript;charset=utf-8' });
+              var blobUrl = URL.createObjectURL(blob);
+              var a = document.createElement('a');
+              a.href = blobUrl;
+              a.download = name;
+              document.body.appendChild(a);
+              a.click();
+              document.body.removeChild(a);
+              setTimeout(function () { URL.revokeObjectURL(blobUrl); }, 1000);
+              dlBtn.textContent = 'Скачано! ✓';
+              dlBtn.classList.remove('loading');
+              dlBtn.classList.add('done');
+              setTimeout(function () {
+                dlBtn.textContent = idleLabel;
+                dlBtn.classList.remove('done');
+              }, 2000);
+            })
+            .catch(function () {
+              dlBtn.textContent = idleLabel;
+              dlBtn.classList.remove('loading');
+              window.open(url, '_blank', 'noopener');
+            });
+        });
+      }
+
+      // Lightbox
+      var lb = document.getElementById('lightbox');
+      var lbImg = document.getElementById('lightboxImg');
+      var lbCap = document.getElementById('lightboxCap');
+      var lbClose = document.getElementById('lightboxClose');
+      var lastFocus = null;
+
+      function openLightbox(src, caption, alt) {
+        lastFocus = document.activeElement;
+        lbImg.src = src;
+        lbImg.alt = alt || caption || 'Скриншот';
+        lbCap.textContent = caption || '';
+        lb.classList.add('open');
+        lb.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        lbClose.focus({ preventScroll: true });
+      }
+
+      function closeLightbox() {
+        lb.classList.remove('open');
+        lb.setAttribute('aria-hidden', 'true');
+        lbImg.src = '';
+        document.body.style.overflow = '';
+        if (lastFocus && typeof lastFocus.focus === 'function') {
+          lastFocus.focus({ preventScroll: true });
+        }
+      }
+
+      document.addEventListener('click', function (e) {
+        var shot = e.target.closest('[data-lightbox-src]');
+        if (shot) {
+          e.preventDefault();
+          openLightbox(
+            shot.getAttribute('data-lightbox-src'),
+            shot.getAttribute('data-lightbox-caption') || '',
+            (shot.querySelector('img') || {}).alt || ''
+          );
+          return;
+        }
+        if (e.target === lb) closeLightbox();
+      });
+
+      lbClose.addEventListener('click', closeLightbox);
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && lb.classList.contains('open')) {
+          closeLightbox();
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
