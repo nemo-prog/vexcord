@@ -82,8 +82,10 @@
     }
     .qm-pill .dot { width: 6px; height: 6px; background: var(--qm-accent); flex: 0 0 auto; }
     .qm-pill .dot.green { background: var(--qm-green); }
-    .qm-hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px; margin-top: 22px; }
+    .qm-hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-top: 22px; }
+    .qm-hero-actions-notes { display: flex; flex-direction: column; gap: 4px; }
     .qm-hero-actions-note { color: #b9bcc9; font-size: 13px; line-height: 1.6; }
+    .qm-hero-actions-note-warn { color: #e8c96a; }
 
     /* Warning */
     .qm-warn {
@@ -341,6 +343,7 @@
       .qm-hero { padding: 34px 0 20px; }
       .qm-hero h1 { font-size: 30px; letter-spacing: -0.8px; }
       .qm-hero-actions { flex-direction: column; align-items: stretch; }
+      .qm-hero-actions-notes { align-items: center; }
       .qm-hero-actions-note { text-align: center; }
       .qm-section { padding: 42px 0; }
       .qm-card.card { padding: 18px; }
@@ -382,17 +385,20 @@
         <span class="qm-pill"><span class="dot green" aria-hidden="true"></span>Автозагрузка свежей версии</span>
         <span class="qm-pill"><span class="dot" aria-hidden="true"></span>Orbs, рамки и награды</span>
       </div>
+      <div class="qm-warn qm-warn-vpn" role="note">
+        <div class="qm-warn-icon" aria-hidden="true">🌍</div>
+        <div><strong>Обязательно для пользователей из РФ:</strong> задания Discord недоступны с российского IP! Перед запуском Discord и на всё время выполнения квестов обязательно включите VPN (любая зарубежная страна — Германия, Нидерланды, США и др.). Одного только обхода блокировок (Zapret) недостаточно для доступа к GitHub и заданиям Discord.</div>
+      </div>
       <div class="qm-hero-actions">
         <button class="qm-btn-download qm-btn-download-hero js-download-script" type="button" data-download-url="https://raw.githubusercontent.com/power0matin/discord-quest-auto-completer/main/quest_completer.js" data-download-name="quest_completer.js" data-label-base="Скачать скрипт">Скачать скрипт</button>
-        <span class="qm-hero-actions-note">Сначала скачайте скрипт, затем следуйте шагам ниже.</span>
+        <div class="qm-hero-actions-notes">
+          <span class="qm-hero-actions-note">Сначала скачайте скрипт, затем следуйте шагам ниже.</span>
+          <span class="qm-hero-actions-note qm-hero-actions-note-warn">Если файл не качается или не открывается — включите VPN.</span>
+        </div>
       </div>
       <div class="qm-warn" role="note">
         <div class="qm-warn-icon" aria-hidden="true">⚠️</div>
         <div><strong>Важно:</strong> способ предназначен для официального ПК-клиента Discord (Windows / Mac). В браузерной версии работают только задания на просмотр видео. На телефонах не работает.</div>
-      </div>
-      <div class="qm-warn qm-warn-vpn" role="note">
-        <div class="qm-warn-icon" aria-hidden="true">🌍</div>
-        <div><strong>Обязательно для пользователей из РФ:</strong> задания Discord недоступны с российского IP! Перед запуском Discord и на всё время выполнения квестов обязательно включите VPN (любая зарубежная страна — Германия, Нидерланды, США и др.). Одного только обхода блокировок (Zapret) для отображения и засчитывания квестов недостаточно!</div>
       </div>
     </section>
 
@@ -444,7 +450,7 @@
           <p>В самом низу вкладки <strong>Console</strong> найдите строку ввода (рядом со значком <code>&gt;</code>), введите туда фразу <code>allow pasting</code> и нажмите <strong><code>Enter</code></strong>.</p>
           <div class="qm-copy-row">
             <span class="qm-code-pill" id="allowPastingText">allow pasting</span>
-            <button class="qm-btn-copy" type="button" data-copy-target="allowPastingText" data-copy-label="Копировать" data-copied-label="Скопировано! ✓">Копировать</button>
+            <button class="qm-btn-copy" type="button" data-copy-target="allowPastingText" data-copy-label="Копировать" data-copied-label="Скопировано ✓">Копировать</button>
           </div>
           <p class="qm-note" style="margin-top:14px;"><strong>Пояснение:</strong> это встроенная защита самого Discord от случайной вставки кода — без этого шага вставить скрипт не получится.</p>
         </div>
@@ -460,7 +466,7 @@
             </div>
             <pre class="qm-code-pre" id="questCommand"><code><span class="fn">fetch</span>(<span class="str">"https://raw.githubusercontent.com/.../quest_completer.js"</span>).<span class="fn">then</span>(r =&gt; r.<span class="fn">text</span>()).<span class="fn">then</span>(eval);</code></pre>
             <div class="qm-code-actions">
-              <button class="qm-btn-copy-main" type="button" data-copy="fetch(&quot;https://raw.githubusercontent.com/power0matin/discord-quest-auto-completer/main/quest_completer.js&quot;).then(r =&gt; r.text()).then(eval);" data-copy-label="Скопировать команду запуска" data-copied-label="Скопировано! ✓">Скопировать команду запуска</button>
+              <button class="qm-btn-copy-main" type="button" data-copy="fetch(&quot;https://raw.githubusercontent.com/power0matin/discord-quest-auto-completer/main/quest_completer.js&quot;).then(r =&gt; r.text()).then(eval);" data-copy-label="Скопировать команду запуска" data-copied-label="Скопировано ✓">Скопировать команду запуска</button>
               <button class="qm-btn-download js-download-script" type="button" data-download-url="https://raw.githubusercontent.com/power0matin/discord-quest-auto-completer/main/quest_completer.js" data-download-name="quest_completer.js" data-label-base="Скачать скрипт">Скачать скрипт</button>
             </div>
           </div>
@@ -552,7 +558,7 @@
   <footer class="qm-footer">
     <span class="qm-footer-brand">QUESTMASTER GUIDE</span>
     <span class="qm-footer-note">Поддержка и помощь по запуску — исключительно в чате заказа у продавца <a class="qm-seller-link" href="https://funpay.com/users/14985675/" target="_blank" rel="noopener noreferrer">nemo00oo00</a> на FunPay.</span>
-    <p class="qm-footer-legal">Доступ предоставлен для личного использования. Копирование, распространение и перепродажа данной страницы или ссылки третьим лицам запрещены (при обнаружении слива доступ по ссылке будет аннулирован, а на аккаунт продавца направлена жалоба в арбитраж FunPay).</p>
+    <p class="qm-footer-legal">Доступ предоставлен для личного использования. Копирование, распространение и перепродажа данной страницы или ссылки третьим лицам запрещены (при обнаружении слива доступ по ссылке будет аннулирован, а на аккаунт покупателя будет направлена жалоба в арбитраж FunPay за нарушение условий сделки).</p>
   </footer>
 
   <div class="qm-lightbox" id="lightbox" aria-hidden="true" hidden role="dialog" aria-label="Просмотр скриншота">
@@ -604,17 +610,19 @@
       }
 
       function getCopyValue(btn) {
+        var direct = btn.getAttribute('data-copy');
+        if (direct) return direct.trim();
         var targetId = btn.getAttribute('data-copy-target');
         if (targetId) {
           var el = document.getElementById(targetId);
           if (el) return (el.innerText || el.textContent || '').trim();
         }
-        return (btn.getAttribute('data-copy') || '').trim();
+        return '';
       }
 
       function flashCopied(btn) {
         var original = btn.getAttribute('data-copy-label') || btn.textContent;
-        var copied = btn.getAttribute('data-copied-label') || 'Скопировано! ✓';
+        var copied = btn.getAttribute('data-copied-label') || 'Скопировано ✓';
         btn.textContent = copied;
         btn.classList.add('copied');
         clearTimeout(btn._copyTimer);
