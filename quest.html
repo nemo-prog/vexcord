@@ -634,6 +634,7 @@
       // Download script (always latest) + auto-detect version label
       var dlBtn = document.getElementById('downloadScriptBtn');
       var latestVersion = '';
+      var latestUrl = '';
 
       function setDownloadLabel(ver) {
         if (!dlBtn) return;
@@ -641,26 +642,45 @@
         dlBtn.textContent = ver ? (base + ' (' + ver + ')') : base;
       }
 
+      function getDefaultUrl() {
+        return dlBtn ? (dlBtn.getAttribute('data-download-url') || '') : '';
+      }
+
       function detectLatestVersion() {
         if (!dlBtn) return Promise.resolve('');
-        var url = dlBtn.getAttribute('data-download-url');
-        if (!url) return Promise.resolve('');
-        return fetch(url, { cache: 'no-store' })
-          .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
-          .then(function (text) {
-            var m = text.match(/VERSION\s*:\s*["']([^"']+)["']/);
-            latestVersion = m ? m[1].trim() : '';
-            setDownloadLabel(latestVersion);
-            return latestVersion;
+        var fallbackUrl = getDefaultUrl();
+        return fetch('https://api.github.com/repos/power0matin/discord-quest-auto-completer/releases/latest', { cache: 'no-store' })
+          .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+          .then(function (rel) {
+            var tag = (rel && rel.tag_name ? String(rel.tag_name) : '').trim();
+            if (tag) {
+              latestVersion = tag;
+              latestUrl = 'https://raw.githubusercontent.com/power0matin/discord-quest-auto-completer/' + encodeURIComponent(tag) + '/quest_completer.js';
+              setDownloadLabel(latestVersion);
+              return latestVersion;
+            }
+            throw new Error('no tag');
           })
-          .catch(function () { return ''; });
+          .catch(function () {
+            if (!fallbackUrl) return '';
+            return fetch(fallbackUrl, { cache: 'no-store' })
+              .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
+              .then(function (text) {
+                var m = text.match(/VERSION\s*:\s*["']([^"']+)["']/);
+                latestVersion = m ? m[1].trim() : '';
+                setDownloadLabel(latestVersion);
+                return latestVersion;
+              })
+              .catch(function () { return ''; });
+          });
       }
 
       if (dlBtn) {
         detectLatestVersion();
 
         dlBtn.addEventListener('click', function () {
-          var url = dlBtn.getAttribute('data-download-url');
+          var fallbackUrl = getDefaultUrl();
+          var url = latestUrl || fallbackUrl;
           var name = dlBtn.getAttribute('data-download-name') || 'quest_completer.js';
           if (!url) return;
           var base = dlBtn.getAttribute('data-label-base') || 'Скачать скрипт';
@@ -673,10 +693,12 @@
               return r.text();
             })
             .then(function (text) {
-              var m = text.match(/VERSION\s*:\s*["']([^"']+)["']/);
-              if (m) {
-                latestVersion = m[1].trim();
-                idleLabel = base + ' (' + latestVersion + ')';
+              if (!latestVersion) {
+                var m = text.match(/VERSION\s*:\s*["']([^"']+)["']/);
+                if (m) {
+                  latestVersion = m[1].trim();
+                  idleLabel = base + ' (' + latestVersion + ')';
+                }
               }
               var blob = new Blob([text], { type: 'application/javascript;charset=utf-8' });
               var blobUrl = URL.createObjectURL(blob);
@@ -696,6 +718,13 @@
               }, 2000);
             })
             .catch(function () {
+              // Fallback to main/raw if release-tag URL failed
+              if (url !== fallbackUrl && fallbackUrl) {
+                dlBtn.textContent = idleLabel;
+                dlBtn.classList.remove('loading');
+                window.open(fallbackUrl, '_blank', 'noopener');
+                return;
+              }
               dlBtn.textContent = idleLabel;
               dlBtn.classList.remove('loading');
               window.open(url, '_blank', 'noopener');
