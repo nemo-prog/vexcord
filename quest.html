@@ -82,6 +82,8 @@
     }
     .qm-pill .dot { width: 6px; height: 6px; background: var(--qm-accent); flex: 0 0 auto; }
     .qm-pill .dot.green { background: var(--qm-green); }
+    .qm-hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px; margin-top: 22px; }
+    .qm-hero-actions-note { color: #b9bcc9; font-size: 13px; line-height: 1.6; }
 
     /* Warning */
     .qm-warn {
@@ -218,6 +220,12 @@
     .qm-btn-download:hover { background: rgba(35,165,90,0.22); border-color: #52d888; color: #eafff3; }
     .qm-btn-download.loading { opacity: 0.75; pointer-events: none; }
     .qm-btn-download.done { background: #1f8f52; border-color: #1f8f52; color: #fff; }
+    .qm-btn-download-hero {
+      padding: 16px 26px; font-size: 13px;
+      background: #1f8f52; border-color: #2fb86a; color: #fff;
+      box-shadow: 0 0 0 3px rgba(35,165,90,0.12);
+    }
+    .qm-btn-download-hero:hover { background: #27a35e; border-color: #5fe09a; color: #fff; }
     .qm-note {
       margin-top: 14px; padding: 12px 14px; border-left: 3px solid var(--qm-green);
       background: rgba(35,165,90,0.06); color: #b9d9c7; font-size: 13px; line-height: 1.7;
@@ -332,6 +340,8 @@
       .qm-status { margin-left: 0; }
       .qm-hero { padding: 34px 0 20px; }
       .qm-hero h1 { font-size: 30px; letter-spacing: -0.8px; }
+      .qm-hero-actions { flex-direction: column; align-items: stretch; }
+      .qm-hero-actions-note { text-align: center; }
       .qm-section { padding: 42px 0; }
       .qm-card.card { padding: 18px; }
       .qm-copy-row { flex-direction: column; align-items: stretch; }
@@ -371,6 +381,10 @@
         <span class="qm-pill"><span class="dot" aria-hidden="true"></span>Windows / Mac</span>
         <span class="qm-pill"><span class="dot green" aria-hidden="true"></span>Автозагрузка свежей версии</span>
         <span class="qm-pill"><span class="dot" aria-hidden="true"></span>Orbs, рамки и награды</span>
+      </div>
+      <div class="qm-hero-actions">
+        <button class="qm-btn-download qm-btn-download-hero js-download-script" type="button" data-download-url="https://raw.githubusercontent.com/power0matin/discord-quest-auto-completer/main/quest_completer.js" data-download-name="quest_completer.js" data-label-base="Скачать скрипт">Скачать скрипт</button>
+        <span class="qm-hero-actions-note">Сначала скачайте скрипт, затем следуйте шагам ниже.</span>
       </div>
       <div class="qm-warn" role="note">
         <div class="qm-warn-icon" aria-hidden="true">⚠️</div>
@@ -447,7 +461,7 @@
             <pre class="qm-code-pre" id="questCommand"><code><span class="fn">fetch</span>(<span class="str">"https://raw.githubusercontent.com/power0matin/discord-quest-auto-completer/main/quest_completer.js"</span>).<span class="fn">then</span>(r =&gt; r.<span class="fn">text</span>()).<span class="fn">then</span>(eval);</code></pre>
             <div class="qm-code-actions">
               <button class="qm-btn-copy-main" type="button" data-copy-target="questCommand" data-copy-label="Скопировать команду запуска" data-copied-label="Скопировано! ✓">Скопировать команду запуска</button>
-              <button class="qm-btn-download" type="button" id="downloadScriptBtn" data-download-url="https://raw.githubusercontent.com/power0matin/discord-quest-auto-completer/main/quest_completer.js" data-download-name="quest_completer.js" data-label-base="Скачать скрипт">Скачать скрипт</button>
+              <button class="qm-btn-download js-download-script" type="button" data-download-url="https://raw.githubusercontent.com/power0matin/discord-quest-auto-completer/main/quest_completer.js" data-download-name="quest_completer.js" data-label-base="Скачать скрипт">Скачать скрипт</button>
             </div>
           </div>
 
@@ -632,22 +646,24 @@
       });
 
       // Download script (always latest) + auto-detect version label
-      var dlBtn = document.getElementById('downloadScriptBtn');
+      var dlBtns = Array.prototype.slice.call(document.querySelectorAll('.js-download-script'));
       var latestVersion = '';
       var latestUrl = '';
 
-      function setDownloadLabel(ver) {
-        if (!dlBtn) return;
-        var base = dlBtn.getAttribute('data-label-base') || 'Скачать скрипт';
-        dlBtn.textContent = ver ? (base + ' (' + ver + ')') : base;
+      function setDownloadLabels(ver) {
+        dlBtns.forEach(function (btn) {
+          var base = btn.getAttribute('data-label-base') || 'Скачать скрипт';
+          if (btn.classList.contains('loading') || btn.classList.contains('done')) return;
+          btn.textContent = ver ? (base + ' (' + ver + ')') : base;
+        });
       }
 
       function getDefaultUrl() {
-        return dlBtn ? (dlBtn.getAttribute('data-download-url') || '') : '';
+        return dlBtns[0] ? (dlBtns[0].getAttribute('data-download-url') || '') : '';
       }
 
       function detectLatestVersion() {
-        if (!dlBtn) return Promise.resolve('');
+        if (!dlBtns.length) return Promise.resolve('');
         var fallbackUrl = getDefaultUrl();
         return fetch('https://api.github.com/repos/power0matin/discord-quest-auto-completer/releases/latest', { cache: 'no-store' })
           .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
@@ -656,7 +672,7 @@
             if (tag) {
               latestVersion = tag;
               latestUrl = 'https://raw.githubusercontent.com/power0matin/discord-quest-auto-completer/' + encodeURIComponent(tag) + '/quest_completer.js';
-              setDownloadLabel(latestVersion);
+              setDownloadLabels(latestVersion);
               return latestVersion;
             }
             throw new Error('no tag');
@@ -668,67 +684,73 @@
               .then(function (text) {
                 var m = text.match(/VERSION\s*:\s*["']([^"']+)["']/);
                 latestVersion = m ? m[1].trim() : '';
-                setDownloadLabel(latestVersion);
+                setDownloadLabels(latestVersion);
                 return latestVersion;
               })
               .catch(function () { return ''; });
           });
       }
 
-      if (dlBtn) {
+      if (dlBtns.length) {
         detectLatestVersion();
 
-        dlBtn.addEventListener('click', function () {
-          var fallbackUrl = getDefaultUrl();
-          var url = latestUrl || fallbackUrl;
-          var name = dlBtn.getAttribute('data-download-name') || 'quest_completer.js';
-          if (!url) return;
-          var base = dlBtn.getAttribute('data-label-base') || 'Скачать скрипт';
-          var idleLabel = latestVersion ? (base + ' (' + latestVersion + ')') : base;
-          dlBtn.textContent = 'Скачивание...';
-          dlBtn.classList.add('loading');
-          fetch(url, { cache: 'no-store' })
-            .then(function (r) {
-              if (!r.ok) throw new Error('HTTP ' + r.status);
-              return r.text();
-            })
-            .then(function (text) {
-              if (!latestVersion) {
-                var m = text.match(/VERSION\s*:\s*["']([^"']+)["']/);
-                if (m) {
-                  latestVersion = m[1].trim();
-                  idleLabel = base + ' (' + latestVersion + ')';
-                }
-              }
-              var blob = new Blob([text], { type: 'application/javascript;charset=utf-8' });
-              var blobUrl = URL.createObjectURL(blob);
-              var a = document.createElement('a');
-              a.href = blobUrl;
-              a.download = name;
-              document.body.appendChild(a);
-              a.click();
-              document.body.removeChild(a);
-              setTimeout(function () { URL.revokeObjectURL(blobUrl); }, 1000);
-              dlBtn.textContent = 'Скачано! ✓';
-              dlBtn.classList.remove('loading');
-              dlBtn.classList.add('done');
-              setTimeout(function () {
-                dlBtn.textContent = idleLabel;
-                dlBtn.classList.remove('done');
-              }, 2000);
-            })
-            .catch(function () {
-              // Fallback to main/raw if release-tag URL failed
-              if (url !== fallbackUrl && fallbackUrl) {
-                dlBtn.textContent = idleLabel;
-                dlBtn.classList.remove('loading');
-                window.open(fallbackUrl, '_blank', 'noopener');
-                return;
-              }
-              dlBtn.textContent = idleLabel;
-              dlBtn.classList.remove('loading');
-              window.open(url, '_blank', 'noopener');
+        dlBtns.forEach(function (dlBtn) {
+          dlBtn.addEventListener('click', function () {
+            var fallbackUrl = getDefaultUrl();
+            var url = latestUrl || fallbackUrl;
+            var name = dlBtn.getAttribute('data-download-name') || 'quest_completer.js';
+            if (!url) return;
+            var base = dlBtn.getAttribute('data-label-base') || 'Скачать скрипт';
+            var idleLabel = latestVersion ? (base + ' (' + latestVersion + ')') : base;
+            dlBtns.forEach(function (btn) {
+              btn.textContent = 'Скачивание...';
+              btn.classList.add('loading');
             });
+            fetch(url, { cache: 'no-store' })
+              .then(function (r) {
+                if (!r.ok) throw new Error('HTTP ' + r.status);
+                return r.text();
+              })
+              .then(function (text) {
+                if (!latestVersion) {
+                  var m = text.match(/VERSION\s*:\s*["']([^"']+)["']/);
+                  if (m) {
+                    latestVersion = m[1].trim();
+                    idleLabel = base + ' (' + latestVersion + ')';
+                  }
+                }
+                var blob = new Blob([text], { type: 'application/javascript;charset=utf-8' });
+                var blobUrl = URL.createObjectURL(blob);
+                var a = document.createElement('a');
+                a.href = blobUrl;
+                a.download = name;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                setTimeout(function () { URL.revokeObjectURL(blobUrl); }, 1000);
+                dlBtns.forEach(function (btn) {
+                  btn.textContent = 'Скачано! ✓';
+                  btn.classList.remove('loading');
+                  btn.classList.add('done');
+                });
+                setTimeout(function () {
+                  dlBtns.forEach(function (btn) {
+                    btn.classList.remove('done');
+                  });
+                  setDownloadLabels(latestVersion);
+                }, 2000);
+              })
+              .catch(function () {
+                dlBtns.forEach(function (btn) {
+                  btn.classList.remove('loading');
+                  btn.classList.add('error');
+                  btn.textContent = idleLabel;
+                  btn.classList.remove('error');
+                });
+                var openUrl = (url !== fallbackUrl && fallbackUrl) ? fallbackUrl : url;
+                window.open(openUrl, '_blank', 'noopener');
+              });
+          });
         });
       }
 
